@@ -67,3 +67,10 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   sulle schede delle sezioni, descrizioni non piu' coperte dalla foto, anello d'ottone piu' ampio
   e discreto, focolare piu' compatto, citazioni delle sezioni in corsivo, ritratto a scudo nel
   profilo, avvisi leggibili in modalita' Giorno, pulsanti della lettera d'ingresso leggibili.
+- **v3**: notte piu' scura (ebano e noce, testo avorio, oro brunito e rosso sangue); Cormorant
+  Garamond per i testi e le giocate; i gruppi di sezioni diventano capitoli numerati, ognuno con il
+  suo stemma inciso e animato: l'arco con la saracinesca che si alza (Le Porte), la catena del
+  maestro con un anello per ogni metallo (La Cittadella), il ventaglio di spade del trono (I Sette
+  Regni), la corona di ghiaccio (Oltre i Regni), il ventaglio di penne di corvo (Corvi e trame), il
+  candelabro acceso (Fuori dal gioco); ritratti in cornici dorate da galleria, con la targa d'ottone
+  per il nome; nastro rosso sotto gli stendardi.
