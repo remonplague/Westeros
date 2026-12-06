@@ -1,0 +1,124 @@
+/* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
+/* Westeros: la grafica completa arriva da GitHub (ws.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .ws-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
+:root {--page: #0D0B09; --frame: #13100D; --panel: #181410; --panel2: #1D1813; --panel3: #241E17; --tile: #2B241C; --head: #100D0A; --line: #2A231B; --line2: #3A3026; --line3: #5C4B38; --text: #CDBFA6; --text-strong: #F2E7D1; --soft: #DCCFB6; --muted: #A8977C; --dim: #958469; --faint: #7F705A; --gold: #C39A52; --gold-text: #DCBB7C; --red: #A63A2A; --radius: 4px; --f-display:'Cinzel', Georgia, serif; --f-text:'Alegreya Sans', 'Segoe UI', Arial, sans-serif; --f-quote:'Alegreya', Georgia, serif}
+html body {font: 14px/1.6 var(--f-text); color:var(--text); background:var(--page); background-image:none}
+
+/* ---------- base di emergenza ---------- */
+html:not(.ws-skin) body{font:400 14px/1.6 'Alegreya Sans','Segoe UI',Arial,'Segoe UI',Arial,sans-serif; color:#CDBFA6; background:#0D0B09 radial-gradient(ellipse 70% 360px at 50% 0, rgba(195,154,82,.13), transparent 70%) no-repeat}
+html:not(.ws-skin) ::selection{background:rgba(195,154,82,.3)}
+html:not(.ws-skin) body>div:has(>.menuwrap){display:flex!important; align-items:center; height:56px; padding:0!important; background:#100D0A!important; border-bottom:1px solid #3A3026; box-shadow:0 1px 0 rgba(195,154,82,.55), 0 8px 22px rgba(0,0,0,.35)}
+html:not(.ws-skin) body>div:has(>.menuwrap)::before{content:'westeros'; flex:0 0 auto; margin:0 0 0 22px; font:400 17px/1 'Cinzel',Georgia,Georgia,serif; letter-spacing:.14em; text-transform:uppercase; color:#F2E7D1}
+html:not(.ws-skin) .menuwrap{background:none!important; border:0!important; box-shadow:none!important}
+html:not(.ws-skin) body>div:has(>.menuwrap)>.menuwrap{flex:1 1 auto; display:flex!important; align-items:center; justify-content:flex-end; gap:6px; height:56px; padding:0 18px!important}
+html:not(.ws-skin) body>.menuwrap{height:56px!important; padding:0!important; overflow:hidden}
+html:not(.ws-skin) body>div:has(>.menuwrap)>.menuwrap>ul{display:flex!important; align-items:center; gap:6px; float:none!important; margin:0!important; padding:0!important}
+html:not(.ws-skin) body>div:has(>.menuwrap)>.menuwrap>ul.right{order:1}
+html:not(.ws-skin) body>div:has(>.menuwrap)>.menuwrap>ul.left{order:2; margin-left:8px!important; padding-left:12px!important; border-left:1px solid #3A3026}
+html:not(.ws-skin) .menuwrap>ul>li{position:relative; float:none!important; margin:0!important; list-style:none}
+html:not(.ws-skin) .menuwrap>ul>li.menu>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #3A3026; border-radius:5px; background:#1D1813 center/16px no-repeat; font-size:0!important; color:transparent!important; transition:border-color .2s, background-color .2s}
+html:not(.ws-skin) .menuwrap>ul.left>li>a .nick{display:none!important}
+html:not(.ws-skin) .menuwrap>ul>li.menu>a:hover{border-color:#C39A52; background-color:#2B241C}
+html:not(.ws-skin) .menuwrap>ul.left>li:first-child>a{overflow:hidden; border-color:#C39A52; border-radius:50%}
+html:not(.ws-skin) .menuwrap>ul.left>li:first-child>a img{display:block; width:34px; height:34px; object-fit:cover}
+html:not(.ws-skin) .menuwrap>ul>li.menu>a em{position:absolute; top:-5px; right:-6px; padding:2px 5px; border-radius:8px; background:#C39A52; font:600 9px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif!important; font-style:normal; color:#1B1209!important}
+html:not(.ws-skin) .menuwrap>ul>li.menu>a::before{font:400 17px/1 'Cinzel',Georgia,serif; color:#DCCFB6; transition:color .2s}
+html:not(.ws-skin) .menuwrap>ul>li.menu>a:hover::before{color:#F2E7D1}
+html:not(.ws-skin) .menuwrap>ul.right>li.menu>a>span{display:none!important}
+html:not(.ws-skin) .menuwrap>ul.left>li:nth-child(2)>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.left>li:nth-child(3)>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.left>li:nth-child(4)>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.left>li:nth-child(5)>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.left>li:nth-child(6)>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.right>li.menu:has(+li.rss)>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.right>li.rss>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.right>li.rss+li.menu>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap>ul.right>li:not(.menu)>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #3A3026; border-radius:5px; background:#1D1813; font-size:0!important; color:transparent!important; text-decoration:none!important}
+html:not(.ws-skin) .menuwrap>ul.right>li:not(.menu)>a::before{content:'+'; font:300 21px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif; color:#DCCFB6}
+html:not(.ws-skin) .menuwrap>ul.right>li:not(.menu)>a:hover{border-color:#C39A52}
+html:not(.ws-skin) .menuwrap>ul.right>li:empty{display:none}
+html:not(.ws-skin) .menuwrap>ul.right>li.help>a::before{content:'\2726'}
+html:not(.ws-skin) .menuwrap li ul{background:#181410!important; border:1px solid #5C4B38!important; box-shadow:0 16px 34px rgba(0,0,0,.55)!important}
+html:not(.ws-skin) .menuwrap li ul a, html:not(.ws-skin) .menuwrap li ul a span{display:block; padding:7px 12px!important; font:400 13px/1.3 'Alegreya Sans','Segoe UI',Arial,'Segoe UI',sans-serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#CDBFA6!important; text-decoration:none!important}
+html:not(.ws-skin) .menuwrap li ul a:hover{background:rgba(195,154,82,.12)!important; color:#F2E7D1!important}
+html:not(.ws-skin) .menuwrap input{width:150px; padding:7px 14px; background:#13100D!important; border:1px solid #3A3026!important; border-radius:18px; color:#CDBFA6!important; font:13px 'Alegreya Sans','Segoe UI',Arial,sans-serif}
+html:not(.ws-skin) .container{max-width:1180px; background:#13100D; border-left:1px solid #2A231B; border-right:1px solid #2A231B}
+html:not(.ws-skin) .container a{color:#DCBB7C}
+html:not(.ws-skin) .container a:hover{color:#F2E7D1}
+html:not(.ws-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #1D1813, #100D0A) !important; border-bottom:1px solid #3A3026}
+html:not(.ws-skin) .container>h1.header{padding:58px 20px 50px}
+html:not(.ws-skin) .container>.header::before{content:'Ataraxia \0000B7\000020Midgard \0000B7\000020Iphraxia'; display:block; margin:0 0 14px; font:500 10px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#DCBB7C}
+html:not(.ws-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #C39A52, transparent)}
+html:not(.ws-skin) .container>.header a, html:not(.ws-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Cinzel',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#F2E7D1!important; text-decoration:none!important}
+html:not(.ws-skin) .container>h1.header a, html:not(.ws-skin) .container>h1.header span{font-size:46px!important}
+html:not(.ws-skin) .container a{text-decoration:none}
+html:not(.ws-skin) ul.nav{margin:0 14px 12px; font:500 10px/1.6 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#958469}
+html:not(.ws-skin) ul.nav img, html:not(.ws-skin) .navsub a img{display:none}
+html:not(.ws-skin) ul.nav a{margin-right:16px}
+html:not(.ws-skin) .navsub .buttons a{display:inline-block; margin:0 0 0 6px; padding:10px 16px; background:#C39A52; color:#1B1209!important; font:600 10px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.ws-skin) .skin_tbl{margin:0 14px 20px; background:#181410; border:1px solid #3A3026}
+html:not(.ws-skin) table.mback{width:100%; border:0; border-collapse:collapse; background:linear-gradient(90deg, rgba(195,154,82,.18), transparent 60%), #1D1813 !important}
+html:not(.ws-skin) .mback_left, html:not(.ws-skin) .mback_right{background:none!important; width:0}
+html:not(.ws-skin) .mback_center{padding:15px 18px!important; background:none!important; border-bottom:1px solid #3A3026}
+html:not(.ws-skin) .mtitle, html:not(.ws-skin) .mtitle a, html:not(.ws-skin) .mback_center h1{margin:0; font:400 21px/1.2 'Cinzel',Georgia,Georgia,serif!important; letter-spacing:.05em; color:#F2E7D1!important; text-transform:none!important; text-decoration:none!important}
+html:not(.ws-skin) .mainbg{background:none!important}
+html:not(.ws-skin) .mback_center{text-align:center}
+html:not(.ws-skin) .board .mback_center{padding:20px 18px 18px!important}
+html:not(.ws-skin) .board .mtitle, html:not(.ws-skin) .board .mtitle a{letter-spacing:.16em!important; text-transform:uppercase!important}
+html:not(.ws-skin) .board .mtitle::after{content:''; display:block; width:60px; height:1px; margin:10px auto 0; background:linear-gradient(90deg, transparent, #C39A52, transparent)}
+html:not(.ws-skin) .big_list .aa img{display:none}
+html:not(.ws-skin) .big_list .aa::before{content:''; display:block; width:11px; height:11px; margin:8px auto 0; border:1px solid #C39A52; transform:rotate(45deg)}
+html:not(.ws-skin) .big_list .web a{text-decoration:none!important}
+html:not(.ws-skin) .big_list .web a:hover{color:#DCBB7C!important}
+html:not(.ws-skin) .big_list .yy em{font-style:normal; color:#F2E7D1}
+html:not(.ws-skin) .big_list>li{background:none!important; border-color:#2A231B!important}
+html:not(.ws-skin) .big_list>li:hover{background:#1D1813!important}
+html:not(.ws-skin) .big_list .web a{font:400 18px/1.25 'Cinzel',Georgia,Georgia,serif; color:#F2E7D1!important}
+html:not(.ws-skin) .big_list .desc{font:400 15px/1.5 'Alegreya',Georgia,Georgia,serif; color:#A8977C}
+html:not(.ws-skin) .big_list .zz, html:not(.ws-skin) .big_list .zz a, html:not(.ws-skin) .big_list .stats{font-size:11px; color:#958469}
+html:not(.ws-skin) li.post{margin:0 0 14px; background:#181410!important; border:1px solid #3A3026}
+html:not(.ws-skin) li.post td.left{background:#13100D!important; border-right:1px solid #2A231B; color:#A8977C}
+html:not(.ws-skin) li.post .nick a{font:400 18px/1.2 'Cinzel',Georgia,Georgia,serif; color:#F2E7D1!important}
+html:not(.ws-skin) li.post td.right, html:not(.ws-skin) li.post table.color td{background:none!important; font:400 17px/1.75 'Alegreya',Georgia,Georgia,serif; color:#CDBFA6}
+html:not(.ws-skin) .title, html:not(.ws-skin) .darkbar, html:not(.ws-skin) .navsub{background:#1D1813!important; border-color:#3A3026!important; color:#A8977C}
+html:not(.ws-skin) .quote, html:not(.ws-skin) .code{background:#1D1813!important; border:0!important; border-left:2px solid #C39A52!important; color:#DCCFB6}
+html:not(.ws-skin) .quote_top, html:not(.ws-skin) .code_top{font:500 10px/1.4 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#A8977C}
+html:not(.ws-skin) .container input[type=text], html:not(.ws-skin) .container input[type=password], html:not(.ws-skin) .container textarea, html:not(.ws-skin) .container select{background:#13100D; border:1px solid #3A3026; color:#CDBFA6; font-family:'Alegreya Sans','Segoe UI',Arial,sans-serif}
+html:not(.ws-skin) .container input.forminput, html:not(.ws-skin) .container input[type=submit], html:not(.ws-skin) .container input[type=button], html:not(.ws-skin) .container button{padding:10px 20px; border:0; border-radius:0; background:#C39A52; color:#1B1209; font:600 10px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.ws-skin) .container input.forminput:hover, html:not(.ws-skin) .container input[type=submit]:hover{filter:brightness(1.12)}
+
+/* ---------- pagine di errore (ForumFree qui non carica i riquadri HTML: vale solo questo foglio) ---------- */
+html:not(.ws-skin) body.error .container{position:relative; margin-top:57px!important; min-height:calc(100vh - 57px); padding-bottom:150px; box-sizing:border-box; background:#13100D radial-gradient(ellipse 60% 420px at 50% 210px, rgba(195,154,82,.16), transparent 70%) no-repeat}
+html:not(.ws-skin) body.error .container::after{content:''; position:absolute; left:0; right:0; bottom:0; height:120px; pointer-events:none; opacity:.9; background:linear-gradient(#0A0806,#0A0806) 0 100%/100% 26px no-repeat, linear-gradient(#0A0806,#0A0806) 3% 100%/5% 70px no-repeat, linear-gradient(#0A0806,#0A0806) 9% 100%/4% 98px no-repeat, linear-gradient(#0A0806,#0A0806) 14% 100%/6% 56px no-repeat, linear-gradient(#0A0806,#0A0806) 21% 100%/3% 112px no-repeat, linear-gradient(#0A0806,#0A0806) 26% 100%/7% 78px no-repeat, linear-gradient(#0A0806,#0A0806) 34% 100%/4% 60px no-repeat, linear-gradient(#0A0806,#0A0806) 40% 100%/5% 92px no-repeat, linear-gradient(#0A0806,#0A0806) 47% 100%/3% 120px no-repeat, linear-gradient(#0A0806,#0A0806) 52% 100%/6% 84px no-repeat, linear-gradient(#0A0806,#0A0806) 60% 100%/4% 64px no-repeat, linear-gradient(#0A0806,#0A0806) 66% 100%/5% 104px no-repeat, linear-gradient(#0A0806,#0A0806) 73% 100%/6% 72px no-repeat, linear-gradient(#0A0806,#0A0806) 80% 100%/3% 96px no-repeat, linear-gradient(#0A0806,#0A0806) 86% 100%/6% 58px no-repeat, linear-gradient(#0A0806,#0A0806) 93% 100%/4% 88px no-repeat, linear-gradient(#0A0806,#0A0806) 99% 100%/5% 66px no-repeat, linear-gradient(180deg, transparent, rgba(195,154,82,.10)) 0 100%/100% 120px no-repeat}
+html:not(.ws-skin) body.error .container>.header{padding:26px 20px 18px!important; margin:0; background:none!important; border:0}
+html:not(.ws-skin) body.error .container>.header a, html:not(.ws-skin) body.error .container>.header span{font-size:26px!important}
+html:not(.ws-skin) body.error .container>.header::before{margin-bottom:10px}
+html:not(.ws-skin) body.error .container>.header::after{margin-top:12px}
+html:not(.ws-skin) body.error .msg{position:relative; z-index:1; max-width:700px; margin:6px auto 0; padding:0 16px; text-align:center}
+html:not(.ws-skin) body.error .msg::before{content:'\2726'; position:relative; z-index:2; display:grid; place-items:center; width:118px; height:118px; margin:34px auto 44px; border-radius:50%; background:radial-gradient(circle at 50% 38%, #C2633C 0, #C39A52 42%, #8A6322 78%, #4A3A20 100%); box-shadow:0 0 0 12px #13100D, 0 0 0 13px rgba(195,154,82,.6), 0 0 0 26px #13100D, 0 0 0 27px rgba(195,154,82,.32), 0 0 0 40px #13100D, 0 0 0 41px rgba(195,154,82,.14), 0 24px 70px rgba(195,154,82,.3); font:400 58px/1 'Cinzel',Georgia,serif; color:#1B1209; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html:not(.ws-skin) body.error .msg .skin_tbl{position:relative; margin:0; overflow:hidden; background:linear-gradient(180deg, #1D1813, #181410); border:1px solid #5C4B38; box-shadow:0 30px 70px rgba(0,0,0,.45); clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)}
+html:not(.ws-skin) body.error .msg .skin_tbl::before{content:''; display:block; height:4px; background:linear-gradient(90deg, transparent, #C39A52 14%, #C39A52 86%, transparent)}
+html:not(.ws-skin) body.error .msg .skin_tbl::after{content:'\2726'; position:absolute; right:-22px; bottom:-70px; font:400 210px/1 'Cinzel',Georgia,serif; color:rgba(255,255,255,.03); pointer-events:none}
+html:not(.ws-skin) body.error .msg table.mback{background:none!important}
+html:not(.ws-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
+html:not(.ws-skin) body.error .msg .mback_center::before{content:none}
+html:not(.ws-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
+html:not(.ws-skin) body.error .msg .mtitle::before{content:'Messaggio del forum'; display:block; margin:0 0 12px; font:500 10px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#DCBB7C}
+html:not(.ws-skin) body.error .msg .mtitle::after{content:'Sentiero perduto'; display:block; font:400 34px/1.15 'Cinzel',Georgia,Georgia,serif; letter-spacing:.04em; color:#F2E7D1}
+html:not(.ws-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
+html:not(.ws-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
+html:not(.ws-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#DCCFB6}
+html:not(.ws-skin) body.error .msg ul.list>li>br, html:not(.ws-skin) body.error .msg ul.list .alert br{display:none}
+html:not(.ws-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
+html:not(.ws-skin) body.error .msg ul.list .alert::before{content:'Questo sentiero si perde nella nebbia tra i mondi: la pagina potrebbe essere stata spostata o cancellata, oppure non hai il permesso di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Alegreya',Georgia,Georgia,serif; color:#DCCFB6}
+html:not(.ws-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(195,154,82,.4); border-left:3px solid #C39A52; background:rgba(195,154,82,.08); font:500 14px/1.5 'Alegreya Sans','Segoe UI',Arial,sans-serif; color:#F2E7D1}
+html:not(.ws-skin) body.error .msg ul.list .alert b span{font:inherit}
+html:not(.ws-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #3A3026}
+html:not(.ws-skin) body.error .msg ul.list>li>div:not(.alert)>b{display:block; margin-bottom:10px; font:500 9.5px/1 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#958469}
+html:not(.ws-skin) body.error .msg ul.list>li ul{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0; padding:0; list-style:none}
+html:not(.ws-skin) body.error .msg ul.list>li ul li{margin:0; padding:0; list-style:none}
+html:not(.ws-skin) body.error .msg ul.list>li ul a, html:not(.ws-skin) body.error .msg ul.list>li ul a b{display:inline-block; padding:8px 13px; border:1px solid #5C4B38; font:500 9.5px/1.2 'Alegreya Sans','Segoe UI',Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#DCCFB6!important; text-decoration:none!important; transition:border-color .2s, color .2s}
+html:not(.ws-skin) body.error .msg ul.list>li ul a b{padding:0; border:0}
+html:not(.ws-skin) body.error .msg ul.list>li ul a:hover{border-color:#C39A52; color:#F2E7D1!important}
+html:not(.ws-skin) body.error .msg .darkbar{padding:22px 0 26px!important; background:none!important; border:0!important; text-align:center}
+html:not(.ws-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
+@media (max-width: 600px){html:not(.ws-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.ws-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.ws-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
