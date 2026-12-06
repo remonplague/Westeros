@@ -4,7 +4,7 @@
 #board .container>.header{display:none}
 
 /* ---------- la sala: castello nella notte, anello d'ottone, emblema ---------- */
-.ws-hall{position:relative; display:flex; align-items:center; justify-content:center; min-height:560px; margin:0 -16px; padding:70px 24px 60px; overflow:hidden; isolation:isolate; text-align:center; background:#0b0907}
+.ws-hall{position:relative; display:flex; align-items:center; justify-content:center; min-height:540px; margin:0 -16px; padding:70px 24px 60px; overflow:hidden; isolation:isolate; text-align:center; background:#0b0907}
 .ws-hall::before{content:''; position:absolute; inset:-20px; z-index:-3; background:url('https://images.unsplash.com/photo-1612422499157-addd7df3526e?w=1800&q=60&auto=format&fit=crop&sepia=40&sat=-15') center 55% / cover no-repeat; filter:brightness(.62) contrast(1.08); transform:scale(1.04); animation:ws-breathe 28s ease-in-out infinite alternate}
 .ws-hall::after{content:''; position:absolute; inset:0; z-index:-2; background:radial-gradient(ellipse 60% 55% at 50% 48%, rgba(255,150,60,.16), transparent 70%), radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(10,8,6,.85) 85%), linear-gradient(180deg, rgba(10,8,6,.55), transparent 30%, transparent 70%, var(--frame))}
 html.wg-light .ws-hall{background:#e9dfc8}
@@ -12,7 +12,7 @@ html.wg-light .ws-hall::before{filter:brightness(1.05) contrast(.95) sepia(.2)}
 html.wg-light .ws-hall::after{background:radial-gradient(ellipse 60% 55% at 50% 48%, rgba(255,240,205,.72), rgba(239,229,207,.35) 70%), radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(237,227,205,.85) 85%), linear-gradient(180deg, transparent 70%, var(--frame))}
 @keyframes ws-breathe{from{transform:scale(1.04)} to{transform:scale(1.1) translateY(-8px)}}
 canvas.ws-embers{position:absolute; inset:0; z-index:-1; pointer-events:none}
-.ws-orrery{position:absolute; z-index:-1; top:50%; left:50%; width:560px; height:560px; margin:-300px 0 0 -280px; pointer-events:none; opacity:.55}
+.ws-orrery{position:absolute; z-index:-1; top:50%; left:50%; width:720px; height:720px; margin:-360px 0 0 -360px; pointer-events:none; opacity:.42}
 .ws-orrery svg{width:100%; height:100%; fill:none; stroke:#c39a52; stroke-width:.8; animation:ws-turn 160s linear infinite}
 .ws-orrery svg circle:nth-of-type(2), .ws-orrery svg circle:nth-of-type(4){stroke-dasharray:2 5; opacity:.7}
 .ws-orrery text{fill:#d9b878; stroke:none; font:600 10.5px var(--f-goth); letter-spacing:4.2px; text-transform:uppercase}
@@ -98,9 +98,9 @@ html.wg-light .ws-cue{color:var(--gold-text)!important}
 .ws-u span{display:block; font:400 14px/1.45 var(--f-display); color:var(--muted)}
 .ws-live{grid-area:live; display:flex; flex-direction:column; padding:22px 16px 16px}
 .ws-live .wg-hub{flex:1; margin:0!important; padding:8px!important; border-radius:2px!important; background:transparent!important; border:0!important}
-.ws-live .wg-hub-pane{height:auto!important; min-height:430px!important}
-.ws-live .tag ol.list{height:360px!important}
-.ws-live .wg-recent-list{max-height:430px!important}
+.ws-live .wg-hub-pane{height:auto!important; min-height:330px!important}
+.ws-live .tag ol.list{height:262px!important}
+.ws-live .wg-recent-list{max-height:330px!important}
 .ws-live .wg-hub-tabs button.on{background:linear-gradient(180deg, #e9cd8c, #b88c45)!important; border-color:#6e5022!important; color:#24170a!important}
 .ws-live .wg-recent-item{background:var(--panel2)!important; border-left:2px solid var(--line3)!important}
 .ws-live .wg-recent-item .wg-ava img{border:0!important; border-radius:0!important; clip-path:var(--shield)}
@@ -128,7 +128,7 @@ html.wg-light .ws-quick a.is-main{background:linear-gradient(180deg, #e9cd8c, #c
 @media screen and (max-width:680px){
  .ws-hall{min-height:480px; margin:0 -10px; padding:50px 16px 44px}
  .ws-title{font-size:44px!important}
- .ws-orrery{width:380px; height:380px; margin:-200px 0 0 -190px}
+ .ws-orrery{width:460px; height:460px; margin:-230px 0 0 -230px}
  .ws-dash{grid-template-columns:1fr; grid-template-areas:"chron" "live" "whisp" "rav" "council" "quick"}
  .ws-banners{margin:0 -10px}
 }
