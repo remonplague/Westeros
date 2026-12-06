@@ -1,4 +1,4 @@
-/* Westeros - skin e script (tentativiwesteros.forumfree.it). Codice di Skylark. Tutti i diritti riservati. */
+/* Cronache dei Sette Regni - skin e script (cdsrgdr.forumfree.it). Codice di Skylark. Tutti i diritti riservati. */
 try {
   var wsL = localStorage;
   Object.keys(wsL).forEach(function (k) {
@@ -23,10 +23,10 @@ var WG_CONFIG = {
   fullBar: true,
   bark: false,
   partners: [],
-  title: "Westeros",
+  title: "Cronache dei Sette Regni",
   absenceTopic: "",
   minChars: 0,
-  tagline: "GDR play by forum · Cronache dei Sette Regni",
+  tagline: "Gioco di ruolo play by forum ambientato a Westeros",
   banner: "",
   banners: [
     wsPhoto("1612422499157-addd7df3526e", 1800),
@@ -41,7 +41,7 @@ var WG_CONFIG = {
   ],
   railLogo: "",
   rail: [
-    { group: "Westeros" },
+    { group: "Cronache" },
     { label: "Home", href: "/", icon: "home" },
     { label: "Manuale", href: "/?f=65112848", icon: "book" },
     { label: "Corvi", href: "/?f=65123238", icon: "raven" },
@@ -82,6 +82,8 @@ var WG_CONFIG = {
   stripCategories: [],
   housesPage: "",
   gameCategories: ["I Sette Regni", "Oltre i Regni", "Corvi e trame"],
+  /* sezioni di gioco in homepage: "indice" (elenco miniato con anteprima) oppure "nastro" (regioni a fisarmonica) */
+  gameLayout: "indice",
   realmCategories: [],
   guideCategory: "",
   avatars: true,

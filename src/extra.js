@@ -7,7 +7,7 @@
   }
   /* particelle nella sala d'ingresso: la stagione la decide lo staff con data-season nel riquadro homepage */
   function particles() {
-    var hall = d.querySelector(".ws-hall"),
+    var hall = d.querySelector(".ws-hero") || d.querySelector(".ws-hall"),
       cv = hall && hall.querySelector("canvas.ws-embers");
     if (!cv || !cv.getContext || cv.getAttribute("data-on")) return;
     cv.setAttribute("data-on", "1");
@@ -463,6 +463,7 @@
     });
   }
   function build() {
+    if (((window.WG_CONFIG || {}).gameLayout || "nastro") !== "nastro") return;
     var game = ((window.WG_CONFIG || {}).gameCategories || []).map(function (x) {
       return String(x).toLowerCase();
     });
