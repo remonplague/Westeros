@@ -1,0 +1,65 @@
+# Westeros
+
+Skin e script del forum **Westeros** (tentativiwesteros.forumfree.it), un GDR play by forum
+nei Sette Regni, con storia e personaggi originali. Sistema di gioco: *A Song of Ice and Fire
+Roleplaying* (Green Ronin), in una versione semplificata.
+
+## File
+
+| File | Cosa contiene | Dove viene caricato |
+|---|---|---|
+| `ws-boot.js` | Avvio: dati salvati, tema Notte/Giorno, ingresso riservato (la lettera sigillata) | Riquadro "in cima", per primo |
+| `ws.css` | Tutta la grafica del forum (Notte a lume di candela, Giorno in pergamena) | Riquadro "in cima", su tutte le pagine |
+| `ws.js` | Tutti gli script (vedi sotto) | Riquadro "in cima", su tutte le pagine |
+| `ws-home.css` | La sala d'ingresso, gli stendardi dei regni e il focolare | Riquadro "homepage" |
+| `forumfree/` | Il codice da incollare nei riquadri di ForumFree e in "Colori e stili" | — |
+| `src/` | I sorgenti da cui nascono i file qui sopra (`python3 src/build_all.py v1`) | — |
+
+`forumfree/colori-e-stili.css` e' una base di emergenza: vale solo se i file di GitHub
+non arrivano e nelle pagine di errore, dove ForumFree non carica i riquadri HTML.
+
+## Cosa fanno gli script
+
+- **Barra in alto**: emblema, guide, Tocca a te, calendario delle giocate, utenti, ricerca
+  (Ctrl K), il tuo account, tema Notte/Giorno; i menu si aprono come lettere sigillate.
+- **Il mio personaggio** (pannello a sinistra): ritratto a scudo, regione, ruolo, casata,
+  titolo e statistiche derivate lette dalla scheda approvata.
+- **Scorciatoie** (a destra): salti ai gruppi della homepage e pannello con tutti i personaggi.
+- **Homepage**: la sala d'ingresso con le braci (o la neve, o le foglie: dipende dalla
+  stagione scritta nel riquadro homepage), gli stendardi dei regni, la cronaca, i corvi,
+  le ultime missive, i sussurri e il Concilio Ristretto; registro dei regni e alleanze.
+- **Sezioni**: arazzo con foto, titolo inciso e frangia d'oro; elenco delle discussioni con i sigilli.
+- **Discussioni**: intestazione a stendardo, scheda del personaggio accanto a ogni post,
+  testo di gioco come una cronaca miniata (capolettera), turni (Tocca a te), risposta veloce.
+- **Schede**: lettura della scheda dai campi (Nome, Ritratto, Regione, Casata, Titolo, Ruolo,
+  Luogo di nascita, Eta', Fede, Temperamento, Citazione, Volto, Interpretato da), dalle 19
+  abilita' del manuale (grado da 1 a 7, specialita' tra parentesi), da Destino e Armatura, e
+  dalle parti Aspetto, Carattere, Storia, Abilita', Benefici, Svantaggi, Moodboard, Legami.
+  Le statistiche derivate (Salute, Compostezza, Difesa, Intrigo) si calcolano da sole.
+- **Profilo, lista utenti, Messenger, utenti collegati**: rifatti nello stile del forum.
+
+Le regioni stanno in `src/realms.js` (blocco `VILL`: nome, colore, sezione, emblema) e le
+sezioni in `src/config.js` (`WG_CONFIG.sections`: colore, foto, citazione).
+
+## Aggiornare
+
+I file arrivano al forum tramite jsDelivr, sempre con una versione fissa
+(per esempio `@v1` nell'indirizzo, cioe' la release "v1").
+Una modifica qui diventa visibile sul forum solo quando si pubblica una nuova
+release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFree.
+
+## Regole
+
+- Solo codice: niente immagini o file pesanti in questo progetto.
+- Niente password, chiavi o dati privati: il progetto e' pubblico.
+- Le pubblicita' e i crediti di ForumFree non vengono toccati.
+- Grafiche originali: i forum di riferimento sono solo ispirazione.
+- Foto da Unsplash (licenza Unsplash), virate in seppia e caricate dal loro sito.
+- Nessun testo dei manuali copiato: il sistema e' riassunto con parole nostre.
+
+## Versioni
+
+- **v1**: prima versione. Notte a lume di candela (pietra, ferro, ottone, ceralacca) e Giorno
+  in pergamena; Cinzel, Alegreya e IM Fell English; sala d'ingresso con anello d'ottone,
+  emblema e braci; stendardi dei regni; ritratti a scudo e sigilli di ceralacca per le regioni;
+  scheda con le abilita' di A Song of Ice and Fire Roleplaying.
