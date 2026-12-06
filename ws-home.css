@@ -126,11 +126,11 @@
    ===================================================================== */
 
 /* ---------- la testata ---------- */
-.ws-hero{position:relative; z-index:1; isolation:isolate; display:flex; align-items:center; height:100vh; height:100svh; min-height:560px; max-height:1080px; overflow:hidden; background:#0d0c0b; color:#efe6d6; text-align:left}
-.ws-hero-bg{position:absolute; left:0; right:0; top:-40px; bottom:-140px; z-index:-5; background:#15110d url('https://images.unsplash.com/photo-1657868674989-4061c2d335fb?w=2400&q=62&auto=format&fit=crop&sepia=30&sat=-10') 70% 62% / cover no-repeat; filter:brightness(.7) saturate(.85) contrast(1.06); animation:ws-ken 44s ease-out both; will-change:transform}
-.ws-hero::before{content:''; position:absolute; inset:0; z-index:-3; pointer-events:none; background:linear-gradient(90deg, rgba(10,9,8,.88) 0, rgba(10,9,8,.6) 30%, rgba(10,9,8,.1) 62%, rgba(10,9,8,.25)), linear-gradient(180deg, rgba(10,9,8,.7), transparent 22%, transparent 64%, #0d0c0b 99%)}
+.ws-hero{position:relative; z-index:1; isolation:isolate; display:flex; align-items:center; height:100vh; height:100svh; min-height:560px; max-height:1080px; overflow:hidden; background:#070606; color:#efe6d6; text-align:left}
+.ws-hero-bg{position:absolute; left:0; right:0; top:-40px; bottom:-140px; z-index:-5; background:#0a0909 url('https://cdnb.artstation.com/p/assets/images/images/091/914/377/large/kieran-belshaw-dragonstone-extnew-02-v001copy.webp') 62% 50% / cover no-repeat; filter:brightness(.72) saturate(.9) contrast(1.08); animation:ws-ken 44s ease-out both; will-change:transform}
+.ws-hero::before{content:''; position:absolute; inset:0; z-index:-3; pointer-events:none; background:linear-gradient(90deg, rgba(4,4,4,.88) 0, rgba(4,4,4,.6) 30%, rgba(4,4,4,.1) 62%, rgba(4,4,4,.25)), linear-gradient(180deg, rgba(4,4,4,.7), transparent 22%, transparent 64%, #070606 99%)}
 .ws-hero::after{content:''; position:absolute; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(ellipse 40% 35% at 72% 58%, rgba(255,170,80,.12), transparent 70%)}
-html.wg-light .ws-hero::before{background:linear-gradient(90deg, rgba(10,9,8,.88) 0, rgba(10,9,8,.6) 30%, rgba(10,9,8,.1) 62%, rgba(10,9,8,.25)), linear-gradient(180deg, rgba(10,9,8,.7), transparent 22%, transparent 64%, #ece3cf 99%)}
+html.wg-light .ws-hero::before{background:linear-gradient(90deg, rgba(4,4,4,.88) 0, rgba(4,4,4,.6) 30%, rgba(4,4,4,.1) 62%, rgba(4,4,4,.25)), linear-gradient(180deg, rgba(4,4,4,.7), transparent 22%, transparent 64%, #ece3cf 99%)}
 @keyframes ws-ken{from{scale:1.12} to{scale:1}}
 .ws-hero-fog{position:absolute; inset:0; z-index:-4; pointer-events:none}
 .ws-hero-fog i{position:absolute; left:0; right:0; bottom:0; height:70%; background:var(--t-fog) 0 100% / 1200px 400px repeat-x; opacity:.16; -webkit-mask:linear-gradient(180deg, transparent, #000 50%); mask:linear-gradient(180deg, transparent, #000 50%); animation:ws-fog 120s linear infinite}
@@ -179,7 +179,7 @@ html.wg-light .ws-hero::before{background:linear-gradient(90deg, rgba(10,9,8,.88
 .ws-chron h2{margin:0 0 22px; font:500 30px/1.2 var(--f-goth); letter-spacing:.14em; color:var(--text-strong)}
 .ws-chron p{margin:0 0 16px; font:400 17.5px/1.85 var(--f-book); color:var(--text)}
 .ws-chron p:first-of-type::first-letter{float:left; margin:6px 14px 0 0; padding:10px 12px 8px; font:400 3.5em/.86 var(--f-glyph); color:#f6e2a6; text-shadow:0 1px 0 #000; background:radial-gradient(circle at 30% 25%, var(--lapis2), var(--lapis) 70%); box-shadow:inset 0 0 0 1px var(--gold), inset 0 0 0 4px var(--lapis), inset 0 0 0 5px rgba(var(--acc-rgb),.6), 0 6px 14px rgba(0,0,0,.45)}
-.ws-ravens{position:relative; padding:34px 34px 20px; background:linear-gradient(180deg, rgba(255,236,200,.03), transparent), #12100e; border:1px solid rgba(var(--acc-rgb),.2); box-shadow:inset 0 0 0 6px #12100e, inset 0 0 0 7px rgba(var(--acc-rgb),.1), 0 40px 70px -40px rgba(0,0,0,.9)}
+.ws-ravens{position:relative; padding:34px 34px 20px; background:linear-gradient(180deg, rgba(255,236,200,.03), transparent), #0d0c0b; border:1px solid rgba(var(--acc-rgb),.2); box-shadow:inset 0 0 0 6px #0d0c0b, inset 0 0 0 7px rgba(var(--acc-rgb),.1), 0 40px 70px -40px rgba(0,0,0,.9)}
 .ws-ravens::before{content:''; position:absolute; inset:9px; pointer-events:none; background:linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); opacity:.65; -webkit-mask:var(--m-tl) top left / 34px no-repeat, var(--m-tr) top right / 34px no-repeat, var(--m-bl) bottom left / 34px no-repeat, var(--m-br) bottom right / 34px no-repeat; mask:var(--m-tl) top left / 34px no-repeat, var(--m-tr) top right / 34px no-repeat, var(--m-bl) bottom left / 34px no-repeat, var(--m-br) bottom right / 34px no-repeat}
 html.wg-light .ws-ravens{background:#f7f0e2; box-shadow:inset 0 0 0 6px #f7f0e2, inset 0 0 0 7px rgba(var(--acc-rgb),.2), 0 30px 60px -36px rgba(70,50,25,.45)}
 .ws-u{position:relative; display:grid; grid-template-columns:auto 1fr; grid-template-areas:"seal time" "seal b" "seal span"; column-gap:16px; padding:18px 0; border-top:1px solid rgba(var(--acc-rgb),.12); color:inherit!important; text-decoration:none!important}
@@ -212,7 +212,7 @@ html.wg-light .ws-ravens{background:#f7f0e2; box-shadow:inset 0 0 0 6px #f7f0e2,
 
 /* ---------- il focolare, dopo le sezioni ---------- */
 .ws-after{display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr); gap:70px; margin:140px 0 40px; text-align:left}
-.ws-tag-box{position:relative; display:flex; flex-direction:column; height:460px; background:linear-gradient(180deg, rgba(255,236,200,.03), transparent), #12100e; border:1px solid rgba(var(--acc-rgb),.2); box-shadow:inset 0 0 0 6px #12100e, inset 0 0 0 7px rgba(var(--acc-rgb),.1), 0 40px 70px -40px rgba(0,0,0,.9)}
+.ws-tag-box{position:relative; display:flex; flex-direction:column; height:460px; background:linear-gradient(180deg, rgba(255,236,200,.03), transparent), #0d0c0b; border:1px solid rgba(var(--acc-rgb),.2); box-shadow:inset 0 0 0 6px #0d0c0b, inset 0 0 0 7px rgba(var(--acc-rgb),.1), 0 40px 70px -40px rgba(0,0,0,.9)}
 .ws-tag-box::before{content:''; position:absolute; inset:9px; z-index:2; pointer-events:none; background:linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); opacity:.6; -webkit-mask:var(--m-tl) top left / 32px no-repeat, var(--m-tr) top right / 32px no-repeat, var(--m-bl) bottom left / 32px no-repeat, var(--m-br) bottom right / 32px no-repeat; mask:var(--m-tl) top left / 32px no-repeat, var(--m-tr) top right / 32px no-repeat, var(--m-bl) bottom left / 32px no-repeat, var(--m-br) bottom right / 32px no-repeat}
 html.wg-light .ws-tag-box{background:#f7f0e2; box-shadow:inset 0 0 0 6px #f7f0e2, inset 0 0 0 7px rgba(var(--acc-rgb),.2), 0 30px 60px -36px rgba(70,50,25,.45)}
 .ws-tag-box>.wg-recent-empty{margin:auto; font:italic 400 17px var(--f-display); color:var(--dim)}
@@ -268,7 +268,7 @@ html.wg-light .ws-tag-box .tag form{background:rgba(143,106,42,.06)}
 }
 @media screen and (max-width: 700px){
  .ws-hero-in{width:calc(100% - 56px)}
- .ws-hero::before{background:linear-gradient(180deg, rgba(10,9,8,.75), rgba(10,9,8,.45) 40%, rgba(10,9,8,.55) 70%, #0d0c0b 99%)}
+ .ws-hero::before{background:linear-gradient(180deg, rgba(4,4,4,.75), rgba(4,4,4,.45) 40%, rgba(4,4,4,.55) 70%, #070606 99%)}
  .ws-hero-frame{left:12px; right:12px; top:84px; bottom:12px}
  .ws-intro, .ws-news, .ws-after{margin-left:16px; margin-right:16px}
 }

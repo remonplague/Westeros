@@ -98,3 +98,7 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   sigillo, citazione e descrizione); si torna alla fisarmonica della v4-v6 con gameLayout: "nastro" in
   src/config.js. Barra laterale destra di nuovo con i capitoli (sigilli). Nei messaggi ritratto piu' in basso
   e testo piu' grande.
+- **v8 "Cinema"**: nero di sala con luce di candela (resta il calore, sparisce il marrone), concept art di
+  Kieran Belshaw (Game of Thrones / House of the Dragon, ArtStation) come segnaposto nella testata e nelle
+  sezioni (wsArt in src/config.js), titolo che entra come nei titoli di testa; messaggi con testo a 18px e
+  ritratto piu' in alto; la scheda nei messaggi di gioco ha lo stesso arco acuto, capolettera color sangue.
