@@ -110,14 +110,14 @@ var WG_CONFIG = {
     ["Caratteri", "Cinzel, Cinzel Decorative, Alegreya, Alegreya Sans e IM Fell English (Google Fonts)"],
     ["Piattaforma", "ForumFree"],
   ],
-  /* gruppi di sezioni: sottotitolo e iniziale */
+  /* gruppi di sezioni: sottotitolo, iniziale e stemma (porta, catena, spade, ghiaccio, piume, candele) */
   catInfo: {
-    "le porte": ["Primi passi", "P"],
-    "la cittadella": ["Personaggi, casate e volti", "C"],
-    "i sette regni": ["Dalla Barriera alle sabbie di Dorne", "R"],
-    "oltre i regni": ["Ghiaccio a nord, mare a est", "O"],
-    "corvi e trame": ["Missive, eventi e voci di corte", "T"],
-    "fuori dal gioco": ["Accanto al focolare", "F"],
+    "le porte": ["Primi passi", "P", "porta"],
+    "la cittadella": ["Personaggi, casate e volti", "C", "catena"],
+    "i sette regni": ["Dalla Barriera alle sabbie di Dorne", "R", "spade"],
+    "oltre i regni": ["Ghiaccio a nord, mare a est", "O", "ghiaccio"],
+    "corvi e trame": ["Missive, eventi e voci di corte", "T", "piume"],
+    "fuori dal gioco": ["Accanto al focolare", "F", "candele"],
   },
   /* sezioni: colore, foto (Unsplash), citazione */
   sections: {

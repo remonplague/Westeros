@@ -50,16 +50,19 @@ html.wg-light .header.has-img::after{background:radial-gradient(ellipse at 50% 7
 html.wg-light .header a>span:not(.wg-tagline){background:linear-gradient(180deg, #6b4a17, #3d2a0d); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
 @media screen and (max-width: 768px){.header a>span:not(.wg-tagline){font-size:34px}}
 
-/* ---------- ritratti: uno scudo con il bordo d'ottone e il sigillo in punta ---------- */
-.al-me-pic, .al-pc-pic, .av-pic, .al3-ac-pic{position:relative; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; overflow:visible!important; padding:0!important}
-.al-me-pic::before, .al-pc-pic::before, .av-pic::before, .al3-ac-pic::before{content:''!important; position:absolute!important; inset:0!important; z-index:0!important; width:auto!important; height:auto!important; border:0!important; clip-path:var(--shield); background:linear-gradient(160deg, #f0d79b, #b88c45 35%, #6e5022 60%, #d8b56d 85%, #8a6630)!important; text-shadow:none!important; font-size:0!important}
-.al-me-pic::after, .al-pc-pic::after, .av-pic::after, .al3-ac-pic::after{content:''!important; position:absolute!important; inset:4px!important; z-index:2!important; width:auto!important; height:auto!important; border:0!important; clip-path:var(--shield); background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35)), radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(0,0,0,.28))!important; box-shadow:none!important; pointer-events:none; font-size:0!important}
-.al-me-pic img, .al-pc-pic img, .av-pic img, .al3-ac-pic img{position:absolute!important; z-index:1; inset:4px; width:calc(100% - 8px)!important; height:calc(100% - 8px)!important; object-fit:cover; clip-path:var(--shield); border-radius:0!important; filter:sepia(.12) contrast(1.03)}
-.al-me-ph, .al3-ac-pic span, .al-pc-nopic{position:absolute!important; z-index:1; inset:4px; display:grid!important; place-items:center; clip-path:var(--shield); border-radius:0!important; background:radial-gradient(circle at 50% 35%, var(--panel3), var(--panel))!important; font:600 44px/1 var(--f-goth)!important; text-transform:uppercase!important; color:var(--gold-text)!important}
-.al3-ac-pic{width:170px!important; aspect-ratio:3/4; max-width:170px!important}
-.al-me-pic .al-crest, .al-pc-pic .al-crest, .av-pic .al-crest{position:absolute; z-index:3; right:50%; bottom:-16px; transform:translateX(50%)}
-.al-ci-pic{border-radius:0; clip-path:var(--shield); background:var(--panel3)}
+/* ---------- ritratti: quadri in una cornice dorata, come in una galleria di castello ---------- */
+.al-me-pic, .al-pc-pic, .av-pic, .al3-ac-pic, .al3-pf-pic{position:relative; aspect-ratio:2/3!important; border:0!important; border-radius:0!important; padding:0!important; clip-path:none!important; overflow:visible!important; background:linear-gradient(145deg, #f6e2a6 0%, #b8893c 16%, #5e4117 30%, #d9b46a 46%, #7a5622 62%, #c99d4f 80%, #f0d79b 100%)!important; box-shadow:inset 0 0 0 1px rgba(255,240,200,.6), inset 0 0 0 2px rgba(50,30,8,.7), 0 0 0 1px #1c1206, 0 18px 36px rgba(0,0,0,.7)!important}
+.al-me-pic::before, .al-pc-pic::before, .av-pic::before, .al3-ac-pic::before, .al3-pf-pic::before{content:''!important; position:absolute!important; inset:8px!important; z-index:2!important; width:auto!important; height:auto!important; border:1px solid rgba(40,25,8,.85)!important; clip-path:none!important; background:none!important; box-shadow:0 0 0 1px rgba(255,235,180,.5), inset 0 0 26px rgba(0,0,0,.45)!important; pointer-events:none; font-size:0!important; text-shadow:none!important}
+.al-me-pic::after, .al-pc-pic::after, .av-pic::after, .al3-ac-pic::after, .al3-pf-pic::after{content:''!important; position:absolute!important; inset:0!important; z-index:3!important; width:auto!important; height:auto!important; border:0!important; clip-path:none!important; box-shadow:none!important; pointer-events:none; font-size:0!important; background:radial-gradient(circle at 5px 5px, #fff3c8 0 1.8px, #6e4c1a 2.4px, transparent 3.2px) left top / 10px 10px no-repeat, radial-gradient(circle at 5px 5px, #fff3c8 0 1.8px, #6e4c1a 2.4px, transparent 3.2px) right top / 10px 10px no-repeat, radial-gradient(circle at 5px 5px, #fff3c8 0 1.8px, #6e4c1a 2.4px, transparent 3.2px) left bottom / 10px 10px no-repeat, radial-gradient(circle at 5px 5px, #fff3c8 0 1.8px, #6e4c1a 2.4px, transparent 3.2px) right bottom / 10px 10px no-repeat!important}
+.al-me-pic img, .al-pc-pic img, .av-pic img, .al3-ac-pic img, .al3-pf-pic img{position:absolute!important; z-index:1; inset:8px; width:calc(100% - 16px)!important; height:calc(100% - 16px)!important; object-fit:cover; clip-path:none!important; border-radius:0!important; filter:none!important; background:#0a0706}
+.al-me-ph, .al3-ac-pic span, .al-pc-nopic{position:absolute!important; z-index:1; inset:8px; display:grid!important; place-items:center; clip-path:none!important; border-radius:0!important; background:radial-gradient(circle at 50% 35%, var(--panel3), #0a0706)!important; font:600 44px/1 var(--f-goth)!important; text-transform:uppercase!important; color:var(--gold-text)!important}
+.al3-ac-pic{width:170px!important; max-width:170px!important}
+.al3-pf-pic img{position:absolute!important}
+.al-me-pic .al-crest, .al-pc-pic .al-crest, .av-pic .al-crest{position:absolute; z-index:4; right:50%; bottom:-18px; transform:translateX(50%)}
+.al-ci-pic{border-radius:0; clip-path:none; background:var(--panel3); box-shadow:inset 0 0 0 2px #b8893c, inset 0 0 0 3px #3a2810}
 .al-ci-pic i{color:var(--gold-text)}
+/* nome sotto il quadro: una targa d'ottone */
+.al-pc-name a, .al-pc-name>span, .al3-ac-nick{display:inline-block; padding:7px 16px 6px!important; background:linear-gradient(180deg, #f0d79b, #c39a4c 50%, #8a6326)!important; color:#1e1307!important; -webkit-text-fill-color:#1e1307; text-shadow:0 1px 0 rgba(255,240,200,.5)!important; box-shadow:inset 0 0 0 1px rgba(255,245,215,.6), 0 0 0 1px #3a2810, 0 4px 10px rgba(0,0,0,.5); clip-path:polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%)}
 
 /* ---------- sigilli di ceralacca (regioni) ---------- */
 .al-crest{width:40px; height:40px; display:grid!important; place-items:center; border:0!important; border-radius:49% 51% 47% 53% / 52% 47% 53% 48%!important; background:radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--vc) 55%, #fff 18%), color-mix(in srgb, var(--vc) 58%, #1a0d08) 62%, color-mix(in srgb, var(--vc) 40%, #0d0705))!important; box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--vc) 45%, #120a06), inset 0 0 0 4.5px color-mix(in srgb, var(--vc) 55%, #fff 10%), 0 2px 5px rgba(0,0,0,.55)!important; color:color-mix(in srgb, var(--vc) 22%, #fff4e0)!important; text-shadow:none!important; transform:none}
@@ -121,22 +124,47 @@ html.wg-light .av-pop-bg{background:rgba(60,42,20,.32)}
 .av-pop-i:hover, .av-pop-i:focus-visible{transform:translateY(-1px)!important; box-shadow:0 0 14px rgba(255,160,70,.15)}
 .av-pop-x{font-family:var(--f-text)}
 
-/* ---------- categorie: stendardi della casa del forum, a coda di rondine ---------- */
-.board>li.skin_tbl{position:relative; margin:40px 0 0!important; padding:22px 14px 24px!important; background:var(--grain), linear-gradient(180deg, rgba(255,160,70,.03), transparent 240px), var(--panel)!important; border:1px solid var(--line2)!important; border-radius:3px!important; box-shadow:0 0 0 4px var(--frame), 0 0 0 5px var(--line), 0 18px 40px rgba(var(--shade-rgb),.4)!important; overflow:visible!important}
-.board>li.skin_tbl::before{content:''; position:absolute; z-index:3; top:-5px; left:50%; width:min(580px, 86%); height:8px; transform:translateX(-50%); border-radius:4px; background:linear-gradient(180deg, #f0d79b, #a67a36 55%, #5e4219); box-shadow:0 3px 6px rgba(0,0,0,.5)}
-.board>li.skin_tbl::after{content:''; position:absolute; z-index:4; top:-9px; left:50%; width:min(604px, 90%); height:16px; transform:translateX(-50%); background:radial-gradient(circle at 8px 8px, #f0d79b 0 4px, #6e5022 5px, transparent 6px) left / 16px 16px no-repeat, radial-gradient(circle at 8px 8px, #f0d79b 0 4px, #6e5022 5px, transparent 6px) right / 16px 16px no-repeat; pointer-events:none}
-.board .mback_center{height:150px!important; width:min(520px, 80%); margin:-22px auto 0!important; padding:0 24px 44px!important; justify-content:flex-end; border:0!important; border-radius:0!important; clip-path:var(--swallow); background:linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,240,210,.06) 16%, rgba(0,0,0,.1) 36%, rgba(255,240,210,.05) 58%, rgba(0,0,0,.12) 80%, rgba(0,0,0,.42)), var(--grain), linear-gradient(180deg, var(--livery), var(--livery2))!important; filter:none}
-.board .mback_center::after{content:''; position:absolute; inset:9px 9px 0; z-index:1; border:1px solid rgba(240,215,155,.4)!important; border-bottom:0!important; border-radius:0!important; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 30px), 50% calc(100% - 8px), 0 calc(100% - 30px)); pointer-events:none}
-.board .mback_center::before{bottom:auto!important; top:20px!important; width:150px; height:36px; margin-left:-75px; background:#e8c886!important; opacity:.9; filter:none!important}
-.board .mtitle{font:600 25px/1.1 var(--f-goth)!important; letter-spacing:.16em!important; text-transform:uppercase!important; color:#f5e4bf!important; text-shadow:0 1px 0 rgba(0,0,0,.6), 0 0 18px rgba(255,170,80,.2)!important}
-.board .mtitle::after{margin-top:9px; font:italic 400 14px/1.2 var(--f-fell)!important; letter-spacing:.04em!important; text-transform:none!important; color:#e8c886!important}
-html.wg-light .board .mtitle::after{color:#efd49b!important}
-html.wg-light .board .mtitle{text-shadow:0 1px 0 rgba(0,0,0,.5)!important}
-.board .mainbg{padding:22px 4px 0!important}
-#forum .container>.board .mback_center{height:128px!important; padding-bottom:38px!important}
-#forum .container>.board .mback_center::before{top:14px!important}
-#forum .container>.board .mtitle{font-size:21px!important}
-@media screen and (max-width: 768px){.board .mback_center{width:92%; height:138px!important} .board .mtitle{font-size:19px!important}}
+/* ---------- categorie: capitoli della cronaca, ognuno con il suo stemma inciso ---------- */
+.board{counter-reset:wsch}
+.board>li.skin_tbl{counter-increment:wsch; position:relative; margin:46px 0 0!important; padding:0 16px 26px!important; background:var(--grain), radial-gradient(ellipse 70% 260px at 50% 0, rgba(255,150,60,.07), transparent 70%), linear-gradient(180deg, var(--panel), var(--frame))!important; border:1px solid var(--line2)!important; border-radius:2px!important; box-shadow:0 0 0 5px var(--frame), 0 0 0 6px var(--line), 0 24px 50px rgba(var(--shade-rgb),.5)!important; overflow:visible!important}
+.board>li.skin_tbl::before, .board>li.skin_tbl::after{content:''; position:absolute; z-index:2; width:26px; height:26px; border:1.5px solid rgba(var(--acc-rgb),.6); pointer-events:none}
+.board>li.skin_tbl::before{top:8px; left:8px; border-right:0; border-bottom:0}
+.board>li.skin_tbl::after{bottom:8px; right:8px; border-left:0; border-top:0}
+.board .mback_center{position:relative; height:auto!important; width:auto; margin:0 -16px!important; padding:0 24px 30px!important; justify-content:flex-start!important; border:0!important; border-radius:0!important; clip-path:none!important; overflow:hidden!important; background:radial-gradient(ellipse 46% 120px at 50% 210px, rgba(255,150,60,.16), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.35), transparent 70%)!important; filter:none!important}
+.board .mback_center::after{content:''!important; position:absolute; left:0; right:0; bottom:0; top:auto!important; height:1px; inset:auto 8% 0 8%!important; border:0!important; clip-path:none!important; background:linear-gradient(90deg, transparent, rgba(var(--acc-rgb),.55), transparent)}
+.board .mback_center::before{content:none!important}
+.ws-arc{position:relative; z-index:1; width:min(640px, 100%); height:auto; margin:8px auto 2px; pointer-events:none}
+.ws-ch-porta .ws-arc{margin-bottom:-30px}
+.ws-arc svg{display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 6px 14px rgba(0,0,0,.65))}
+.board .mtitle{position:relative!important; z-index:3!important; font:600 30px/1.1 var(--f-goth)!important; letter-spacing:.22em!important; padding-left:.22em!important; text-transform:uppercase!important; color:transparent!important; background:linear-gradient(180deg, #fff6dc, #e6c77e 45%, #a67a36 60%, #f0d79b)!important; -webkit-background-clip:text!important; background-clip:text!important; text-shadow:none!important; filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(255,160,70,.2))}
+.board .mtitle::before{content:'Capitolo ' counter(wsch, upper-roman)!important; display:block!important; position:static!important; margin:0 0 10px; padding:0!important; font:700 12px/1 var(--f-sc)!important; letter-spacing:.36em!important; text-transform:none; color:var(--wax2)!important; -webkit-text-fill-color:var(--wax2); background:none!important; filter:none}
+.board .mtitle::after{margin-top:9px; font:italic 500 17px/1.2 var(--f-display)!important; letter-spacing:.02em!important; text-transform:none!important; color:var(--soft)!important; -webkit-text-fill-color:var(--soft)}
+.board .mtitle a{color:inherit!important; -webkit-text-fill-color:transparent}
+.board .mainbg{padding:24px 4px 0!important}
+html.wg-light .board .mtitle{background:linear-gradient(180deg, #6b4a17, #3d2a0d)!important; -webkit-background-clip:text!important; background-clip:text!important; filter:drop-shadow(0 1px 0 rgba(255,250,235,.7))}
+html.wg-light .board .mtitle::after{color:var(--muted)!important; -webkit-text-fill-color:var(--muted)}
+html.wg-light .board .mback_center{background:radial-gradient(ellipse 46% 120px at 50% 210px, rgba(255,215,140,.35), transparent 75%)!important}
+html.wg-light .ws-arc svg{filter:drop-shadow(0 6px 10px rgba(70,50,25,.35))}
+/* movimento: la luce corre sulle lame, la saracinesca si alza, le fiamme tremano, la neve brilla */
+.ws-arc .ws-sweep{animation:ws-sweep 7s ease-in-out infinite}
+@keyframes ws-sweep{0%{transform:translateX(0)} 55%, 100%{transform:translateX(1040px)}}
+.ws-arc .ws-grate{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.board>li.ws-ch-porta:hover .ws-grate{transform:translateY(-58px)}
+.ws-arc .ws-flame{transform-box:fill-box; transform-origin:50% 100%; animation:ws-flick 1.6s ease-in-out infinite alternate}
+.ws-arc .ws-glow{animation:ws-glowp 2.2s ease-in-out infinite alternate}
+@keyframes ws-flick{0%{transform:scale(1,1) skewX(0)} 40%{transform:scale(.92,1.08) skewX(3deg)} 70%{transform:scale(1.04,.95) skewX(-2deg)} 100%{transform:scale(.97,1.05) skewX(1deg)}}
+@keyframes ws-glowp{from{opacity:.65} to{opacity:1}}
+.ws-arc .ws-snow{animation:ws-twinkle 3s ease-in-out infinite alternate}
+.ws-arc .ws-snow:nth-of-type(3n){animation-delay:-1s} .ws-arc .ws-snow:nth-of-type(3n+1){animation-delay:-2s}
+@keyframes ws-twinkle{from{opacity:.2} to{opacity:1}}
+.ws-ch-piume .ws-arc svg{filter:drop-shadow(0 6px 16px rgba(0,0,0,.8)) drop-shadow(0 0 1px rgba(160,180,220,.6))}
+.ws-ch-piume .mback_center{background:radial-gradient(ellipse 40% 150px at 50% 150px, rgba(120,140,190,.2), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.35), transparent 70%)!important}
+.ws-ch-ghiaccio .mback_center{background:radial-gradient(ellipse 42% 150px at 50% 160px, rgba(150,200,230,.14), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.35), transparent 70%)!important}
+@media (prefers-reduced-motion: reduce){.ws-arc *{animation:none!important; transition:none!important}}
+/* nelle pagine delle sezioni (sottosezioni) la testata e' piu' piccola */
+#forum .container>.board .ws-arc{width:min(400px, 100%); margin-bottom:0}
+#forum .container>.board .mtitle{font-size:22px!important}
+@media screen and (max-width: 768px){.ws-arc{margin-bottom:0} .board .mtitle{font-size:21px!important; letter-spacing:.14em!important}}
 
 /* ---------- schede delle sezioni: un quadro incorniciato ---------- */
 .board .big_list{gap:20px!important}
@@ -291,7 +319,5 @@ html.wg-light .wg-sec-text p .ws-places{color:var(--gold-text)}
 .al3-pf-name{font:600 32px/1.1 var(--f-goth)!important; letter-spacing:.1em; text-transform:uppercase; text-shadow:var(--glow)!important}
 .al3-pf-name::first-letter{color:inherit!important}
 html.wg-light .al3-pf-name{text-shadow:none!important}
-.al3-pf-pic{border:0!important; box-shadow:none!important; padding:5px!important; clip-path:var(--shield); background:linear-gradient(160deg, #f0d79b, #b88c45 35%, #6e5022 60%, #d8b56d 85%, #8a6630)!important}
-.al3-pf-pic img{display:block; width:100%; clip-path:var(--shield)}
 html.wg-light .alert{color:#6e1b12!important; background:rgba(139,30,30,.08)!important; border-color:rgba(139,30,30,.35)!important}
 html.wg-light .header.has-img::after{background:radial-gradient(ellipse at 50% 60%, rgba(237,227,205,.5), rgba(237,227,205,.86) 75%), linear-gradient(180deg, transparent 50%, var(--frame))}
