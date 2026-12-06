@@ -1,6 +1,6 @@
 # Westeros
 
-Skin e script del forum **Westeros** (tentativiwesteros.forumfree.it), un GDR play by forum
+Skin e script del forum **Cronache dei Sette Regni** (cdsrgdr.forumfree.it, prima tentativiwesteros), un GDR play by forum
 nei Sette Regni, con storia e personaggi originali. Sistema di gioco: *A Song of Ice and Fire
 Roleplaying* (Green Ronin), in una versione semplificata.
 
@@ -86,3 +86,11 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
 - **v5**: nomi delle regioni ruotati (gli apostrofi restano al loro posto), niente doppia testata
   nelle pagine delle sezioni, testata piu' bassa nelle discussioni, barra di ordinamento sobria,
   focolare allineato a sinistra.
+- **v6 "Miniatura"**: nuovo nome (Cronache dei Sette Regni) e nuovo indirizzo; colori da codice miniato
+  (inchiostro, foglia d'oro, sangue di bue, lapislazzuli), trama a losanghe e grana; barra trasparente
+  con il medaglione al centro; testata a tutto schermo in homepage e fascia a tutta larghezza nelle
+  pagine interne (immagine della sezione, percorso e titolo); cronaca e corvi, "nel gioco" e "fuori dal
+  gioco" separati, focolare (tagboard, sussurri, Concilio) dopo le sezioni; messaggi come pagine di un
+  codice, con ritratto ad arco acuto e capolettera miniato. Ornamenti in src/ornaments.py (genera
+  src/orn.css), strato in src/v6.css e src/v6.js. La v5 resta disponibile: basta rimettere @v5 nei riquadri
+  (e il riquadro homepage della v5, nella release v5).

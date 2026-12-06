@@ -1,4 +1,4 @@
-/* Westeros - skin e script (tentativiwesteros.forumfree.it). Codice di Skylark. Tutti i diritti riservati. */
+/* Cronache dei Sette Regni - skin e script (cdsrgdr.forumfree.it). Codice di Skylark. Tutti i diritti riservati. */
 try {
   var wsL = localStorage;
   Object.keys(wsL).forEach(function (k) {
@@ -23,10 +23,10 @@ var WG_CONFIG = {
   fullBar: true,
   bark: false,
   partners: [],
-  title: "Westeros",
+  title: "Cronache dei Sette Regni",
   absenceTopic: "",
   minChars: 0,
-  tagline: "GDR play by forum · Cronache dei Sette Regni",
+  tagline: "Gioco di ruolo play by forum ambientato a Westeros",
   banner: "",
   banners: [
     wsPhoto("1612422499157-addd7df3526e", 1800),
@@ -41,7 +41,7 @@ var WG_CONFIG = {
   ],
   railLogo: "",
   rail: [
-    { group: "Westeros" },
+    { group: "Cronache" },
     { label: "Home", href: "/", icon: "home" },
     { label: "Manuale", href: "/?f=65112848", icon: "book" },
     { label: "Corvi", href: "/?f=65123238", icon: "raven" },
@@ -1007,7 +1007,7 @@ var WG_CONFIG = {
     a.className = "al-brand";
     a.href = "/";
     a.innerHTML =
-      '<span class="al-brand-plate al-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path d="M20 6.5v27M16.5 12h7M20 7.5"/><path class="al-dot" d="M11 25.5v-7l2.6 2.8 2.8-5 2.2 3.6L20 15l1.4 4.9 2.2-3.6 2.8 5 2.6-2.8v7z"/><path d="M11 28h18"/></svg></span><span class="al-brand-name">Westeros<small>Cronache dei Sette Regni</small></span>';
+      '<span class="al-brand-plate al-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path d="M20 6.5v27M16.5 12h7M20 7.5"/><path class="al-dot" d="M11 25.5v-7l2.6 2.8 2.8-5 2.2 3.6L20 15l1.4 4.9 2.2-3.6 2.8 5 2.6-2.8v7z"/><path d="M11 28h18"/></svg></span><span class="al-brand-name"><em>Cronache</em> dei Sette Regni</span>';
     bar.insertBefore(a, bar.firstChild);
     var t = document.querySelector(".wg-theme-btn"),
       right = bar.querySelector("ul.right");
@@ -3834,6 +3834,7 @@ var WG_CONFIG = {
       });
       if (fresh && C.avatars && W.loadAvatars) W.loadAvatars(ol);
     }
+    W.tagRows = tagRows;
     function buildHub() {
       var hub = q(".wg-hub");
       if (!hub || hub.getAttribute("data-wg")) return;
@@ -7900,7 +7901,7 @@ var WG_CONFIG = {
   }
   /* particelle nella sala d'ingresso: la stagione la decide lo staff con data-season nel riquadro homepage */
   function particles() {
-    var hall = d.querySelector(".ws-hall"),
+    var hall = d.querySelector(".ws-hero") || d.querySelector(".ws-hall"),
       cv = hall && hall.querySelector("canvas.ws-embers");
     if (!cv || !cv.getContext || cv.getAttribute("data-on")) return;
     cv.setAttribute("data-on", "1");
@@ -8410,4 +8411,222 @@ var WG_CONFIG = {
   else go();
   setTimeout(go, 700);
   setTimeout(go, 2000);
+})();
+
+
+/* ===== CRONACHE v6 - testata a tutta larghezza, barra trasparente, ultime dal regno, focolare ===== */
+(function () {
+  var d = document,
+    html = d.documentElement,
+    C = window.WG_CONFIG || {};
+  var MARKS = new RegExp("[" + String.fromCharCode(768) + "-" + String.fromCharCode(879) + "]", "g");
+  function fold(x) {
+    return String(x || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(MARKS, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function one(s, r) {
+    return (r || d).querySelector(s);
+  }
+  function safe(fn) {
+    try {
+      fn();
+    } catch (e) {}
+  }
+
+  /* la barra diventa piena quando si scende; le immagini delle testate scorrono piu' piano (profondita') */
+  var tick = false;
+  function onScroll() {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(function () {
+      tick = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      html.classList.toggle("ws-scrolled", y > 24);
+      var bg = one(".ws-hero-bg") || one(".ws-band-bg");
+      if (bg && y < 1400) bg.style.transform = "translate3d(0," + (y * 0.28).toFixed(1) + "px,0)";
+    });
+  }
+
+  /* corvi che attraversano la testata, ogni tanto */
+  var BIRD =
+    '<svg viewBox="0 0 64 32"><path class="ws-wl" d="M31 17C26 9 15 5 2 8c11 1 19 5 26 12z"/><path class="ws-wr" d="M33 17c5-8 16-12 29-9-11 1-19 5-26 12z"/>' +
+    '<path d="M28 17c1-2 3-3 5-3 2 0 4 1 5 2l3 0-3 1c-1 2-3 3-5 3l-2 3 0-3c-2 0-3-1-3-3z"/></svg>';
+  function birds(h) {
+    var box = one(".ws-hero-birds", h);
+    if (!box || box.childNodes.length) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var set = [
+      [16, 34, 0],
+      [24, 26, -1.2],
+      [30, 22, -2.1],
+    ];
+    box.innerHTML = set
+      .map(function (b, i) {
+        return '<span class="ws-bird" style="--y:' + b[0] + "%;--s:" + b[1] + "px;--d:" + (b[2] + 3) + "s;--f:" + (0.42 + i * 0.07).toFixed(2) + 's">' + BIRD + "</span>";
+      })
+      .join("");
+  }
+
+  /* homepage: la testata esce dal riquadro e copre tutta la larghezza */
+  function hero() {
+    var h = one(".ws-hero"),
+      c = one(".container");
+    if (!h || !c) return;
+    if (h.parentNode !== d.body) d.body.insertBefore(h, c);
+    html.classList.add("ws-banded", "ws-home");
+    birds(h);
+  }
+
+  /* pagine interne: una fascia a tutta larghezza con l'immagine della sezione, il percorso e il titolo */
+  /* il titolo della discussione puo' arrivare dopo la fascia: lo si porta dentro appena c'e' */
+  function bandLate(bd) {
+    var inn = one(".ws-band-in", bd);
+    if (!inn) return;
+    var th = d.body.id === "topic" ? one(".topic > table.mback") || one(".topic table.av-thead") : null,
+      head = !one(".wg-sec-head", bd) ? one(".wg-sec-head") : null,
+      gen = one(".ws-band-title", inn);
+    if (th && !bd.contains(th)) {
+      inn.appendChild(th);
+      if (gen) gen.remove();
+    } else if (head) {
+      inn.appendChild(head);
+      bd.classList.add("ws-band-sec");
+      if (gen) gen.remove();
+    }
+  }
+  function band() {
+    if (d.body.id === "board") return;
+    var old = one(".ws-band");
+    if (old) return bandLate(old);
+    var c = one(".container");
+    if (!c) return;
+    var fid = (d.body.className.match(/(?:^|\s)f(\d+)(?:\s|$)/) || [])[1],
+      sec = fid && C.sections ? C.sections["f" + fid] : null,
+      head = one(".wg-sec-head"),
+      img = "";
+    if (head) {
+      var v = getComputedStyle(head).getPropertyValue("--img");
+      if (v && v.indexOf("url(") > -1) img = v.trim();
+    }
+    if (!img && sec && sec.img) img = 'url("' + sec.img + '")';
+    if (!img) {
+      var hh = one(".container > .header"),
+        v2 = hh ? hh.style.getPropertyValue("--banner") || getComputedStyle(hh).getPropertyValue("--banner") : "";
+      if (v2 && v2.indexOf("url(") > -1) img = v2.trim();
+    }
+    if (!img && C.banners && C.banners[0]) img = 'url("' + C.banners[0] + '")';
+    var b = d.createElement("div");
+    b.className = "ws-band ws-band-" + (d.body.id || "page") + (head ? " ws-band-sec" : "");
+    if (sec && sec.acc) b.style.setProperty("--acc", sec.acc);
+    b.innerHTML =
+      '<div class="ws-band-bg" aria-hidden="true"></div><div class="ws-band-veil" aria-hidden="true"></div>' +
+      '<div class="ws-band-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ws-band-in"></div>';
+    if (img) one(".ws-band-bg", b).style.backgroundImage = img;
+    var inn = one(".ws-band-in", b),
+      nav = one(".container > ul.nav") || one("ul.nav");
+    if (nav) inn.appendChild(nav);
+    var th = d.body.id === "topic" ? one(".topic table.av-thead") || one(".topic > table.mback") : null;
+    if (head) inn.appendChild(head);
+    else if (th) inn.appendChild(th);
+    else
+      inn.insertAdjacentHTML(
+        "beforeend",
+        '<div class="ws-band-title"><span>gioco di ruolo &middot; play by forum</span><b>' + String(C.title || "").replace(/[<>&]/g, "") + "</b></div>",
+      );
+    d.body.insertBefore(b, c);
+    html.classList.add("ws-banded");
+  }
+
+  /* homepage: il focolare (tagboard, sussurri, Concilio) va dopo le sezioni */
+  function afterBoard() {
+    var a = one(".ws-after"),
+      b = one(".container ul.board");
+    if (a && b && b.nextElementSibling !== a) b.parentNode.insertBefore(a, b.nextSibling);
+  }
+  function tagboard(W) {
+    var box = one(".ws-tag-box");
+    if (!box || box.getAttribute("data-on")) return;
+    var tb = one(".container > div.tag") || one("div.tag");
+    if (!tb) return;
+    box.setAttribute("data-on", "1");
+    box.innerHTML = "";
+    box.appendChild(tb);
+    var ta = one("textarea", tb);
+    if (ta) ta.setAttribute("placeholder", "Scrivi accanto al fuoco…");
+    var ol = one("#tagObject", tb);
+    if (ol && W && W.tagRows) {
+      W.tagRows(ol);
+      new MutationObserver(function () {
+        W.tagRows(ol);
+      }).observe(ol, { childList: true });
+    }
+  }
+  function catName(id) {
+    var h = id ? one("#" + id + " .mtitle") : null;
+    return h ? h.getAttribute("data-ghost") || h.textContent : "";
+  }
+  function isGame(r) {
+    var n = fold(catName(r.cat));
+    return (
+      !!n &&
+      (C.gameCategories || []).some(function (g) {
+        return fold(g) === n;
+      })
+    );
+  }
+  function news(W) {
+    if (!W || !W.renderRecent) return;
+    var g = one('[data-ws-recent="gdr"]'),
+      f = one('[data-ws-recent="forum"]');
+    if (g) W.renderRecent(g, isGame, 5);
+    if (f)
+      W.renderRecent(
+        f,
+        function (r) {
+          return !isGame(r);
+        },
+        5,
+      );
+  }
+
+  function run(W) {
+    safe(hero);
+    safe(afterBoard);
+    if (d.body.id === "board") {
+      safe(function () {
+        tagboard(W);
+      });
+      (W.after = W.after || []).push(function () {
+        safe(function () {
+          news(W);
+        });
+        safe(afterBoard);
+      });
+    } else {
+      (W.after = W.after || []).push(function () {
+        safe(band);
+      });
+    }
+  }
+  if (window.WG && window.WG.ready) run(window.WG);
+  else (window.WG_PLUGINS = window.WG_PLUGINS || []).push(run);
+
+  function boot() {
+    safe(hero);
+    if (!one(".ws-grain")) d.body.insertAdjacentHTML("beforeend", '<div class="ws-grain" aria-hidden="true"></div>');
+    onScroll();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  [600, 1200, 2600].forEach(function (ms) {
+    setTimeout(function () {
+      boot();
+      safe(band);
+    }, ms);
+  });
+  window.addEventListener("scroll", onScroll, { passive: true });
 })();
