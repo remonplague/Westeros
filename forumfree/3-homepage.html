@@ -1,54 +1,40 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v3/ws-home.css">
-<!-- WESTEROS - HOMEPAGE: la sala d'ingresso, gli stendardi dei regni e il focolare (cronaca, corvi, missive, sussurri, Concilio). Lo stile sta in ws-home.css, gli script in ws.js (GitHub). -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v4/ws-home.css">
+<!-- WESTEROS - HOMEPAGE: la sala d'ingresso, i corvi in arrivo e il focolare (cronaca, missive, sussurri, Concilio). Lo stile sta in ws-home.css, gli script in ws.js (GitHub). -->
 <!-- STAGIONE: cambia data-season in estate, autunno, inverno o primavera (e il testo accanto). In inverno nella sala cade la neve, in autunno le foglie. -->
 <section class="ws-hall" aria-label="Westeros">
 <canvas class="ws-embers" aria-hidden="true"></canvas>
-<div class="ws-orrery" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><path id="ws-ring" d="M200 200m-168 0a168 168 0 1 1 336 0a168 168 0 1 1-336 0"/></defs><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="182"/><circle cx="200" cy="200" r="152"/><circle cx="200" cy="200" r="146"/><text><textPath href="#ws-ring" startOffset="0">il nord &#9670; le isole di ferro &#9670; le terre dei fiumi &#9670; la valle &#9670; le terre dell&#8217;ovest &#9670; le terre della corona &#9670; l&#8217;altopiano &#9670; le terre della tempesta &#9670; dorne &#9670;</textPath></text><g class="ws-ticks"><path d="M200 10v12M200 378v12M10 200h12M378 200h12M66 66l8 8M326 326l8 8M66 334l8-8M326 74l8-8"/></g></svg></div>
+<div class="ws-orrery" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><path id="ws-ring" d="M200 200m-168 0a168 168 0 1 1 336 0a168 168 0 1 1-336 0"/></defs><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="152"/><text><textPath href="#ws-ring" startOffset="0">il nord &#183; le isole di ferro &#183; le terre dei fiumi &#183; la valle &#183; le terre dell&#8217;ovest &#183; le terre della corona &#183; l&#8217;altopiano &#183; la tempesta &#183; dorne &#183;</textPath></text></svg></div>
 <div class="ws-hall-in">
-<div class="ws-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="ws-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbefcf"/><stop offset=".45" stop-color="#d9b46a"/><stop offset=".55" stop-color="#9c7333"/><stop offset="1" stop-color="#e8cd8e"/></linearGradient><linearGradient id="ws-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838a"/><stop offset=".5" stop-color="#eef1f4"/><stop offset="1" stop-color="#6b7178"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#ws-gold)" stroke-width="1.6"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="url(#ws-gold)" stroke-width=".6" opacity=".7"/><path d="M50 27l3 4v47l-3 9-3-9V31z" fill="url(#ws-steel)" stroke="#2a221a" stroke-width=".6"/><rect x="35" y="25" width="30" height="4.4" rx="2" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".5"/><rect x="48" y="14" width="4" height="11" fill="#5a3a1c" stroke="#2a1a0c" stroke-width=".5"/><circle cx="50" cy="12" r="3.4" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".5"/><path d="M29 61V50l3.5 4.2 4.2-9 3.2 7.4 3.4-6.4 3.4 6.4L50 41l3.3 11.6 3.4-6.4 3.4 6.4 3.2-7.4 4.2 9L71 50v11z" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".7" stroke-linejoin="round"/><rect x="29" y="61" width="42" height="5.2" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".7"/><circle cx="40" cy="63.6" r="1.2" fill="#8e2418"/><circle cx="50" cy="63.6" r="1.4" fill="#2e5e8e"/><circle cx="60" cy="63.6" r="1.2" fill="#8e2418"/></svg></div>
-<span class="ws-hall-kick">gdr play by forum &middot; ambientazione originale</span>
+<div class="ws-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="ws-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbefcf"/><stop offset=".45" stop-color="#d9b46a"/><stop offset=".55" stop-color="#9c7333"/><stop offset="1" stop-color="#e8cd8e"/></linearGradient><linearGradient id="ws-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838a"/><stop offset=".5" stop-color="#eef1f4"/><stop offset="1" stop-color="#6b7178"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#ws-gold)" stroke-width="1"/><path d="M50 27l3 4v47l-3 9-3-9V31z" fill="url(#ws-steel)" stroke="#2a221a" stroke-width=".6"/><rect x="35" y="25" width="30" height="4.4" rx="2" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".5"/><rect x="48" y="14" width="4" height="11" fill="#5a3a1c" stroke="#2a1a0c" stroke-width=".5"/><circle cx="50" cy="12" r="3.4" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".5"/><path d="M29 61V50l3.5 4.2 4.2-9 3.2 7.4 3.4-6.4 3.4 6.4L50 41l3.3 11.6 3.4-6.4 3.4 6.4 3.2-7.4 4.2 9L71 50v11z" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".7" stroke-linejoin="round"/><rect x="29" y="61" width="42" height="5.2" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".7"/></svg></div>
+<span class="ws-hall-kick">gdr play by forum</span>
 <h1 class="ws-title">Westeros</h1>
 <p class="ws-sub">I corvi portano cattive notizie, i lord affilano le spade, e al focolare si giurano fedelt&agrave; che non dureranno l&rsquo;inverno.</p>
-<div class="ws-season" data-season="estate"><span class="ws-season-ico" aria-hidden="true"></span><span class="ws-season-t"><b>Estate</b><small>La Cittadella non ha ancora mandato i corvi bianchi</small></span></div>
+<p class="ws-season" data-season="estate"><span class="ws-season-ico" aria-hidden="true"></span><b>Estate</b><span>La Cittadella non ha ancora mandato i corvi bianchi</span></p>
 <a class="ws-cue" href="#ws-board">entra nella sala</a>
 </div>
 </section>
-<nav class="ws-banners" aria-label="I regni">
-<a class="ws-bn" href="#f65112857" style="--bc:#a3b1b8"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 5l2.5-1.5M9.5 20.5L12 19l2.5 1.5"/></svg></i><b>Il Nord</b></a>
-<a class="ws-bn" href="#f65112858" style="--bc:#5e8c80"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10.5h8M5 14c0 4 3.2 7 7 7s7-3 7-7M5 14l-2 1.5M19 14l2 1.5"/></svg></i><b>Isole di Ferro</b></a>
-<a class="ws-bn" href="#f65123229" style="--bc:#4a86a8"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 8-5.5 12-3l4-3v12l-4-3c-4 2.5-9 1-12-3z"/><path d="M8 11.5h.01M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/></svg></i><b>Terre dei Fiumi</b></a>
-<a class="ws-bn" href="#f65123230" style="--bc:#8eb2e0"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M2 21l6.5-10 4 5.5 3-4L22 21z"/><path d="M16.5 3.2a4 4 0 1 0 3.3 6.3 3.2 3.2 0 0 1-3.3-6.3z"/></svg></i><b>La Valle</b></a>
-<a class="ws-bn" href="#f65123231" style="--bc:#d4a72c"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M4 20l9-9M13 11c1-3 4-6 8-6-1 4-4 7-7 8M8 7c-3 0-5 2-5 4 2 0 4-1 5-4z"/><circle cx="17.5" cy="17.5" r="3"/></svg></i><b>Terre dell&rsquo;Ovest</b></a>
-<a class="ws-bn is-main" href="#f65123232" style="--bc:#b03a2e"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18L3 7l5 4 4-6 4 6 5-4-1 11"/><path d="M8 21h8"/></svg></i><b>Terre della Corona</b></a>
-<a class="ws-bn" href="#f65123233" style="--bc:#7aa255"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-4 0-6-3-6-6 2 0 4 1 5 3M12 14c4 0 6-3 6-6-2 0-4 1-5 3M9 6c0-2 1.5-3 3-3s3 1 3 3-1.5 3-3 3-3-1-3-3z"/></svg></i><b>L&rsquo;Altopiano</b></a>
-<a class="ws-bn" href="#f65123234" style="--bc:#8a7bb8"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L9.5 22 19 9.5h-6.5z"/></svg></i><b>Terre della Tempesta</b></a>
-<a class="ws-bn" href="#f65123235" style="--bc:#d9783a"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><b>Dorne</b></a>
-<a class="ws-bn ws-bn-far" href="#f65123236" style="--bc:#cfe3ea"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M3 21V9h18v12M3 13h18M3 17h18M8 9v4M14 9v4M11 13v4M17 13v4M6 17v4M13 17v4M19 17v4M3 9l2-4h14l2 4"/></svg></i><b>Oltre la Barriera</b></a>
-<a class="ws-bn ws-bn-far" href="#f65123237" style="--bc:#b0619a"><i class="ws-bn-c"><svg viewBox="0 0 24 24"><path d="M3 16l2 4h14l2-4zM12 3v13M12 4.5l6 9.5h-6M12 6.5L7 14h5"/></svg></i><b>Mare Stretto</b></a>
-</nav>
-<div class="ws-strip">storia originale <i>&#9670;</i> personaggi originali <i>&#9670;</i> sistema: a song of ice and fire roleplaying <i>&#9670;</i> 18+</div>
-<section class="ws-dash" id="ws-board" aria-label="Il focolare">
-<article class="ws-box ws-chron">
+<section class="ws-ravens" id="ws-board" aria-label="Corvi in arrivo">
+<h3 class="ws-h">Corvi in arrivo</h3>
+<div class="ws-ravens-row">
+<a class="ws-u" href="/?f=65112850"><time>6 dicembre</time><b>Le porte si aprono</b><span>Le sezioni di gioco dei Sette Regni sono pronte. L&rsquo;epoca &egrave; ancora da scegliere.</span></a>
+<a class="ws-u" href="/?f=65112853"><time>6 dicembre</time><b>La Cittadella accetta schede</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda con le abilit&agrave; del manuale.</span></a>
+<a class="ws-u" href="/?f=65112854"><time>6 dicembre</time><b>Il registro delle casate</b><span>Le casate dei giocatori: stemma, motto, terre e risorse.</span></a>
+</div>
+</section>
+<section class="ws-hearth" aria-label="Il focolare">
+<article class="ws-col ws-chron">
 <h3 class="ws-h">La cronaca</h3>
-<div class="ws-scroll">
 <p>Dalla Barriera di ghiaccio alle sabbie rosse di Dorne, i Sette Regni respirano piano, come chi aspetta un colpo. Le stagioni durano anni e nessuno sa dire quanto mancher&agrave; all&rsquo;inverno.</p>
 <p>Nelle sale dei castelli si contano le alleanze, nei porti si contano le monete, nei boschi si contano i morti. Ogni casata ha un motto, e ogni motto un prezzo.</p>
 <p>Qui l&rsquo;epoca &egrave; nostra: nessun personaggio dei libri, nessuna trama gi&agrave; scritta. Solo il mondo, le sue leggi e le storie che porterete voi.</p>
-</div>
+<a class="ws-more" href="/?f=65112848">leggi il manuale</a>
 </article>
-<article class="ws-box ws-ravens">
-<h3 class="ws-h">Corvi in arrivo</h3>
-<div class="ws-scroll">
-<a class="ws-u" href="/?f=65112850"><time>6 dic</time><b>Le porte si aprono</b><span>Le sezioni di gioco dei Sette Regni sono pronte. L&rsquo;epoca &egrave; ancora da scegliere.</span></a>
-<a class="ws-u" href="/?f=65112853"><time>6 dic</time><b>La Cittadella accetta schede</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda con le abilit&agrave; del manuale.</span></a>
-<a class="ws-u" href="/?f=65112854"><time>6 dic</time><b>Il registro delle casate</b><span>Le casate dei giocatori: stemma, motto, terre e risorse.</span></a>
-</div>
-</article>
-<div class="ws-box ws-live al-latest">
+<div class="ws-col ws-live al-latest">
 <h3 class="ws-h">Ultime missive</h3>
 <div class="wg-hub"></div>
 </div>
-<aside class="ws-box ws-whispers">
+<aside class="ws-col ws-side">
+<div class="ws-whispers">
 <h3 class="ws-h">Sussurri</h3>
 <ul class="ws-whisper-list">
 <li>Si dice che un lord delle Terre dei Fiumi abbia venduto la figlia per tre navi e un debito.</li>
@@ -57,10 +43,11 @@
 <li>Nelle taverne di Lannisport si scommette su chi sar&agrave; il prossimo a cadere in disgrazia.</li>
 </ul>
 <a class="ws-more" href="/?f=65123240">porta un sussurro</a>
-</aside>
-<aside class="ws-box ws-council">
+</div>
+<div class="ws-council">
 <h3 class="ws-h">Il Concilio Ristretto</h3>
 <div class="ws-council-list" data-auto="1"><span class="ws-mem"><span class="ws-pic">S</span><span class="ws-mem-t"><b>Skylark</b><small>Primo Cavaliere</small></span></span></div>
+</div>
 </aside>
-<nav class="ws-quick" aria-label="Collegamenti rapidi"><a href="/?f=65112848">Manuale</a><a href="/?f=65112849">Presentati</a><a href="/?f=65112855">Prestavolti</a><a href="/?f=65112854">Casate</a><a href="/?f=65112856">Richieste e legami</a><a href="/?f=65123238">Corvi</a><a class="is-main" href="/?f=65112853">Crea la scheda</a></nav>
 </section>
+<nav class="ws-quick" aria-label="Collegamenti rapidi"><a href="/?f=65112848">Manuale</a><a href="/?f=65112849">Presentati</a><a href="/?f=65112855">Prestavolti</a><a href="/?f=65112854">Casate</a><a href="/?f=65112856">Richieste e legami</a><a href="/?f=65123238">Corvi</a><a class="is-main" href="/?f=65112853">Crea la scheda</a></nav>
