@@ -1,135 +1,120 @@
 /* =====================================================================
-   WESTEROS - la sala d'ingresso, gli stendardi e il focolare
+   WESTEROS - homepage: la sala d'ingresso, i corvi e il focolare (v4, nero)
    ===================================================================== */
 #board .container>.header{display:none}
 
-/* ---------- la sala: castello nella notte, anello d'ottone, emblema ---------- */
-.ws-hall{position:relative; display:flex; align-items:center; justify-content:center; min-height:540px; margin:0 -16px; padding:70px 24px 60px; overflow:hidden; isolation:isolate; text-align:center; background:#0b0907}
-.ws-hall::before{content:''; position:absolute; inset:-20px; z-index:-3; background:url('https://images.unsplash.com/photo-1612422499157-addd7df3526e?w=1800&q=60&auto=format&fit=crop&sepia=40&sat=-15') center 55% / cover no-repeat; filter:brightness(.62) contrast(1.08); transform:scale(1.04); animation:ws-breathe 28s ease-in-out infinite alternate}
-.ws-hall::after{content:''; position:absolute; inset:0; z-index:-2; background:radial-gradient(ellipse 60% 55% at 50% 48%, rgba(255,150,60,.16), transparent 70%), radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(10,8,6,.85) 85%), linear-gradient(180deg, rgba(10,8,6,.55), transparent 30%, transparent 70%, var(--frame))}
-html.wg-light .ws-hall{background:#e9dfc8}
-html.wg-light .ws-hall::before{filter:brightness(1.05) contrast(.95) sepia(.2)}
-html.wg-light .ws-hall::after{background:radial-gradient(ellipse 60% 55% at 50% 48%, rgba(255,240,205,.72), rgba(239,229,207,.35) 70%), radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(237,227,205,.85) 85%), linear-gradient(180deg, transparent 70%, var(--frame))}
-@keyframes ws-breathe{from{transform:scale(1.04)} to{transform:scale(1.1) translateY(-8px)}}
+/* ---------- la sala ---------- */
+.ws-hall{position:relative; display:flex; align-items:center; justify-content:center; min-height:max(620px, 88vh); margin:0 -16px; padding:90px 24px 80px; overflow:hidden; isolation:isolate; text-align:center; background:#050505}
+.ws-hall::before{content:''; position:absolute; inset:-30px; z-index:-3; background:url('https://images.unsplash.com/photo-1612422499157-addd7df3526e?w=2000&q=62&auto=format&fit=crop&sat=-25') center 55% / cover no-repeat; filter:brightness(.5) contrast(1.1); transform:scale(1.05); animation:ws-breathe 32s ease-in-out infinite alternate}
+.ws-hall::after{content:''; position:absolute; inset:0; z-index:-2; background:radial-gradient(ellipse 50% 45% at 50% 48%, rgba(255,150,60,.12), transparent 70%), radial-gradient(ellipse at 50% 45%, transparent 25%, rgba(5,5,5,.9) 80%), linear-gradient(180deg, rgba(5,5,5,.7), transparent 25%, transparent 70%, #050505 98%)}
+html.wg-light .ws-hall{background:#e9e0cc}
+html.wg-light .ws-hall::before{filter:brightness(1.02) contrast(.95) sepia(.25)}
+html.wg-light .ws-hall::after{background:radial-gradient(ellipse 50% 45% at 50% 48%, rgba(255,245,220,.75), rgba(233,224,204,.35) 70%), radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(233,224,204,.9) 82%), linear-gradient(180deg, transparent 70%, #e9e0cc 98%)}
+@keyframes ws-breathe{from{transform:scale(1.05)} to{transform:scale(1.12) translateY(-10px)}}
 canvas.ws-embers{position:absolute; inset:0; z-index:-1; pointer-events:none}
-.ws-orrery{position:absolute; z-index:-1; top:50%; left:50%; width:720px; height:720px; margin:-360px 0 0 -360px; pointer-events:none; opacity:.42}
-.ws-orrery svg{width:100%; height:100%; fill:none; stroke:#c39a52; stroke-width:.8; animation:ws-turn 160s linear infinite}
-.ws-orrery svg circle:nth-of-type(2), .ws-orrery svg circle:nth-of-type(4){stroke-dasharray:2 5; opacity:.7}
-.ws-orrery text{fill:#d9b878; stroke:none; font:600 10.5px var(--f-goth); letter-spacing:4.2px; text-transform:uppercase}
-.ws-orrery .ws-ticks{stroke-width:1.6}
-html.wg-light .ws-orrery{opacity:.5}
+.ws-orrery{position:absolute; z-index:-1; top:50%; left:50%; width:760px; height:760px; margin:-380px 0 0 -380px; pointer-events:none; opacity:.22}
+.ws-orrery svg{width:100%; height:100%; fill:none; stroke:#c8a35a; stroke-width:.5; animation:ws-turn 220s linear infinite}
+.ws-orrery text{fill:#dfc084; stroke:none; font:500 9px var(--f-goth); letter-spacing:5px; text-transform:uppercase}
 html.wg-light .ws-orrery svg{stroke:#8a6322}
 html.wg-light .ws-orrery text{fill:#714d14}
 @keyframes ws-turn{to{transform:rotate(360deg)}}
-.ws-hall-in{position:relative; display:flex; flex-direction:column; align-items:center; max-width:640px}
-.ws-emblem{width:118px; height:118px; margin:0 0 14px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(255,170,80,.25)); animation:ws-glint 7s ease-in-out infinite}
+.ws-hall-in{position:relative; display:flex; flex-direction:column; align-items:center; max-width:680px}
+.ws-emblem{width:92px; height:92px; margin:0 0 26px; filter:drop-shadow(0 8px 20px rgba(0,0,0,.7))}
 .ws-emblem svg{width:100%; height:100%}
-@keyframes ws-glint{0%, 100%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(255,170,80,.2))} 50%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 36px rgba(255,180,90,.42))}}
-.ws-hall-kick{margin:0 0 10px; font:700 12px/1 var(--f-sc); letter-spacing:.34em; text-transform:lowercase; color:#e8c886}
+.ws-hall-kick{margin:0 0 18px; font:600 11px/1 var(--f-sc); letter-spacing:.62em; padding-left:.62em; text-transform:lowercase; color:#dfc084}
 html.wg-light .ws-hall-kick{color:var(--gold-text)}
-.ws-title{margin:0; padding-left:.26em; font:600 86px/1 var(--f-goth)!important; letter-spacing:.26em!important; text-transform:uppercase; background:linear-gradient(180deg, #fff6dc 0%, #e8c886 38%, #a67a36 52%, #6e5022 58%, #f0d79b 100%) 0 0 / 100% 200%; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(255,160,70,.3)); animation:ws-sheen 9s ease-in-out infinite alternate}
-html.wg-light .ws-title{background:linear-gradient(180deg, #7a561c 0%, #4a320f 55%, #8a6322 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 1px 0 rgba(255,250,235,.8))}
-@keyframes ws-sheen{from{background-position:0 0} to{background-position:0 100%}}
-.ws-sub{max-width:520px; margin:14px auto 0; font:italic 400 19px/1.5 var(--f-fell); color:#ead9b8; text-shadow:0 1px 8px rgba(0,0,0,.8)}
-html.wg-light .ws-sub{color:var(--soft); text-shadow:0 1px 0 rgba(255,250,235,.7)}
-.ws-season{display:inline-flex; align-items:center; gap:12px; margin:24px 0 0; padding:9px 20px 9px 12px; border:1px solid rgba(232,200,134,.45); background:rgba(14,11,8,.62); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); clip-path:var(--chamfer); text-align:left}
-html.wg-light .ws-season{background:rgba(250,244,230,.75); border-color:var(--line3)}
-.ws-season-ico{width:30px; height:30px; flex:none; background:#e8c886; -webkit-mask:var(--ws-si) center / contain no-repeat; mask:var(--ws-si) center / contain no-repeat}
+.ws-title{margin:0; padding-left:.34em; font:500 92px/1 var(--f-goth)!important; letter-spacing:.34em!important; text-transform:uppercase; background:linear-gradient(180deg, #fff8e6 0%, #ead3a0 45%, #b8904c 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 24px rgba(0,0,0,.85))}
+html.wg-light .ws-title{background:linear-gradient(180deg, #6b4a17, #2e1f09); -webkit-background-clip:text; background-clip:text; filter:none}
+.ws-sub{max-width:520px; margin:26px auto 0; font:italic 400 21px/1.55 var(--f-display); color:#e2d9c9; text-shadow:0 2px 12px rgba(0,0,0,.9)}
+html.wg-light .ws-sub{color:var(--soft); text-shadow:none}
+.ws-season{display:inline-flex; align-items:center; gap:12px; margin:34px 0 0; font:400 15px/1.3 var(--f-display); color:#b9af9f}
+.ws-season b{font:500 12px/1 var(--f-goth); letter-spacing:.34em; text-transform:uppercase; color:#efe6d6}
+.ws-season b::after{content:'\00B7'; margin-left:12px; color:#7a7064}
+.ws-season span:last-child{font-style:italic}
+html.wg-light .ws-season{color:var(--muted)} html.wg-light .ws-season b{color:var(--text-strong)}
+.ws-season-ico{width:20px; height:20px; flex:none; background:#dfc084; -webkit-mask:var(--ws-si) center / contain no-repeat; mask:var(--ws-si) center / contain no-repeat}
 html.wg-light .ws-season-ico{background:var(--gold)}
 .ws-season[data-season="estate"]{--ws-si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}
 .ws-season[data-season="autunno"]{--ws-si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19l8-8'/%3E%3C/svg%3E")}
 .ws-season[data-season="inverno"]{--ws-si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 5l2.5-1.5M9.5 20.5L12 19l2.5 1.5'/%3E%3C/svg%3E")}
 .ws-season[data-season="primavera"]{--ws-si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-7M12 14c-4 0-6-3-6-6 2 0 4 1 5 3M12 14c4 0 6-3 6-6-2 0-4 1-5 3M9 6c0-2 1.5-3 3-3s3 1 3 3-1.5 3-3 3-3-1-3-3z'/%3E%3C/svg%3E")}
-.ws-season-t b{display:block; font:600 15px/1.1 var(--f-goth); letter-spacing:.2em; text-transform:uppercase; color:#f5e4bf}
-.ws-season-t small{display:block; margin-top:3px; font:italic 400 14px/1.3 var(--f-fell); color:#d9c49b}
-html.wg-light .ws-season-t b{color:var(--text-strong)}
-html.wg-light .ws-season-t small{color:var(--muted)}
-.ws-cue{display:inline-flex; flex-direction:column; align-items:center; gap:8px; margin:26px 0 0; font:700 12px/1 var(--f-sc); letter-spacing:.3em; text-transform:lowercase; color:#e8c886!important; text-decoration:none!important}
-.ws-cue::after{content:''; width:12px; height:12px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); animation:ws-cue 2.4s ease-in-out infinite}
-html.wg-light .ws-cue{color:var(--gold-text)!important}
-@keyframes ws-cue{0%, 100%{transform:translateY(0) rotate(45deg); opacity:.5} 50%{transform:translateY(5px) rotate(45deg); opacity:1}}
+.ws-cue{display:inline-flex; flex-direction:column; align-items:center; gap:12px; margin:48px 0 0; font:600 11px/1 var(--f-sc); letter-spacing:.5em; padding-left:.5em; text-transform:lowercase; color:#c9bda8!important; text-decoration:none!important}
+.ws-cue::after{content:''; width:1px; height:46px; background:linear-gradient(180deg, #dfc084, transparent); animation:ws-cue 2.6s ease-in-out infinite}
+html.wg-light .ws-cue{color:var(--muted)!important}
+@keyframes ws-cue{0%, 100%{transform:scaleY(.5); transform-origin:top; opacity:.4} 50%{transform:scaleY(1); opacity:1}}
+@media (prefers-reduced-motion: reduce){.ws-orrery svg, .ws-hall::before, .ws-cue::after{animation:none!important}}
 
-/* ---------- gli stendardi dei regni, appesi a un'asta d'ottone ---------- */
-.ws-banners{position:relative; display:flex; justify-content:center; gap:8px; margin:0 -16px; padding:30px 22px 8px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; background:var(--grain), linear-gradient(180deg, var(--frame), var(--panel) 60%, var(--frame))}
-.ws-banners::-webkit-scrollbar{display:none}
-.ws-banners::before{content:''; position:absolute; top:20px; left:3%; right:3%; height:7px; border-radius:4px; background:linear-gradient(180deg, #f0d79b, #a67a36 55%, #5e4219); box-shadow:0 3px 6px rgba(0,0,0,.5)}
-.ws-banners::after{content:''; position:absolute; top:15px; left:calc(3% - 9px); right:calc(3% - 9px); height:17px; background:radial-gradient(circle at 8px 8px, #f0d79b 0 4px, #6e5022 5px, transparent 6px) left / 17px 17px no-repeat, radial-gradient(circle at 8px 8px, #f0d79b 0 4px, #6e5022 5px, transparent 6px) right / 17px 17px no-repeat; pointer-events:none}
-.ws-bn{position:relative; z-index:1; flex:0 0 82px; display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:2px; text-decoration:none!important; transform-origin:50% -6px; transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.ws-bn::before{content:''; position:absolute; top:-8px; left:16px; right:16px; height:12px; background:radial-gradient(circle, transparent 3px, #c39a52 3.5px 5px, transparent 5.5px) left / 12px 12px no-repeat, radial-gradient(circle, transparent 3px, #c39a52 3.5px 5px, transparent 5.5px) right / 12px 12px no-repeat}
-.ws-bn-c{position:relative; display:flex; align-items:flex-start; justify-content:center; width:72px; height:150px; padding-top:34px; box-sizing:border-box; clip-path:var(--swallow); background:linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,240,210,.1) 22%, rgba(0,0,0,.12) 45%, rgba(255,240,210,.08) 66%, rgba(0,0,0,.42)), var(--grain), linear-gradient(180deg, color-mix(in srgb, var(--bc) 78%, #120c08), color-mix(in srgb, var(--bc) 52%, #0b0705)); box-shadow:inset 0 8px 0 rgba(0,0,0,.25); transition:filter .4s}
-.ws-bn-c::before{content:''; position:absolute; inset:5px 5px 0; border:1px solid rgba(240,215,155,.4); border-bottom:0; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 28px), 50% calc(100% - 6px), 0 calc(100% - 28px))}
-.ws-bn-c::after{content:''; position:absolute; left:0; right:0; top:0; height:10px; background:linear-gradient(180deg, rgba(0,0,0,.45), transparent)}
-.ws-bn-c svg{width:36px; height:36px; fill:none; stroke:color-mix(in srgb, var(--bc) 20%, #fff2d8); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
-.ws-bn b{max-width:92px; font:600 10.5px/1.25 var(--f-goth); letter-spacing:.1em; text-align:center; text-transform:uppercase; color:var(--soft); transition:color .3s}
-.ws-bn:hover, .ws-bn:focus-visible{animation:ws-sway 1.6s ease-in-out}
-.ws-bn:hover .ws-bn-c, .ws-bn:focus-visible .ws-bn-c{filter:brightness(1.18) saturate(1.1)}
-.ws-bn:hover b, .ws-bn:focus-visible b{color:var(--gold-text)}
-.ws-bn.is-main .ws-bn-c{width:80px; height:166px}
-.ws-bn-far{margin-left:4px}
-.ws-bn-far:first-of-type{margin-left:18px}
-.ws-bn.is-new .ws-bn-c::after{content:''; top:auto; bottom:30%; left:50%; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#ffb15a; box-shadow:0 0 8px 3px rgba(255,140,50,.7); animation:ws-ember 2s ease-in-out infinite}
-@keyframes ws-sway{0%{transform:rotate(0)} 25%{transform:rotate(2.6deg)} 55%{transform:rotate(-1.8deg)} 80%{transform:rotate(.8deg)} 100%{transform:rotate(0)}}
-@keyframes ws-ember{0%, 100%{opacity:.55} 50%{opacity:1}}
-@media (max-width:1100px){.ws-banners{justify-content:flex-start}}
-@media (prefers-reduced-motion: reduce){.ws-bn, .ws-orrery svg, .ws-hall::before, .ws-title, .ws-emblem, .ws-cue::after{animation:none!important; transition:none!important}}
+/* ---------- titoletti: maiuscoletto con un filo d'oro ---------- */
+.ws-h{display:flex; align-items:center; gap:14px; margin:0 0 22px!important; font:600 11px/1 var(--f-sc)!important; letter-spacing:.46em!important; text-transform:lowercase; color:var(--gold-text)!important}
+.ws-h::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, rgba(var(--acc-rgb),.4), transparent)}
+.ws-more{display:inline-block; margin-top:14px; font:600 11px/1 var(--f-sc); letter-spacing:.3em; text-transform:lowercase; color:var(--gold-text)!important; text-decoration:none!important}
+.ws-more::after{content:' \2192'}
 
-/* ---------- striscia di pergamena ---------- */
-.ws-strip{position:relative; margin:18px auto 30px; padding:11px 34px; width:fit-content; max-width:92%; font:700 12px/1.3 var(--f-sc); letter-spacing:.26em; text-align:center; text-transform:lowercase; color:#f3dfb0; background:linear-gradient(180deg, #6a1a12, #3a0d09); clip-path:polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); box-shadow:inset 0 1px 0 rgba(255,200,160,.18)}
-.ws-strip::before{content:''; position:absolute; inset:4px 18px; border-top:1px solid rgba(240,215,155,.45); border-bottom:1px solid rgba(240,215,155,.45); pointer-events:none}
-.ws-strip i{margin:0 10px; font-style:normal; color:#e6c77e}
+/* ---------- corvi in arrivo: tre notizie in fila ---------- */
+.ws-ravens{margin:40px 0 0; padding:0}
+.ws-ravens .ws-h{justify-content:center}
+.ws-ravens .ws-h::before{content:''; flex:1; height:1px; background:linear-gradient(270deg, rgba(var(--acc-rgb),.4), transparent)}
+.ws-ravens-row{display:grid; grid-template-columns:repeat(3, 1fr)}
+.ws-u{display:block; padding:6px 34px 4px; border-left:1px solid rgba(var(--acc-rgb),.14); text-decoration:none!important; transition:background .3s}
+.ws-u:first-child{border-left:0; padding-left:0}
+.ws-u:last-child{padding-right:0}
+.ws-u time{display:block; font:600 11px/1 var(--f-sc); letter-spacing:.3em; text-transform:lowercase; color:var(--wax2)}
+.ws-u b{display:block; margin:12px 0 8px; font:500 17px/1.3 var(--f-goth); letter-spacing:.12em; text-transform:uppercase; color:var(--text-strong); transition:color .3s}
+.ws-u:hover b{color:var(--gold-text)}
+.ws-u span{display:block; font:400 16px/1.5 var(--f-display); color:var(--muted)}
 
-/* ---------- il focolare: cronaca, corvi, missive, sussurri, concilio ---------- */
-.ws-dash{display:grid; grid-template-columns:1.08fr 1.35fr 1fr; grid-template-areas:"chron live whisp" "rav live council" "quick quick quick"; gap:20px; margin:0 0 10px; padding:0}
-.ws-box{position:relative; min-width:0; padding:24px 22px 20px; border:1px solid var(--line2); background:var(--grain), radial-gradient(ellipse 90% 60% at 50% 0, rgba(255,160,70,.06), transparent 70%), var(--panel); box-shadow:0 0 0 4px var(--frame), 0 0 0 5px var(--line), 0 14px 30px rgba(var(--shade-rgb),.35)}
-.ws-box::before, .ws-box::after{content:''; position:absolute; width:14px; height:14px; border:1.5px solid #a67a36; pointer-events:none}
-.ws-box::before{top:6px; left:6px; border-right:0; border-bottom:0}
-.ws-box::after{bottom:6px; right:6px; border-left:0; border-top:0}
-.ws-h{display:flex; align-items:center; gap:10px; margin:0 0 14px!important; font:600 14px/1 var(--f-goth)!important; letter-spacing:.2em!important; text-transform:uppercase; color:var(--gold-text)!important}
-.ws-h::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, rgba(var(--acc-rgb),.55), transparent)}
-.ws-scroll{max-height:290px; overflow-y:auto; padding-right:6px; scrollbar-width:thin}
-.ws-chron{grid-area:chron}
-.ws-chron p{margin:0 0 12px; font:400 15.5px/1.7 var(--f-display); color:var(--text)}
-.ws-chron p:first-child::first-letter{float:left; margin:5px 10px 0 0; padding:7px 9px 5px; font:400 2.9em/.9 var(--f-glyph); color:#f3dfb0; background:radial-gradient(circle at 30% 25%, #a83a28, #4a140c); border:1px solid #c49a4f; box-shadow:0 0 0 2px var(--panel), 0 0 0 3px rgba(196,154,79,.5)}
-.ws-ravens{grid-area:rav}
-.ws-u{display:block; padding:10px 0 10px 14px; border-left:2px solid var(--line3); text-decoration:none!important; transition:border-color .2s}
-.ws-u+.ws-u{margin-top:6px}
-.ws-u:hover{border-left-color:var(--wax2)}
-.ws-u time{display:block; font:700 11px/1 var(--f-sc); letter-spacing:.14em; text-transform:lowercase; color:var(--wax2)}
-.ws-u b{display:block; margin:5px 0 2px; font:600 13.5px/1.25 var(--f-goth); letter-spacing:.06em; text-transform:uppercase; color:var(--text-strong)}
-.ws-u span{display:block; font:400 14px/1.45 var(--f-display); color:var(--muted)}
-.ws-live{grid-area:live; display:flex; flex-direction:column; padding:22px 16px 16px}
-.ws-live .wg-hub{flex:1; margin:0!important; padding:8px!important; border-radius:2px!important; background:transparent!important; border:0!important}
-.ws-live .wg-hub-pane{height:auto!important; min-height:330px!important}
-.ws-live .tag ol.list{height:262px!important}
-.ws-live .wg-recent-list{max-height:330px!important}
-.ws-live .wg-hub-tabs button.on{background:linear-gradient(180deg, #e9cd8c, #b88c45)!important; border-color:#6e5022!important; color:#24170a!important}
-.ws-live .wg-recent-item{background:var(--panel2)!important; border-left:2px solid var(--line3)!important}
-.ws-live .wg-recent-item .wg-ava img{border:0!important; border-radius:0!important; clip-path:var(--shield)}
-.ws-whispers{grid-area:whisp; display:flex; flex-direction:column}
-.ws-whisper-list{position:relative; flex:1; min-height:150px; margin:0; padding:0; list-style:none}
-.ws-whisper-list li{position:absolute; inset:0; padding:4px 4px 0 30px; font:italic 400 17px/1.55 var(--f-fell); color:var(--soft); opacity:0; transform:translateY(6px); transition:opacity .9s ease, transform .9s ease}
-.ws-whisper-list li::before{content:'\201C'; position:absolute; left:0; top:-6px; font:400 46px/1 var(--f-glyph); color:var(--wax2); opacity:.8}
+/* ---------- il focolare: tre colonne sul nero ---------- */
+.ws-hearth{display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:0; margin:80px 0 0}
+.ws-col{min-width:0; padding:0 36px; border-left:1px solid rgba(var(--acc-rgb),.14)}
+.ws-col:first-child{padding-left:0; border-left:0}
+.ws-col:last-child{padding-right:0}
+.ws-chron p{margin:0 0 14px; font:400 17px/1.7 var(--f-display); color:var(--text)}
+.ws-chron p:first-of-type::first-letter{float:left; margin:6px 10px 0 0; font:400 3.6em/.8 var(--f-glyph); color:var(--gold-text)}
+.ws-whisper-list{position:relative; min-height:118px; margin:0; padding:0; list-style:none}
+.ws-whisper-list li{position:absolute; inset:0; font:italic 400 19px/1.5 var(--f-display); color:var(--soft); opacity:0; transform:translateY(6px); transition:opacity 1s ease, transform 1s ease}
 .ws-whisper-list li.is-on{opacity:1; transform:none}
-.ws-more{align-self:flex-end; margin-top:10px; font:700 11.5px/1 var(--f-sc); letter-spacing:.16em; text-transform:lowercase; color:var(--gold-text)!important}
-.ws-council{grid-area:council}
-.ws-council-list{display:flex; flex-direction:column; gap:12px}
-.ws-mem{display:flex; align-items:center; gap:12px; text-decoration:none!important}
-.ws-pic{position:relative; display:grid; place-items:center; flex:none; width:48px; height:58px; overflow:hidden; clip-path:var(--shield); background:linear-gradient(160deg, #f0d79b, #a67a36 40%, #6e5022 70%, #d8b56d); font:600 20px/1 var(--f-goth); color:#24170a}
-.ws-pic img{position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); object-fit:cover; clip-path:var(--shield)}
-.ws-mem-t b{display:block; font:600 14px/1.15 var(--f-goth); letter-spacing:.08em; text-transform:uppercase; color:var(--text-strong)}
-.ws-mem-t small{display:block; margin-top:3px; font:italic 400 14px/1.2 var(--f-fell); color:var(--gold-text)}
+.ws-council{margin-top:46px}
+.ws-council-list{display:flex; flex-direction:column; gap:14px}
+.ws-mem{display:flex; align-items:center; gap:14px; text-decoration:none!important}
+.ws-pic{position:relative; display:grid; place-items:center; flex:none; width:46px; height:46px; overflow:hidden; border-radius:50%; background:#1d1b18; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.5), 0 0 0 4px #050505, 0 0 0 5px rgba(var(--acc-rgb),.2); font:500 18px/1 var(--f-goth); color:var(--gold-text)}
+html.wg-light .ws-pic{box-shadow:0 0 0 1px rgba(var(--acc-rgb),.5), 0 0 0 4px #e9e0cc, 0 0 0 5px rgba(var(--acc-rgb),.25)}
+.ws-pic img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.ws-mem-t b{display:block; font:500 14px/1.15 var(--f-goth); letter-spacing:.16em; text-transform:uppercase; color:var(--text-strong)}
+.ws-mem-t small{display:block; margin-top:4px; font:italic 400 15px/1.2 var(--f-display); color:var(--muted)}
 .ws-mem:hover .ws-mem-t b{color:var(--gold-text)}
-.ws-quick{grid-area:quick; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:6px 0 0}
-.ws-quick a{padding:11px 18px 10px; border:1px solid var(--line3); background:linear-gradient(180deg, color-mix(in srgb, var(--iron2) 55%, var(--panel3)), var(--panel2)); clip-path:var(--chamfer); font:700 12.5px/1 var(--f-sc); letter-spacing:.14em; text-transform:lowercase; color:var(--soft)!important; text-decoration:none!important; transition:filter .2s, color .2s}
-.ws-quick a:hover{color:var(--text-strong)!important; filter:brightness(1.2)}
-.ws-quick a.is-main{background:linear-gradient(180deg, #e9cd8c, #c49a4f 52%, #9a7232); border-color:#6e5022; color:#24170a!important}
-html.wg-light .ws-quick a{background:linear-gradient(180deg, #f6eedc, #e3d4b4)}
-html.wg-light .ws-quick a.is-main{background:linear-gradient(180deg, #e9cd8c, #c49a4f 52%, #9a7232)}
-@media screen and (max-width:1000px){.ws-dash{grid-template-columns:1fr 1fr; grid-template-areas:"chron whisp" "live live" "rav council" "quick quick"}}
+
+/* ultime missive (tagboard, forum, gdr) sul nero */
+.ws-live .wg-hub{margin:0!important; padding:0!important; background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important}
+.ws-live .wg-hub-tabs{gap:0!important; border-bottom:1px solid rgba(var(--acc-rgb),.16)!important}
+.ws-live .wg-hub-tabs button{height:36px!important; border:0!important; border-bottom:1px solid transparent!important; background:transparent!important; color:var(--muted)!important; font:600 11px/1 var(--f-sc)!important; letter-spacing:.3em!important; text-transform:lowercase!important; clip-path:none!important}
+.ws-live .wg-hub-tabs button.on{background:transparent!important; color:var(--gold-text)!important; border-bottom-color:var(--gold)!important}
+.ws-live .wg-hub-tabs svg{display:none}
+.ws-live .wg-hub-pane{height:auto!important; min-height:300px!important; padding:14px 0 0!important}
+.ws-live .tag ol.list{height:250px!important}
+.ws-live .wg-recent-list{max-height:320px!important}
+.ws-live .wg-recent-item{background:transparent!important; border:0!important; border-bottom:1px solid rgba(var(--acc-rgb),.1)!important; padding:10px 0!important}
+.ws-live .wg-recent-item .wg-ava img{border:0!important; border-radius:50%!important}
+.ws-live .wg-tm .tmsg{background:transparent!important; border:0!important; border-left:1px solid rgba(var(--acc-rgb),.35)!important; border-radius:0!important; padding:2px 0 2px 12px!important; font:400 15px/1.5 var(--f-display)!important; color:var(--text)!important}
+.ws-live .tag form{border-top:1px solid rgba(var(--acc-rgb),.16)!important}
+.ws-live .tag textarea{background:transparent!important; border:1px solid rgba(var(--acc-rgb),.25)!important; border-radius:0!important}
+.ws-live .tag form button{background:transparent!important; border:1px solid rgba(var(--acc-rgb),.5)!important; color:var(--gold-text)!important; clip-path:none!important; font:600 11px/1 var(--f-sc)!important; letter-spacing:.3em!important}
+
+/* ---------- collegamenti rapidi ---------- */
+.ws-quick{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 0; margin:70px 0 0; padding:22px 0; border-top:1px solid rgba(var(--acc-rgb),.14); border-bottom:1px solid rgba(var(--acc-rgb),.14)}
+.ws-quick a{padding:0 22px; font:600 11px/1 var(--f-sc); letter-spacing:.34em; text-transform:lowercase; color:var(--muted)!important; text-decoration:none!important; border-left:1px solid rgba(var(--acc-rgb),.2)}
+.ws-quick a:first-child{border-left:0}
+.ws-quick a:hover, .ws-quick a.is-main{color:var(--gold-text)!important}
+
+@media screen and (max-width:1000px){
+ .ws-hearth{grid-template-columns:1fr 1fr; gap:50px 0}
+ .ws-hearth .ws-side{grid-column:1 / -1; padding:0; border-left:0}
+ .ws-ravens-row{grid-template-columns:1fr; gap:24px}
+ .ws-u{border-left:0; padding:0}
+}
 @media screen and (max-width:680px){
- .ws-hall{min-height:480px; margin:0 -10px; padding:50px 16px 44px}
- .ws-title{font-size:44px!important}
- .ws-orrery{width:460px; height:460px; margin:-230px 0 0 -230px}
- .ws-dash{grid-template-columns:1fr; grid-template-areas:"chron" "live" "whisp" "rav" "council" "quick"}
- .ws-banners{margin:0 -10px}
+ .ws-hall{min-height:560px; margin:0 -10px; padding:60px 16px}
+ .ws-title{font-size:46px!important; letter-spacing:.2em!important}
+ .ws-orrery{width:480px; height:480px; margin:-240px 0 0 -240px}
+ .ws-hearth{grid-template-columns:1fr}
+ .ws-col{padding:0; border-left:0}
 }
