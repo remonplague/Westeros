@@ -94,3 +94,7 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   codice, con ritratto ad arco acuto e capolettera miniato. Ornamenti in src/ornaments.py (genera
   src/orn.css), strato in src/v6.css e src/v6.js. La v5 resta disponibile: basta rimettere @v5 nei riquadri
   (e il riquadro homepage della v5, nella release v5).
+- **v7**: sezioni di gioco come "indice" del codice (elenco con numeri romani e anteprima con immagine,
+  sigillo, citazione e descrizione); si torna alla fisarmonica della v4-v6 con gameLayout: "nastro" in
+  src/config.js. Barra laterale destra di nuovo con i capitoli (sigilli). Nei messaggi ritratto piu' in basso
+  e testo piu' grande.

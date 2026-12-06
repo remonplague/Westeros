@@ -82,6 +82,8 @@ var WG_CONFIG = {
   stripCategories: [],
   housesPage: "",
   gameCategories: ["I Sette Regni", "Oltre i Regni", "Corvi e trame"],
+  /* sezioni di gioco in homepage: "indice" (elenco miniato con anteprima) oppure "nastro" (regioni a fisarmonica) */
+  gameLayout: "indice",
   realmCategories: [],
   guideCategory: "",
   avatars: true,
@@ -8357,6 +8359,7 @@ var WG_CONFIG = {
     });
   }
   function build() {
+    if (((window.WG_CONFIG || {}).gameLayout || "nastro") !== "nastro") return;
     var game = ((window.WG_CONFIG || {}).gameCategories || []).map(function (x) {
       return String(x).toLowerCase();
     });
@@ -8593,6 +8596,109 @@ var WG_CONFIG = {
       );
   }
 
+  /* sezioni di gioco: l'indice del codice. A destra l'elenco delle terre con il numero romano,
+     a sinistra l'anteprima (immagine, sigillo, descrizione) che cambia al passaggio del mouse */
+  var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"];
+  function esc(x) {
+    return String(x || "").replace(/[&<>"']/g, function (c) {
+      return "&#" + c.charCodeAt(0) + ";";
+    });
+  }
+  function indice() {
+    if ((C.gameLayout || "nastro") !== "indice") return;
+    var game = (C.gameCategories || []).map(fold);
+    [].slice.call(d.querySelectorAll(".board > li.skin_tbl")).forEach(function (cat) {
+      var t = one(".mtitle", cat),
+        name = t ? fold(t.getAttribute("data-ghost") || t.textContent) : "";
+      if (game.indexOf(name) < 0 && !cat.classList.contains("wg-cat-game")) return;
+      var list = one(".big_list", cat),
+        main = one(".mainbg", cat);
+      if (!list || !main) return;
+      if (list.getAttribute("data-ws-ix")) {
+        if (list._wsRefresh) list._wsRefresh();
+        return;
+      }
+      var cards = [].filter.call(list.children, function (x) {
+        return x.classList.contains("wg-card");
+      });
+      if (!cards.length) return;
+      list.setAttribute("data-ws-ix", "1");
+      cat.classList.add("ws-index");
+      var v = d.createElement("div");
+      v.className = "ws-ix-view";
+      v.innerHTML =
+        '<div class="ws-ix-img" aria-hidden="true"><i></i><i></i></div>' +
+        '<div class="ws-ix-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+        '<span class="ws-ix-seal" aria-hidden="true"></span><q class="ws-ix-quote"></q>' +
+        '<div class="ws-ix-cap"><span class="ws-ix-num"></span><b class="ws-ix-name"></b><p class="ws-ix-desc"></p><a class="ws-ix-go" href="#">entra</a></div>';
+      main.insertBefore(v, list);
+      var imgs = v.querySelectorAll(".ws-ix-img i"),
+        flip = 0,
+        cur = null,
+        tot = ROMAN[cards.length - 1] || String(cards.length);
+      function show(li) {
+        if (!li) return;
+        var i = cards.indexOf(li);
+        cards.forEach(function (x) {
+          x.classList.toggle("is-on", x === li);
+        });
+        var a = one(".wg-card-title a", li),
+          href = a ? a.getAttribute("href") : "#",
+          img = li.style.getPropertyValue("--img") || getComputedStyle(li).getPropertyValue("--img"),
+          sec = C.sections ? C.sections[li.id] : null,
+          desc = one(".wg-card-desc", li),
+          seal = one(".ws-card-seal", li),
+          head = "";
+        if (desc) {
+          var c = desc.cloneNode(true),
+            pl = one(".ws-places", c);
+          if (pl) pl.remove();
+          head = c.textContent.replace(/\s+/g, " ").trim();
+        }
+        if (cur !== li) {
+          var nx = imgs[flip ^ 1];
+          nx.style.backgroundImage = img || "none";
+          nx.classList.add("on");
+          imgs[flip].classList.remove("on");
+          flip ^= 1;
+        }
+        cur = li;
+        var acc = li.style.getPropertyValue("--acc");
+        if (acc) v.style.setProperty("--acc", acc);
+        one(".ws-ix-num", v).innerHTML = esc(ROMAN[i] || i + 1) + "<small> / " + esc(tot) + "</small>";
+        one(".ws-ix-name", v).textContent = a ? a.textContent : "";
+        one(".ws-ix-desc", v).textContent = head;
+        one(".ws-ix-quote", v).textContent = (sec && sec.quote) || "";
+        one(".ws-ix-seal", v).innerHTML = seal ? seal.innerHTML : "";
+        var go = one(".ws-ix-go", v);
+        go.setAttribute("href", href);
+        go.innerHTML = "entra <span>" + esc(a ? a.textContent : "") + "</span>";
+      }
+      cards.forEach(function (li, i) {
+        li.setAttribute("data-ix", ROMAN[i] || String(i + 1));
+        li.addEventListener("mouseenter", function () {
+          show(li);
+        });
+        li.addEventListener("focusin", function () {
+          show(li);
+        });
+        li.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("a")) return;
+          var a = one(".wg-card-title a", li);
+          if (a) location.href = a.href;
+        });
+      });
+      list._wsRefresh = function () {
+        show(cur);
+      };
+      show(
+        cards.filter(function (x) {
+          return x.classList.contains("on");
+        })[0] || cards[0],
+      );
+    });
+  }
+
   function run(W) {
     safe(hero);
     safe(afterBoard);
@@ -8617,6 +8723,7 @@ var WG_CONFIG = {
 
   function boot() {
     safe(hero);
+    safe(indice);
     if (!one(".ws-grain")) d.body.insertAdjacentHTML("beforeend", '<div class="ws-grain" aria-hidden="true"></div>');
     onScroll();
   }
