@@ -3041,8 +3041,9 @@ html.ws-banded .container>.header{display:none!important}
 .ws-band-bg{position:absolute; left:0; right:0; top:-40px; bottom:-80px; z-index:-3; background:#0d0c0b center 38% / cover no-repeat; filter:brightness(.5) saturate(.82); animation:ws-ken 34s ease-out both; will-change:transform}
 @keyframes ws-ken{from{scale:1.12} to{scale:1}}
 .ws-band-veil{position:absolute; inset:0; z-index:-2; background:linear-gradient(180deg, rgba(7,6,6,.82), rgba(7,6,6,.15) 34%, rgba(7,6,6,.25) 62%, #070606 99%), radial-gradient(ellipse 75% 95% at 50% 45%, transparent 38%, rgba(7,6,6,.72))}
-.ws-band-veil::after{content:''; position:absolute; left:0; right:0; bottom:0; height:70%; background:var(--t-fog) 0 100% / 1200px 400px repeat-x; opacity:.1; -webkit-mask:linear-gradient(180deg, transparent, #000 55%, #000 80%, transparent); mask:linear-gradient(180deg, transparent, #000 55%, #000 80%, transparent); animation:ws-fog 90s linear infinite}
-@keyframes ws-fog{to{background-position:-1200px 100%}}
+.ws-band-veil{overflow:hidden}
+.ws-band-veil::after{content:''; position:absolute; left:0; bottom:0; width:calc(100% + 1200px); height:70%; background:var(--t-fog) 0 100% / 1200px 400px repeat-x; opacity:.1; -webkit-mask:linear-gradient(180deg, transparent, #000 55%, #000 80%, transparent); mask:linear-gradient(180deg, transparent, #000 55%, #000 80%, transparent); will-change:transform; animation:ws-fogx 90s linear infinite}
+@keyframes ws-fogx{to{transform:translate3d(-1200px,0,0)}}
 .ws-band-frame{position:absolute; z-index:-1; left:max(24px, calc(50% - 680px)); right:max(24px, calc(50% - 680px)); top:94px; bottom:18px; pointer-events:none}
 .ws-band-frame i, .ws-hero-frame i{position:absolute; width:46px; height:46px; background:linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); opacity:.7; -webkit-mask:var(--m-tl) center / contain no-repeat; mask:var(--m-tl) center / contain no-repeat}
 .ws-band-frame i:nth-child(1), .ws-hero-frame i:nth-child(1){left:0; top:0}
@@ -3347,7 +3348,7 @@ html body#topic .al3-game .av-narr::first-letter{float:left; margin:6px 14px 0 0
 /* la testata: il titolo entra come nei titoli di testa */
 @keyframes ws-cine{0%{opacity:0; letter-spacing:.7em; filter:blur(8px)} 100%{opacity:1; filter:blur(0)}}
 @media (prefers-reduced-motion: no-preference){
- .ws-hero-title{animation:ws-cine 2.4s .3s cubic-bezier(.2,.8,.2,1) both!important}
+ .ws-hero-title{animation:ws-cine 1.3s .1s cubic-bezier(.2,.8,.2,1) both!important}
 }
 
 @media screen and (max-width: 860px){
@@ -3371,3 +3372,15 @@ html body .board>li.ws-index .big_list>li.wg-card{grid-template-columns:58px min
 .board>li.ws-index .big_list>li.wg-card .wg-last-when{grid-area:when; font:600 10px/1.2 var(--f-sc)!important; letter-spacing:.08em; color:var(--faint)!important; white-space:nowrap}
 .ws-band .wg-sec-acts{top:-44px!important; right:0!important}
 .ws-band .wg-sec-head .wg-sec-text h2{font-size:clamp(38px, 4.8vw, 64px)!important; padding-right:70px}
+
+/* =====================================================================
+   v9 - leggerezza: niente velo di grana sopra tutta la pagina, niente sfocatura dietro la barra,
+   gli stemmi dei capitoli si animano solo al passaggio, testate ferme quando non si vedono
+   ===================================================================== */
+.ws-grain{display:none!important}
+html.ws-scrolled body .wg-topbar, html:not(.ws-banded) body .wg-topbar{-webkit-backdrop-filter:none!important; backdrop-filter:none!important; background:rgba(5,5,5,.97)!important}
+html.wg-light.ws-scrolled body .wg-topbar, html.wg-light:not(.ws-banded) body .wg-topbar{background:rgba(240,232,215,.98)!important}
+.ws-arc *{animation-play-state:paused!important}
+.board>li.ws-chapter:hover .ws-arc *{animation-play-state:running!important}
+.ws-band.is-off *, .ws-band.is-off .ws-band-veil::after{animation-play-state:paused!important}
+.ws-band-veil::before{content:''; position:absolute; inset:0; background:var(--t-grain) 0 0 / 220px 220px; opacity:.07; pointer-events:none}

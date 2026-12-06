@@ -20,6 +20,10 @@ function wsGroup(u, fb) {
 function wsArt(p) {
   return "https://cdn" + p.charAt(0) + ".artstation.com/p/assets/images/images/" + p.slice(2);
 }
+/* versione media per i quadri delle sezioni (la fascia in cima alla sezione torna alla grande) */
+function wsArtM(p) {
+  return wsArt(p).replace("/large/", "/medium/");
+}
 function wsPhoto(id, w) {
   return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&auto=format&fit=crop&sat=-25" : "";
 }
@@ -128,32 +132,32 @@ var WG_CONFIG = {
   },
   /* sezioni: colore, foto (Unsplash), citazione */
   sections: {
-    f65112848: { acc: "#C39A52", img: wsArt("a~057/078/748/large/kieran-belshaw-smallcouncil-001-1.jpg"), quote: "Prima di giurare, si leggono le leggi del regno." },
-    f65112849: { acc: "#C39A52", img: wsArt("a~007/061/180/large/kieran-belshaw-inn-at-the-crossrox-intdoorview-v002.jpg"), quote: "Ogni viaggiatore dice il proprio nome al cancello." },
-    f65112850: { acc: "#B85A3C", img: wsArt("a~064/893/958/large/kieran-belshaw-grandseptdoorview-v004.jpg"), quote: "I bandi della corte, inchiodati alla porta del salone." },
-    f65112851: { acc: "#9A8A74", img: wsArt("b~003/002/639/large/kieran-belshaw-dothraki-daenerys-shipsideprows-v007.jpg"), quote: "Stendardi amici, giunti da altre terre." },
-    f65112852: { acc: "#C39A52", img: wsArt("b~002/913/923/large/kieran-belshaw-bearisland-hall-v005.jpg"), quote: "Registrati e sigillati dai maestri della Cittadella." },
-    f65112853: { acc: "#C39A52", img: wsArt("a~002/858/736/large/kieran-belshaw-cersei-chamber-v011.jpg"), quote: "Inchiostro ancora fresco, in attesa di ceralacca." },
-    f65112854: { acc: "#B03A2E", img: wsArt("b~018/093/209/large/kieran-belshaw-redkeepgate-danysview-v014copy.jpg"), quote: "Ogni stemma racconta una guerra, ogni motto una promessa." },
-    f65112855: { acc: "#C39A52", img: wsArt("a~002/858/878/large/kieran-belshaw-poison-room-v007.jpg"), quote: "Un volto da prestare a un nome nuovo." },
-    f65112856: { acc: "#B85A3C", img: wsArt("a~017/574/292/large/kieran-belshaw-winterfell-castle-aryapov-v004.jpg"), quote: "Il sangue chiama il sangue, e i debiti chiamano i debitori." },
-    f65112857: { acc: "#A3B1B8", img: wsArt("b~017/762/511/large/kieran-belshaw-winterfell-maincourtyard-v005.jpg"), quote: "Nel Nord la neve cancella le orme, non i torti." },
-    f65112858: { acc: "#5E8C80", img: wsArt("b~002/859/177/large/kieran-belshaw-pyke-ropebridge-v011a.jpg"), quote: "Ciò che il mare prende, il ferro lo riscatta." },
-    f65123229: { acc: "#4A86A8", img: wsArt("b~002/913/933/large/kieran-belshaw-riverrun-drawbridgetower-v011a.jpg"), quote: "Ogni guado ha visto passare un esercito." },
-    f65123230: { acc: "#8EB2E0", img: wsArt("b~000/725/423/large/kieran-belshaw-inn-at-the-vale-v004bweb.jpg"), quote: "Alti come le vette, e altrettanto freddi." },
-    f65123231: { acc: "#D4A72C", img: wsArt("b~017/835/469/large/kieran-belshaw-kingslandinggate-lannisterbanners-v003acopy.jpg"), quote: "L’oro scorre nelle colline come il sangue nelle vene." },
-    f65123232: { acc: "#B03A2E", img: wsArt("b~017/890/533/large/kieran-belshaw-kl-troopsentering-v002copy.jpg"), quote: "Mille torri, mille orecchie, un solo trono." },
-    f65123233: { acc: "#7AA255", img: wsArt("b~002/957/567/large/kieran-belshaw-citadel-library-interior-v009-spiralstaircase.jpg"), quote: "Anche la rosa più dolce nasconde le spine." },
-    f65123234: { acc: "#8A7BB8", img: wsArt("a~070/657/512/large/kieran-belshaw-stormsendside-v001.jpg"), quote: "Qui le tempeste hanno un nome, e un rancore." },
-    f65123235: { acc: "#D9783A", img: wsArt("b~091/925/685/large/kieran-belshaw-harboursketch-01-v002.webp"), quote: "Il sole non perdona, e Dorne nemmeno." },
-    f65123236: { acc: "#CFE3EA", img: wsArt("a~002/913/960/large/kieran-belshaw-thegift-wildlingcamp-v005.jpg"), quote: "Oltre il ghiaccio, la notte è più lunga." },
-    f65123237: { acc: "#B0619A", img: wsArt("b~000/725/419/large/kieran-belshaw-meereen-slums-v004web.jpg"), quote: "Ogni porto ha un prezzo, ogni prezzo un porto." },
-    f65123238: { acc: "#9A8A74", img: wsArt("b~091/928/627/large/kieran-belshaw-01.webp"), quote: "Ali scure, parole scure." },
-    f65123239: { acc: "#B85A3C", img: wsArt("a~002/914/006/large/kieran-belshaw-battle-of-bastards-bodypiles-v005.jpg"), quote: "Quando i lord muovono le armate, i regni tremano." },
-    f65123240: { acc: "#8A7BB8", img: wsArt("b~007/060/885/large/kieran-belshaw-black-cell-v010.jpg"), quote: "Gli uccellini cantano a chi sa ascoltare." },
+    f65112848: { acc: "#C39A52", img: wsArtM("a~057/078/748/large/kieran-belshaw-smallcouncil-001-1.jpg"), quote: "Prima di giurare, si leggono le leggi del regno." },
+    f65112849: { acc: "#C39A52", img: wsArtM("a~007/061/180/large/kieran-belshaw-inn-at-the-crossrox-intdoorview-v002.jpg"), quote: "Ogni viaggiatore dice il proprio nome al cancello." },
+    f65112850: { acc: "#B85A3C", img: wsArtM("a~064/893/958/large/kieran-belshaw-grandseptdoorview-v004.jpg"), quote: "I bandi della corte, inchiodati alla porta del salone." },
+    f65112851: { acc: "#9A8A74", img: wsArtM("b~003/002/639/large/kieran-belshaw-dothraki-daenerys-shipsideprows-v007.jpg"), quote: "Stendardi amici, giunti da altre terre." },
+    f65112852: { acc: "#C39A52", img: wsArtM("b~002/913/923/large/kieran-belshaw-bearisland-hall-v005.jpg"), quote: "Registrati e sigillati dai maestri della Cittadella." },
+    f65112853: { acc: "#C39A52", img: wsArtM("a~002/858/736/large/kieran-belshaw-cersei-chamber-v011.jpg"), quote: "Inchiostro ancora fresco, in attesa di ceralacca." },
+    f65112854: { acc: "#B03A2E", img: wsArtM("b~018/093/209/large/kieran-belshaw-redkeepgate-danysview-v014copy.jpg"), quote: "Ogni stemma racconta una guerra, ogni motto una promessa." },
+    f65112855: { acc: "#C39A52", img: wsArtM("a~002/858/878/large/kieran-belshaw-poison-room-v007.jpg"), quote: "Un volto da prestare a un nome nuovo." },
+    f65112856: { acc: "#B85A3C", img: wsArtM("a~017/574/292/large/kieran-belshaw-winterfell-castle-aryapov-v004.jpg"), quote: "Il sangue chiama il sangue, e i debiti chiamano i debitori." },
+    f65112857: { acc: "#A3B1B8", img: wsArtM("b~017/762/511/large/kieran-belshaw-winterfell-maincourtyard-v005.jpg"), quote: "Nel Nord la neve cancella le orme, non i torti." },
+    f65112858: { acc: "#5E8C80", img: wsArtM("b~002/859/177/large/kieran-belshaw-pyke-ropebridge-v011a.jpg"), quote: "Ciò che il mare prende, il ferro lo riscatta." },
+    f65123229: { acc: "#4A86A8", img: wsArtM("b~002/913/933/large/kieran-belshaw-riverrun-drawbridgetower-v011a.jpg"), quote: "Ogni guado ha visto passare un esercito." },
+    f65123230: { acc: "#8EB2E0", img: wsArtM("b~000/725/423/large/kieran-belshaw-inn-at-the-vale-v004bweb.jpg"), quote: "Alti come le vette, e altrettanto freddi." },
+    f65123231: { acc: "#D4A72C", img: wsArtM("b~017/835/469/large/kieran-belshaw-kingslandinggate-lannisterbanners-v003acopy.jpg"), quote: "L’oro scorre nelle colline come il sangue nelle vene." },
+    f65123232: { acc: "#B03A2E", img: wsArtM("b~017/890/533/large/kieran-belshaw-kl-troopsentering-v002copy.jpg"), quote: "Mille torri, mille orecchie, un solo trono." },
+    f65123233: { acc: "#7AA255", img: wsArtM("b~002/957/567/large/kieran-belshaw-citadel-library-interior-v009-spiralstaircase.jpg"), quote: "Anche la rosa più dolce nasconde le spine." },
+    f65123234: { acc: "#8A7BB8", img: wsArtM("a~070/657/512/large/kieran-belshaw-stormsendside-v001.jpg"), quote: "Qui le tempeste hanno un nome, e un rancore." },
+    f65123235: { acc: "#D9783A", img: wsArtM("b~091/925/685/large/kieran-belshaw-harboursketch-01-v002.webp"), quote: "Il sole non perdona, e Dorne nemmeno." },
+    f65123236: { acc: "#CFE3EA", img: wsArtM("a~002/913/960/large/kieran-belshaw-thegift-wildlingcamp-v005.jpg"), quote: "Oltre il ghiaccio, la notte è più lunga." },
+    f65123237: { acc: "#B0619A", img: wsArtM("b~000/725/419/large/kieran-belshaw-meereen-slums-v004web.jpg"), quote: "Ogni porto ha un prezzo, ogni prezzo un porto." },
+    f65123238: { acc: "#9A8A74", img: wsArtM("b~091/928/627/large/kieran-belshaw-01.webp"), quote: "Ali scure, parole scure." },
+    f65123239: { acc: "#B85A3C", img: wsArtM("a~002/914/006/large/kieran-belshaw-battle-of-bastards-bodypiles-v005.jpg"), quote: "Quando i lord muovono le armate, i regni tremano." },
+    f65123240: { acc: "#8A7BB8", img: wsArtM("b~007/060/885/large/kieran-belshaw-black-cell-v010.jpg"), quote: "Gli uccellini cantano a chi sa ascoltare." },
     f65123241: { acc: "#B49866", img: wsPhoto("1652862730477-782a6dcb2385"), quote: "Vino caldo, fuoco acceso, nessuna spada sul tavolo." },
     f65123242: { acc: "#B49866", img: wsPhoto("1586165368502-1bad197a6461"), quote: "Ogni gioco è un piccolo trono." },
-    f65123243: { acc: "#9A8A74", img: wsArt("b~018/171/229/large/kieran-belshaw-throneroom-destroyed-v008copy.jpg"), quote: "Storie concluse, custodite dai maestri." },
+    f65123243: { acc: "#9A8A74", img: wsArtM("b~018/171/229/large/kieran-belshaw-throneroom-destroyed-v008copy.jpg"), quote: "Storie concluse, custodite dai maestri." },
   },
 };
 (function (c) {
@@ -7919,9 +7923,11 @@ var WG_CONFIG = {
     var ctx = cv.getContext("2d"),
       W = 0,
       H = 0,
-      dpr = Math.min(window.devicePixelRatio || 1, 2),
+      dpr = 1,
       P = [],
-      N = season === "inverno" ? 90 : season === "autunno" ? 34 : 60,
+      N = season === "inverno" ? 70 : season === "autunno" ? 26 : 38,
+      lastT = 0,
+      ember = d.createElement("canvas"),
       run = true;
     function light() {
       return d.documentElement.classList.contains("wg-light");
@@ -7955,7 +7961,24 @@ var WG_CONFIG = {
       return p;
     }
     for (var i = 0; i < N; i++) P.push(spawn({}, true));
-    function draw() {
+    /* una brace disegnata una volta sola e poi copiata: molto piu' leggera di un gradiente per particella */
+    ember.width = ember.height = 32;
+    (function () {
+      var c = ember.getContext("2d"),
+        g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, "rgba(255,205,130,1)");
+      g.addColorStop(0.35, "rgba(255,140,50,.6)");
+      g.addColorStop(1, "rgba(255,90,20,0)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, 32, 32);
+    })();
+    function draw(now) {
+      /* 30 fotogrammi al secondo bastano per braci e neve */
+      if (now && now - lastT < 32) {
+        if (run && !still) requestAnimationFrame(draw);
+        return;
+      }
+      lastT = now || 0;
       ctx.clearRect(0, 0, W, H);
       var L = light();
       for (var i = 0; i < P.length; i++) {
@@ -7986,16 +8009,14 @@ var WG_CONFIG = {
           a = Math.max(0, Math.min(1, (H - p.y) / H)) * (0.5 + 0.5 * Math.sin(p.ph * 3));
           if (L) {
             ctx.fillStyle = "rgba(150,110,50," + a * 0.45 + ")";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, 6.283);
+            ctx.fill();
           } else {
-            var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-            g.addColorStop(0, "rgba(255,205,130," + a + ")");
-            g.addColorStop(0.35, "rgba(255,140,50," + a * 0.6 + ")");
-            g.addColorStop(1, "rgba(255,90,20,0)");
-            ctx.fillStyle = g;
+            ctx.globalAlpha = a;
+            ctx.drawImage(ember, p.x - p.r * 4, p.y - p.r * 4, p.r * 8, p.r * 8);
+            ctx.globalAlpha = 1;
           }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, L ? p.r : p.r * 4, 0, 6.283);
-          ctx.fill();
         }
       }
       if (run && !still) requestAnimationFrame(draw);
@@ -8527,6 +8548,8 @@ var WG_CONFIG = {
       if (v2 && v2.indexOf("url(") > -1) img = v2.trim();
     }
     if (!img && C.banners && C.banners[0]) img = 'url("' + C.banners[0] + '")';
+    /* nella fascia serve la versione grande dell'illustrazione */
+    if (img.indexOf("artstation.com") > -1) img = img.replace("/medium/", "/large/");
     var b = d.createElement("div");
     b.className = "ws-band ws-band-" + (d.body.id || "page") + (head ? " ws-band-sec" : "");
     if (sec && sec.acc) b.style.setProperty("--acc", sec.acc);
@@ -8718,6 +8741,18 @@ var WG_CONFIG = {
     });
   }
 
+  /* testate fuori dallo schermo: animazioni in pausa */
+  function watchOff() {
+    if (!("IntersectionObserver" in window)) return;
+    [].slice.call(d.querySelectorAll(".ws-hero, .ws-band")).forEach(function (el) {
+      if (el.getAttribute("data-ws-io")) return;
+      el.setAttribute("data-ws-io", "1");
+      new IntersectionObserver(function (es) {
+        el.classList.toggle("is-off", !(es[0] && es[0].isIntersecting));
+      }).observe(el);
+    });
+  }
+
   function run(W) {
     safe(hero);
     safe(afterBoard);
@@ -8744,6 +8779,7 @@ var WG_CONFIG = {
     safe(hero);
     safe(indice);
     safe(narrTrim);
+    safe(watchOff);
     if (!one(".ws-grain")) d.body.insertAdjacentHTML("beforeend", '<div class="ws-grain" aria-hidden="true"></div>');
     onScroll();
   }

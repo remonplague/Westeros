@@ -102,3 +102,7 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   Kieran Belshaw (Game of Thrones / House of the Dragon, ArtStation) come segnaposto nella testata e nelle
   sezioni (wsArt in src/config.js), titolo che entra come nei titoli di testa; messaggi con testo a 18px e
   ritratto piu' in alto; la scheda nei messaggi di gioco ha lo stesso arco acuto, capolettera color sangue.
+- **v9**: piu' leggera. Nebbia mossa con transform (niente ridisegno continuo), braci a 30 fotogrammi con una
+  sola immagine riusata, niente velo di grana su tutta la pagina e niente sfocatura dietro la barra,
+  stemmi dei capitoli animati solo al passaggio, testate in pausa quando non si vedono, versione media
+  delle illustrazioni nei quadri delle sezioni, entrata della testata piu' rapida.
