@@ -83,3 +83,6 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   le candele si accendono, la saracinesca si alza. Testate delle sezioni come scene a tutta larghezza,
   discussioni in righe sottili, cornici dei ritratti piu' sobrie. Il file `src/v4.css` e' l'ultimo
   strato della grafica.
+- **v5**: nomi delle regioni ruotati (gli apostrofi restano al loro posto), niente doppia testata
+  nelle pagine delle sezioni, testata piu' bassa nelle discussioni, barra di ordinamento sobria,
+  focolare allineato a sinistra.

@@ -2797,7 +2797,7 @@ html.wg-light .board .big_list>li.wg-card.has-img::before{filter:brightness(.95)
 html.wg-light .board>li.ws-realm .big_list>li.wg-card::after{background:linear-gradient(180deg, rgba(5,5,5,.45), transparent 28%, transparent 42%, rgba(5,5,5,.9))}
 .board>li.ws-realm .big_list>li.wg-card .wg-card-top{position:absolute; z-index:2; left:0; right:0; bottom:0; display:block!important; padding:0 0 30px}
 .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-top{padding-bottom:116px}
-.board>li.ws-realm .big_list>li.wg-card .wg-card-title{position:absolute; left:50%; bottom:34px; margin:0!important; padding:0!important; writing-mode:vertical-rl; transform:translateX(-50%) rotate(180deg); white-space:nowrap; font:500 14px/1 var(--f-goth)!important; letter-spacing:.34em!important; color:#efe6d6!important; text-shadow:0 2px 8px rgba(0,0,0,.9)!important; transition:opacity .4s}
+.board>li.ws-realm .big_list>li.wg-card .wg-card-title{position:absolute; left:50%; bottom:34px; margin:0!important; padding:0!important; writing-mode:horizontal-tb; transform-origin:0 0; transform:rotate(-90deg) translateY(-50%); white-space:nowrap; font:500 14px/1 var(--f-goth)!important; letter-spacing:.34em!important; color:#efe6d6!important; text-shadow:0 2px 8px rgba(0,0,0,.9)!important; transition:opacity .4s}
 .board>li.ws-realm .big_list>li.wg-card .wg-card-title a{color:inherit!important}
 .board>li.ws-realm .big_list>li.wg-card .wg-card-desc, .board>li.ws-realm .big_list>li.wg-card .wg-card-bar{opacity:0; visibility:hidden; transition:opacity .5s .1s, visibility 0s .6s}
 .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-title{position:static; writing-mode:horizontal-tb; transform:none; margin:0 0 10px!important; padding:0 40px!important; font-size:34px!important; letter-spacing:.2em!important; white-space:normal; animation:ws-rise .7s cubic-bezier(.2,.8,.2,1) both}
@@ -2896,3 +2896,12 @@ html.wg-light .al-side, html.wg-light .al-cast, html.wg-light .av-pop-card{backg
 html.wg-light .al-rail{background:rgba(243,236,221,.94)!important}
 html.wg-light .al-side-tab{background:#f3ecdd!important}
 #FFA-box .FFA-element{background:transparent!important; border-color:rgba(var(--acc-rgb),.16)!important}
+
+/* v5: niente doppia testata nelle sezioni, barra di ordinamento sobria, focolare allineato a sinistra */
+body#forum .container>.header{display:none!important}
+body#topic .container>.header{height:150px!important}
+body#topic .container>.header a>span:not(.wg-tagline){font-size:38px!important}
+:is(#forum, #search) .forum .title.bottom{background:transparent!important; border:0!important; border-top:1px solid rgba(var(--acc-rgb),.14)!important; box-shadow:none!important; border-radius:0!important}
+:is(#forum, #search) .forum .title.bottom :is(input[type=submit], button){clip-path:none!important; border-radius:0!important; background:transparent!important; border:1px solid rgba(var(--acc-rgb),.5)!important; color:var(--gold-text)!important}
+:is(#forum, #search) .forum .title.bottom select{background:#0b0b0a!important; border:1px solid rgba(var(--acc-rgb),.25)!important; border-radius:0!important; color:var(--text)!important}
+html.wg-light :is(#forum, #search) .forum .title.bottom select{background:#f3ecdd!important}

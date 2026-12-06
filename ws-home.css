@@ -185,7 +185,7 @@ html.wg-light .ws-cue{color:var(--muted)!important}
 .ws-u span{display:block; font:400 16px/1.5 var(--f-display); color:var(--muted)}
 
 /* ---------- il focolare: tre colonne sul nero ---------- */
-.ws-hearth{display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:0; margin:80px 0 0}
+.ws-hearth{display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:0; margin:80px 0 0; text-align:left}
 .ws-col{min-width:0; padding:0 36px; border-left:1px solid rgba(var(--acc-rgb),.14)}
 .ws-col:first-child{padding-left:0; border-left:0}
 .ws-col:last-child{padding-right:0}
