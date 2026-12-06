@@ -8123,8 +8123,7 @@ var WG_CONFIG = {
   /* il trono: un ventaglio di spade */
   function spade() {
     var n = 19,
-      out = [],
-      shapes = [];
+      out = [];
     for (var i = 0; i < n; i++) {
       var t = i / (n - 1),
         a = -74 + 148 * t,
@@ -8139,21 +8138,18 @@ var WG_CONFIG = {
       out.push({
         a: a,
         s:
-          '<g transform="translate(' + CX + " " + CY + ") rotate(" + f(a) + ')"><path d="' + blade + '" fill="url(#wsSteel)" stroke="#e6c77e" stroke-opacity=".55" stroke-width=".7"/>' +
-          '<path d="M0 -' + (g + 4) + "L0 -" + f(g + L - 18) + '" stroke="#0b0806" stroke-opacity=".5" stroke-width=".8"/>' + hilt + "</g>",
+          '<g class="ws-f" style="--a:' + f(a) + 'deg"><g transform="translate(' + CX + " " + CY + ')"><path d="' + blade + '" fill="url(#wsSteel)" stroke="#e6c77e" stroke-opacity=".55" stroke-width=".7"/>' +
+          '<path d="M0 -' + (g + 4) + "L0 -" + f(g + L - 18) + '" stroke="#0b0806" stroke-opacity=".5" stroke-width=".8"/>' + hilt + "</g></g>",
       });
-      shapes.push('<path transform="translate(' + CX + " " + CY + ") rotate(" + f(a) + ')" d="' + blade + '"/>');
     }
     out.sort(function (x, y) {
       return Math.abs(y.a) - Math.abs(x.a);
     });
-    return (
-      '<clipPath id="wsBlades">' + shapes.join("") + "</clipPath>" +
-      out.map(function (o) {
+    return out
+      .map(function (o) {
         return o.s;
-      }).join("") +
-      '<g clip-path="url(#wsBlades)"><rect class="ws-sweep" x="-200" y="0" width="160" height="240" fill="url(#wsSweep)"/></g>'
-    );
+      })
+      .join("");
   }
   /* i corvi: un ventaglio di penne nere */
   function piume() {
@@ -8171,9 +8167,9 @@ var WG_CONFIG = {
       out.push({
         a: a,
         s:
-          '<g transform="translate(' + CX + " " + CY + ") rotate(" + f(a) + ')"><path d="' + vane + '" fill="url(#wsRaven)" stroke="#9fb2dc" stroke-opacity=".5" stroke-width=".8"/>' +
+          '<g class="ws-f" style="--a:' + f(a) + 'deg"><g transform="translate(' + CX + " " + CY + ')"><path d="' + vane + '" fill="url(#wsRaven)" stroke="#9fb2dc" stroke-opacity=".5" stroke-width=".8"/>' +
           '<path d="M0 -' + r0 + "L0 -" + f(r0 + L - 4) + '" stroke="#e6c77e" stroke-opacity=".38" stroke-width=".7"/>' +
-          '<path d="M0 -' + f(r0 + L * 0.45) + "l" + f(w * 0.7) + " -" + f(L * 0.09) + "M0 -" + f(r0 + L * 0.62) + "l-" + f(w * 0.7) + " -" + f(L * 0.08) + '" stroke="#8ea0c8" stroke-opacity=".25" stroke-width=".6"/></g>',
+          '<path d="M0 -' + f(r0 + L * 0.45) + "l" + f(w * 0.7) + " -" + f(L * 0.09) + "M0 -" + f(r0 + L * 0.62) + "l-" + f(w * 0.7) + " -" + f(L * 0.08) + '" stroke="#8ea0c8" stroke-opacity=".25" stroke-width=".6"/></g></g>',
       });
     }
     out.sort(function (x, y) {
@@ -8198,7 +8194,7 @@ var WG_CONFIG = {
       ],
       n = 25,
       R = 156,
-      h = "";
+      h = '<g class="ws-chain">';
     for (var i = 0; i < n; i++) {
       var t = i / (n - 1),
         a = -88 + 176 * t,
@@ -8213,9 +8209,10 @@ var WG_CONFIG = {
         '<ellipse rx="13" ry="' + (flat ? 3 : 7.5) + '" fill="none" stroke="' + m[0] + '" stroke-width="3.6"/>' +
         '<ellipse rx="13" ry="' + (flat ? 3 : 7.5) + '" fill="none" stroke="' + m[1] + '" stroke-opacity=".55" stroke-width="1" transform="translate(-.6 -.8)"/></g>';
     }
-    /* il pendente: una chiave d'ottone */
+    h += "</g>";
+    /* il pendente: una chiave d'ottone, che gira al passaggio */
     h +=
-      '<g transform="translate(' + CX + " " + (CY - R - 40) + ')"><circle r="13" fill="none" stroke="url(#wsGilt)" stroke-width="3.4"/><path d="M0 13v44M0 44h10M0 52h7" stroke="url(#wsGilt)" stroke-width="3.4" fill="none"/></g>';
+      '<g transform="translate(' + CX + " " + (CY - R - 40) + ')"><g class="ws-key"><circle r="13" fill="none" stroke="url(#wsGilt)" stroke-width="3.4"/><path d="M0 13v44M0 44h10M0 52h7" stroke="url(#wsGilt)" stroke-width="3.4" fill="none"/></g></g>';
     return h;
   }
   /* le porte: arco di pietra e saracinesca che si alza al passaggio */
@@ -8265,8 +8262,8 @@ var WG_CONFIG = {
       out.push({
         a: a,
         s:
-          '<g transform="translate(' + CX + " " + CY + ") rotate(" + f(a) + ')"><path d="' + sh + '" fill="url(#wsIce)" stroke="#eaf7ff" stroke-opacity=".6" stroke-width=".8"/>' +
-          '<path d="M0 -' + r0 + "L0 -" + f(r0 + L) + '" stroke="#ffffff" stroke-opacity=".35" stroke-width=".6"/></g>',
+          '<g class="ws-f" style="--a:' + f(a) + 'deg"><g transform="translate(' + CX + " " + CY + ')"><path d="' + sh + '" fill="url(#wsIce)" stroke="#eaf7ff" stroke-opacity=".6" stroke-width=".8"/>' +
+          '<path d="M0 -' + r0 + "L0 -" + f(r0 + L) + '" stroke="#ffffff" stroke-opacity=".35" stroke-width=".6"/></g></g>',
       });
     }
     out.sort(function (x, y) {
@@ -8299,7 +8296,7 @@ var WG_CONFIG = {
         '<rect x="' + f(x - 6) + '" y="' + f(top) + '" width="12" height="' + f(H) + '" fill="url(#wsWax)"/>' +
         '<path d="M' + f(x - 6) + " " + f(top + 2) + "q3 8 1 16 q-1 4 -1 0z" + '" fill="#f6eedb" fill-opacity=".8"/>' +
         '<path d="M' + f(x) + " " + f(top) + "v-5" + '" stroke="#2a1a10" stroke-width="1.2"/>' +
-        '<path class="ws-flame" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's" d="M' + f(x) + " " + f(top - 4) + "c-6 -6 -5 -14 0 -22 5 8 6 16 0 22z" + '" fill="url(#wsFlame)"/>';
+        '<g class="ws-fl"><path class="ws-flame" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's" d="M' + f(x) + " " + f(top - 4) + "c-6 -6 -5 -14 0 -22 5 8 6 16 0 22z" + '" fill="url(#wsFlame)"/></g>';
     }
     return h;
   }
@@ -8347,4 +8344,70 @@ var WG_CONFIG = {
   else go();
   setTimeout(go, 600);
   setTimeout(go, 1800);
+})();
+
+/* ===== WESTEROS - sezioni di gioco: le regioni come un nastro di scene che si aprono ===== */
+(function () {
+  var d = document;
+  function open(li) {
+    var list = li.parentNode;
+    [].slice.call(list.children).forEach(function (x) {
+      x.classList.toggle("is-open", x === li);
+    });
+  }
+  function build() {
+    var game = ((window.WG_CONFIG || {}).gameCategories || []).map(function (x) {
+      return String(x).toLowerCase();
+    });
+    [].slice.call(d.querySelectorAll(".board > li.skin_tbl")).forEach(function (cat) {
+      var t = cat.querySelector(".mtitle"),
+        name = t ? String(t.getAttribute("data-ghost") || t.textContent).trim().toLowerCase() : "";
+      if (game.indexOf(name) < 0 && !cat.classList.contains("wg-cat-game")) return;
+      var list = cat.querySelector(".big_list");
+      if (!list || list.getAttribute("data-ws-realm")) return;
+      var cards = [].slice.call(list.children).filter(function (x) {
+        return x.classList.contains("wg-card");
+      });
+      if (!cards.length) return;
+      list.setAttribute("data-ws-realm", "1");
+      cat.classList.add("ws-realm");
+      cards.forEach(function (li) {
+        var a = li.querySelector(".wg-card-title a");
+        if (a && !li.querySelector(".ws-enter")) {
+          var e = d.createElement("a");
+          e.className = "ws-enter";
+          e.href = a.getAttribute("href");
+          e.textContent = "entra";
+          li.appendChild(e);
+        }
+        li.setAttribute("tabindex", "0");
+        li.addEventListener("mouseenter", function () {
+          open(li);
+        });
+        li.addEventListener("focusin", function () {
+          open(li);
+        });
+        li.addEventListener("click", function (ev) {
+          if (!li.classList.contains("is-open")) {
+            ev.preventDefault();
+            open(li);
+          }
+        });
+      });
+      var start =
+        cards.filter(function (x) {
+          return x.classList.contains("on");
+        })[0] || cards[0];
+      open(start);
+    });
+  }
+  function go() {
+    try {
+      build();
+    } catch (e) {}
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", go);
+  else go();
+  setTimeout(go, 700);
+  setTimeout(go, 2000);
 })();

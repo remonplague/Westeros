@@ -74,3 +74,12 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   Regni), la corona di ghiaccio (Oltre i Regni), il ventaglio di penne di corvo (Corvi e trame), il
   candelabro acceso (Fuori dal gioco); ritratti in cornici dorate da galleria, con la targa d'ottone
   per il nome; nastro rosso sotto gli stendardi.
+- **v4 (Nero)**: rifacimento completo. Sito nero e minimale, senza riquadri: i contenuti stanno sul
+  nero con fili d'oro sottili. Homepage nuova: sala d'ingresso a tutta altezza, i corvi in arrivo in
+  fila, il focolare su tre colonne (cronaca, ultime missive, sussurri e Concilio). Le sezioni di
+  gioco diventano un nastro di scene: ogni regione e' una striscia verticale che si apre al passaggio
+  con paesaggio, luoghi e ultima giocata. Gli stemmi dei capitoli reagiscono al passaggio: le spade si
+  aprono a ventaglio, le penne diventano ali, il ghiaccio cresce, la chiave gira e la catena oscilla,
+  le candele si accendono, la saracinesca si alza. Testate delle sezioni come scene a tutta larghezza,
+  discussioni in righe sottili, cornici dei ritratti piu' sobrie. Il file `src/v4.css` e' l'ultimo
+  strato della grafica.
