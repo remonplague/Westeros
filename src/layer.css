@@ -1,0 +1,279 @@
+/* =====================================================================
+   WESTEROS - finiture: pietra, ferro, ottone, ceralacca e stendardi
+   (ultima parola su tutto quello che sta sopra)
+   ===================================================================== */
+:root{--shield:polygon(0 0, 100% 0, 100% 56%, 98% 67%, 93% 77%, 85% 86%, 74% 93%, 50% 100%, 26% 93%, 15% 86%, 7% 77%, 2% 67%, 0 56%); --swallow:polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); --chamfer:polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)}
+html :where(.ws-hall, .ws-banners, .ws-dash, .ws-dash>*, .ws-strip)>*{margin-left:0; margin-right:0}
+
+/* ---------- la pagina: una sala di pietra a lume di candela ---------- */
+html body{font:400 15px/1.62 var(--f-text); color:var(--text)}
+html body::before{filter:var(--photo) blur(2px)}
+html body::after{background:radial-gradient(ellipse 80% 55% at 50% 0, rgba(255,150,60,.09), transparent 70%), radial-gradient(ellipse at 50% 30%, transparent 0, var(--veil) 72%), var(--veil)}
+html.wg-light body::after{background:radial-gradient(ellipse 80% 55% at 50% 0, rgba(255,220,150,.25), transparent 70%), var(--veil)}
+.container{background:var(--grain), linear-gradient(180deg, rgba(255,170,80,.025), transparent 300px), var(--frame)!important; border-left:1px solid var(--line2)!important; border-right:1px solid var(--line2)!important; box-shadow:0 0 0 1px rgba(0,0,0,.4), inset 1px 0 0 rgba(var(--acc-rgb),.07), inset -1px 0 0 rgba(var(--acc-rgb),.07), 0 0 80px rgba(var(--shade-rgb),.6)!important}
+html.wg-light .container{box-shadow:0 0 0 1px rgba(var(--shade-rgb),.08), 0 0 50px rgba(var(--shade-rgb),.14)!important}
+::selection{background:rgba(var(--acc-rgb),.35); color:var(--text-strong)}
+a{color:var(--gold-text)}
+a:hover{color:var(--text-strong)}
+.post .color, .post .color p{font-family:var(--f-display); font-size:15.5px}
+
+/* etichette, titoli, pulsanti */
+.al-kick{display:inline-block; padding:6px 18px 5px; border-radius:0; background:linear-gradient(180deg, var(--wax2), var(--wax)); clip-path:polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); color:#f8e7c8; font:700 11px/1 var(--f-sc); letter-spacing:.2em; text-transform:lowercase; text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.al-box-h{font:600 12px/1 var(--f-goth); letter-spacing:.2em; text-transform:uppercase; color:var(--gold-text)}
+.al-box-h::before{content:'\25C6'; font:400 9px/1 var(--f-text); letter-spacing:0; color:var(--wax2)}
+.al-h2, .al3-mem-h h2{font:600 30px/1.05 var(--f-goth)!important; letter-spacing:.12em!important; text-transform:uppercase; color:var(--text-strong); text-shadow:var(--glow)}
+.al-h2::first-letter, .al3-sh-id h2::first-letter, .al3-mem-h h2::first-letter, .al3-ac-nick::first-letter{color:inherit}
+.al-btn{border-radius:2px; font:700 12.5px/1 var(--f-sc); letter-spacing:.12em; text-transform:lowercase; border:1px solid var(--line3); background:linear-gradient(180deg, color-mix(in srgb, var(--iron2) 60%, var(--panel3)), var(--panel2)); color:var(--soft); box-shadow:inset 0 1px 0 rgba(255,240,210,.08), 0 2px 6px rgba(0,0,0,.35)}
+.al-btn:hover{border-color:var(--gold); color:var(--text-strong)}
+.al-btn-main{background:linear-gradient(180deg, #e9cd8c, #c49a4f 52%, #9a7232)!important; border-color:#6e5022!important; color:#24170a!important; text-shadow:0 1px 0 rgba(255,240,200,.45); box-shadow:inset 0 1px 0 rgba(255,250,230,.55), inset 0 -2px 0 rgba(0,0,0,.18), 0 3px 10px rgba(0,0,0,.4)}
+.al-btn-main:hover{filter:brightness(1.08)}
+.al-sec-head .al-h2{margin-top:14px}
+.al-sec-head::after{content:''; display:block; width:170px; height:40px; margin:10px auto 0; background:var(--gold); -webkit-mask:var(--orn) center / contain no-repeat; mask:var(--orn) center / contain no-repeat; opacity:.75}
+
+/* ---------- barra in alto: ferro brunito con filo d'ottone ---------- */
+html body .wg-topbar{background:linear-gradient(90deg, transparent, rgba(var(--acc-rgb),.7) 25%, rgba(var(--acc-rgb),.7) 75%, transparent) bottom / 100% 1px no-repeat, var(--grain), linear-gradient(180deg, #1c1713, #120e0b)!important; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 1px 0 rgba(0,0,0,.6), 0 12px 30px rgba(0,0,0,.45)!important}
+html.wg-light body .wg-topbar{background:linear-gradient(90deg, transparent, rgba(var(--acc-rgb),.6) 25%, rgba(var(--acc-rgb),.6) 75%, transparent) bottom / 100% 1px no-repeat, var(--grain), linear-gradient(180deg, #f6eedc, #ece0c6)!important; box-shadow:0 8px 22px rgba(var(--shade-rgb),.14)!important}
+.al-brand-plate{width:36px; height:36px; color:var(--gold)}
+.al-brand-plate svg{width:36px; height:36px; stroke-width:1.5; filter:drop-shadow(0 0 6px rgba(255,170,80,.35))}
+.al-brand:hover .al-brand-plate{color:var(--gold-text)}
+.al-brand-name{font:600 19px/1 var(--f-goth)!important; letter-spacing:.2em!important; text-transform:uppercase!important; color:var(--text-strong)}
+.al-brand-name small{margin-top:5px; font:500 10px/1.3 var(--f-fell)!important; font-style:italic!important; letter-spacing:.06em!important; text-transform:none!important; color:var(--gold-text)!important}
+.wg-topbar .al-theme button{border-radius:2px!important}
+.wg-topbar .al-theme button:hover{box-shadow:var(--halo)}
+
+/* ---------- testata delle pagine interne ---------- */
+.header.has-img::before{filter:var(--photo)}
+.header.has-img::after{background:radial-gradient(ellipse at 50% 70%, rgba(13,11,9,.15), rgba(13,11,9,.78) 75%), linear-gradient(180deg, transparent 50%, var(--frame))}
+html.wg-light .header.has-img::after{background:radial-gradient(ellipse at 50% 70%, rgba(237,227,205,.12), rgba(237,227,205,.74) 75%), linear-gradient(180deg, transparent 50%, var(--frame))}
+.header a::before{content:'\25C6\00a0\00a0cronache dei sette regni\00a0\00a0\25C6'; font:700 12px/1 var(--f-sc); letter-spacing:.32em; text-transform:lowercase; color:var(--gold-text)}
+.header a>span:not(.wg-tagline){font:600 60px/1 var(--f-goth); letter-spacing:.24em; text-transform:uppercase; padding-left:.24em; background:linear-gradient(180deg, #fbefcf 0%, #e3c27c 42%, #a67a36 56%, #f0d79b 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 2px 0 rgba(0,0,0,.7)) drop-shadow(0 0 24px rgba(255,160,70,.25))}
+html.wg-light .header a>span:not(.wg-tagline){background:linear-gradient(180deg, #6b4a17, #3d2a0d); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+@media screen and (max-width: 768px){.header a>span:not(.wg-tagline){font-size:34px}}
+
+/* ---------- ritratti: uno scudo con il bordo d'ottone e il sigillo in punta ---------- */
+.al-me-pic, .al-pc-pic, .av-pic, .al3-ac-pic{position:relative; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; overflow:visible!important; padding:0!important}
+.al-me-pic::before, .al-pc-pic::before, .av-pic::before, .al3-ac-pic::before{content:''!important; position:absolute!important; inset:0!important; z-index:0!important; width:auto!important; height:auto!important; border:0!important; clip-path:var(--shield); background:linear-gradient(160deg, #f0d79b, #b88c45 35%, #6e5022 60%, #d8b56d 85%, #8a6630)!important; text-shadow:none!important; font-size:0!important}
+.al-me-pic::after, .al-pc-pic::after, .av-pic::after, .al3-ac-pic::after{content:''!important; position:absolute!important; inset:4px!important; z-index:2!important; width:auto!important; height:auto!important; border:0!important; clip-path:var(--shield); background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35)), radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(0,0,0,.28))!important; box-shadow:none!important; pointer-events:none; font-size:0!important}
+.al-me-pic img, .al-pc-pic img, .av-pic img, .al3-ac-pic img{position:absolute!important; z-index:1; inset:4px; width:calc(100% - 8px)!important; height:calc(100% - 8px)!important; object-fit:cover; clip-path:var(--shield); border-radius:0!important; filter:sepia(.12) contrast(1.03)}
+.al-me-ph, .al3-ac-pic span, .al-pc-nopic{position:absolute!important; z-index:1; inset:4px; display:grid!important; place-items:center; clip-path:var(--shield); border-radius:0!important; background:radial-gradient(circle at 50% 35%, var(--panel3), var(--panel))!important; font:600 44px/1 var(--f-goth)!important; text-transform:uppercase!important; color:var(--gold-text)!important}
+.al3-ac-pic{width:170px!important; aspect-ratio:3/4; max-width:170px!important}
+.al-me-pic .al-crest, .al-pc-pic .al-crest, .av-pic .al-crest{position:absolute; z-index:3; right:50%; bottom:-16px; transform:translateX(50%)}
+.al-ci-pic{border-radius:0; clip-path:var(--shield); background:var(--panel3)}
+.al-ci-pic i{color:var(--gold-text)}
+
+/* ---------- sigilli di ceralacca (regioni) ---------- */
+.al-crest{width:40px; height:40px; display:grid!important; place-items:center; border:0!important; border-radius:49% 51% 47% 53% / 52% 47% 53% 48%!important; background:radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--vc) 55%, #fff 18%), color-mix(in srgb, var(--vc) 58%, #1a0d08) 62%, color-mix(in srgb, var(--vc) 40%, #0d0705))!important; box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--vc) 45%, #120a06), inset 0 0 0 4.5px color-mix(in srgb, var(--vc) 55%, #fff 10%), 0 2px 5px rgba(0,0,0,.55)!important; color:color-mix(in srgb, var(--vc) 22%, #fff4e0)!important; text-shadow:none!important; transform:none}
+.al-crest::before, .al-crest::after{display:none!important}
+.al-crest svg{width:56%; height:56%; filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+.al-crest i{font:600 18px/1 var(--f-goth)!important; color:inherit!important; text-shadow:0 1px 0 rgba(0,0,0,.4)!important}
+.al-crest.al-crest-big{width:84px; height:84px}
+.al-crest.al-crest-big i{font-size:36px!important}
+.al-crest.al-crest-sm{width:28px; height:28px}
+.al-crest.al-crest-sm i{font-size:12px!important}
+.al-crest-topic{width:42px!important; height:42px!important}
+
+/* ---------- nomi dei personaggi: maiuscole incise ---------- */
+.al-me-name b, .al-pc-name a, .al-pc-name>span, .al3-sh-id h2, .al3-nw-id b, .al-ci-txt b, .al3-sum-id a b, .al3-ac-nick{font-family:var(--f-goth)!important; font-weight:600!important; letter-spacing:.08em!important; text-transform:uppercase!important; text-shadow:var(--glow)}
+.al-me-name b{font-size:21px; line-height:1.1}
+.al-pc-name a, .al-pc-name>span{font-size:17px; line-height:1.15}
+.al3-sh-id h2{font-size:38px; line-height:1.05}
+.al-ci-txt b{font-size:13px; line-height:1.15}
+.al3-ac-nick{font-size:19px}
+.al-me-q{margin:12px 0 0; padding:10px 14px; border-left:2px solid var(--wax2); font:italic 400 15.5px/1.5 var(--f-fell); color:var(--soft); background:rgba(var(--ink-rgb),.03)}
+
+/* ---------- pannello a sinistra e linguetta ---------- */
+.al-side{background:var(--grain), radial-gradient(120% 50% at 50% 0, rgba(255,160,70,.08), transparent 70%), var(--panel)!important; border-right:1px solid var(--line2)!important; box-shadow:14px 0 40px rgba(var(--shade-rgb),.45)!important}
+.al-side-head, .al-cast .al-side-head{font:600 11px/1 var(--f-goth)!important; letter-spacing:.24em!important; text-transform:uppercase; color:var(--gold-text)!important}
+.al-side-tab{border-radius:0 3px 3px 0!important; background:linear-gradient(180deg, var(--livery), var(--livery2))!important; border-color:#6e5022!important; box-shadow:0 0 18px rgba(0,0,0,.4)}
+.al-tab-k{font-family:var(--f-goth)!important; font-size:17px!important; color:#f3dfb0!important; text-shadow:none!important}
+.al-tab-l{font-family:var(--f-sc)!important; font-weight:700!important; letter-spacing:.14em; color:#f3dfb0!important}
+.al-facts>div{border-color:var(--line2)!important}
+.al-me-sh{font-family:var(--f-sc)!important; letter-spacing:.18em!important; color:var(--wax2)!important}
+
+/* ---------- barra delle scorciatoie: una lancia di ferro con le borchie ---------- */
+.al-rail{border-radius:3px 0 0 3px!important; background:var(--grain), linear-gradient(90deg, #1d1814, #120e0b)!important; border-color:var(--line3)!important; box-shadow:0 0 30px rgba(0,0,0,.4)!important}
+html.wg-light .al-rail{background:var(--grain), linear-gradient(90deg, #f3ead6, #e7dabd)!important}
+.al-rail-btn{border-radius:3px!important}
+.al-rail-btn span{font:600 15px/1 var(--f-goth)}
+.al-rail-jump.is-on{color:var(--text-strong)!important; border-color:rgba(var(--acc-rgb),.7)!important; box-shadow:0 0 14px rgba(255,160,70,.25)}
+.al-rail-cast{background:linear-gradient(180deg, var(--wax2), var(--wax))!important; color:#f8e7c8!important}
+.al-rail-cast span{display:grid; place-items:center}
+.al-rail-btn::before{border-radius:2px!important; font-family:var(--f-sc)!important}
+.al-cast{background:var(--grain), radial-gradient(120% 40% at 50% 0, rgba(255,160,70,.07), transparent 70%), var(--panel)!important; border-left:1px solid var(--line2)!important}
+.al-ci{border-radius:3px!important; background:var(--panel2)!important}
+.al-ci:hover{border-color:color-mix(in srgb, var(--vc) 55%, var(--line2))!important; box-shadow:0 0 16px color-mix(in srgb, var(--vc) 18%, transparent)}
+
+/* ---------- menu a comparsa: una lettera sigillata ---------- */
+.av-pop-bg{background:rgba(8,6,4,.76)}
+html.wg-light .av-pop-bg{background:rgba(60,42,20,.32)}
+.av-pop-card{border-radius:2px; clip-path:none!important; border:1px solid var(--line3); background:var(--grain), linear-gradient(180deg, var(--panel2), var(--panel))!important; box-shadow:0 0 0 4px var(--panel), 0 0 0 5px rgba(var(--acc-rgb),.35), 0 30px 80px rgba(0,0,0,.6)}
+.av-pop-rod{height:3px; background:linear-gradient(90deg, transparent, #a67a36 10%, #f0d79b 50%, #a67a36 90%, transparent)}
+.av-pop-rod-b{opacity:.6}
+.av-pop-ghost{right:16px; bottom:-30px; font:600 200px/1 var(--f-goth)!important; text-transform:uppercase; color:rgba(var(--ink-rgb),.035)}
+.av-pop-h{background:radial-gradient(circle at 0 0, rgba(255,160,70,.12), transparent 60%)}
+.av-pop-seal{border-radius:49% 51% 47% 53% / 52% 47% 53% 48%!important; background:radial-gradient(circle at 36% 30%, #d0533c, var(--wax) 62%, #4a1009)!important; border:0!important; color:#f8e2bd!important; text-shadow:0 1px 0 rgba(0,0,0,.4)!important; box-shadow:inset 0 0 0 3px #5e150c, inset 0 0 0 4.5px #c24a33, 0 3px 8px rgba(0,0,0,.5)!important; transform:none!important; font:600 24px/1 var(--f-goth)!important}
+.av-pop-tt h2{font:600 26px/1.1 var(--f-goth)!important; letter-spacing:.12em!important; text-transform:uppercase; text-shadow:var(--glow)}
+.av-pop-tt small{font:italic 400 14px/1.3 var(--f-fell)!important; color:var(--gold-text)!important}
+.av-pop-g h3{font:700 12px/1 var(--f-sc)!important; letter-spacing:.18em; color:var(--wax2)!important}
+.av-pop-i{border-radius:2px; clip-path:none!important; font-family:var(--f-text)}
+.av-pop-i>i{border-radius:2px; transform:none!important}
+.av-pop-i>i svg{transform:none!important}
+.av-pop-i:hover, .av-pop-i:focus-visible{transform:translateY(-1px)!important; box-shadow:0 0 14px rgba(255,160,70,.15)}
+.av-pop-x{font-family:var(--f-text)}
+
+/* ---------- categorie: stendardi della casa del forum, a coda di rondine ---------- */
+.board>li.skin_tbl{position:relative; margin:40px 0 0!important; padding:22px 14px 24px!important; background:var(--grain), linear-gradient(180deg, rgba(255,160,70,.03), transparent 240px), var(--panel)!important; border:1px solid var(--line2)!important; border-radius:3px!important; box-shadow:0 0 0 4px var(--frame), 0 0 0 5px var(--line), 0 18px 40px rgba(var(--shade-rgb),.4)!important; overflow:visible!important}
+.board>li.skin_tbl::before{content:''; position:absolute; z-index:3; top:-5px; left:50%; width:min(580px, 86%); height:8px; transform:translateX(-50%); border-radius:4px; background:linear-gradient(180deg, #f0d79b, #a67a36 55%, #5e4219); box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.board>li.skin_tbl::after{content:''; position:absolute; z-index:4; top:-9px; left:50%; width:min(604px, 90%); height:16px; transform:translateX(-50%); background:radial-gradient(circle at 8px 8px, #f0d79b 0 4px, #6e5022 5px, transparent 6px) left / 16px 16px no-repeat, radial-gradient(circle at 8px 8px, #f0d79b 0 4px, #6e5022 5px, transparent 6px) right / 16px 16px no-repeat; pointer-events:none}
+.board .mback_center{height:150px!important; width:min(520px, 80%); margin:-22px auto 0!important; padding:0 24px 44px!important; justify-content:flex-end; border:0!important; border-radius:0!important; clip-path:var(--swallow); background:linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,240,210,.06) 16%, rgba(0,0,0,.1) 36%, rgba(255,240,210,.05) 58%, rgba(0,0,0,.12) 80%, rgba(0,0,0,.42)), var(--grain), linear-gradient(180deg, var(--livery), var(--livery2))!important; filter:none}
+.board .mback_center::after{content:''; position:absolute; inset:9px 9px 0; z-index:1; border:1px solid rgba(240,215,155,.4)!important; border-bottom:0!important; border-radius:0!important; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 30px), 50% calc(100% - 8px), 0 calc(100% - 30px)); pointer-events:none}
+.board .mback_center::before{bottom:auto!important; top:20px!important; width:150px; height:36px; margin-left:-75px; background:#e8c886!important; opacity:.9; filter:none!important}
+.board .mtitle{font:600 25px/1.1 var(--f-goth)!important; letter-spacing:.16em!important; text-transform:uppercase!important; color:#f5e4bf!important; text-shadow:0 1px 0 rgba(0,0,0,.6), 0 0 18px rgba(255,170,80,.2)!important}
+.board .mtitle::after{margin-top:9px; font:italic 400 14px/1.2 var(--f-fell)!important; letter-spacing:.04em!important; text-transform:none!important; color:#e8c886!important}
+html.wg-light .board .mtitle::after{color:#efd49b!important}
+html.wg-light .board .mtitle{text-shadow:0 1px 0 rgba(0,0,0,.5)!important}
+.board .mainbg{padding:22px 4px 0!important}
+#forum .container>.board .mback_center{height:128px!important; padding-bottom:38px!important}
+#forum .container>.board .mback_center::before{top:14px!important}
+#forum .container>.board .mtitle{font-size:21px!important}
+@media screen and (max-width: 768px){.board .mback_center{width:92%; height:138px!important} .board .mtitle{font-size:19px!important}}
+
+/* ---------- schede delle sezioni: un quadro incorniciato ---------- */
+.board .big_list{gap:20px!important}
+.board .big_list>li.wg-card{border:1px solid var(--line2)!important; border-top:3px solid color-mix(in srgb, var(--acc, var(--gold)) 80%, #000)!important; border-radius:2px!important; background:var(--grain), var(--panel2)!important; box-shadow:0 0 0 3px var(--panel), 0 0 0 4px var(--line), 0 14px 28px rgba(var(--shade-rgb),.35)!important}
+.board .big_list>li.wg-card:hover{transform:translateY(-3px); border-color:color-mix(in srgb, var(--acc, var(--gold)) 55%, var(--line2))!important; box-shadow:0 0 0 3px var(--panel), 0 0 0 4px color-mix(in srgb, var(--acc, var(--gold)) 40%, var(--line)), 0 18px 34px rgba(var(--shade-rgb),.45), 0 0 26px rgba(255,160,70,.12)!important}
+.board .big_list>li.wg-card::before{height:140px}
+.board .big_list>li.wg-card.has-img::before{background:linear-gradient(180deg, rgba(0,0,0,.05) 25%, var(--panel2) 98%), linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--acc, var(--gold)) 22%, transparent)), var(--img) center / cover no-repeat!important; filter:contrast(1.04) brightness(.86)!important}
+.board .big_list>li.wg-card.has-img:hover::before{filter:contrast(1.06) brightness(1)!important}
+html.wg-light .board .big_list>li.wg-card.has-img::before{filter:brightness(1.02)!important}
+.wg-card .wg-card-title{margin:-40px 0 0; padding:0 18px 2px; font:600 18px/1.15 var(--f-goth)!important; letter-spacing:.1em!important; text-transform:uppercase!important; text-shadow:0 1px 0 rgba(0,0,0,.8), 0 0 16px rgba(0,0,0,.6)!important}
+html.wg-light .wg-card .wg-card-title{text-shadow:0 1px 0 rgba(255,250,235,.8)!important}
+.wg-card .wg-card-title a:hover{color:var(--gold-text)!important}
+.wg-card.on .wg-card-title a::after{content:'\25C6'; margin-left:8px; font:400 10px/1 var(--f-text); vertical-align:middle; color:var(--wax2); text-shadow:0 0 10px var(--rose)}
+.wg-card .wg-card-desc{padding:10px 20px 14px; font:italic 400 15px/1.45 var(--f-display)!important; color:var(--muted)!important}
+.wg-card .wg-chips a{padding:4px 10px 3px; border-radius:2px; border:1px solid color-mix(in srgb, var(--acc, var(--gold)) 40%, var(--line3)); font:700 11.5px/1.3 var(--f-sc); letter-spacing:.08em; text-transform:lowercase}
+.wg-card .wg-card-bar{background:linear-gradient(90deg, color-mix(in srgb, var(--acc, var(--gold)) 10%, transparent), transparent 80%), rgba(0,0,0,.08)!important; border-top:1px solid var(--line2)}
+.wg-card .wg-ava{border-radius:0!important; clip-path:var(--shield); box-shadow:none!important}
+.wg-card .wg-last-title{font:500 15px/1.25 var(--f-display)!important; text-transform:none!important; letter-spacing:0!important}
+.wg-card .wg-last-when, .wg-card .wg-last-who{font:700 11px/1.5 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:lowercase!important}
+.wg-card .wg-last-empty{font:italic 400 14.5px/1.3 var(--f-fell)}
+.ws-card-seal{position:absolute; z-index:3; top:116px; right:14px; pointer-events:none}
+.ws-card-seal .al-crest{width:34px; height:34px}
+
+/* ---------- pagina di una sezione: un arazzo con la frangia d'oro ---------- */
+.wg-sec-head{min-height:250px!important; padding:36px 40px 40px!important; align-items:flex-end; border:1px solid var(--line3)!important; border-radius:2px!important; background:linear-gradient(90deg, rgba(13,11,9,.94), rgba(13,11,9,.58) 62%, rgba(13,11,9,.3)), linear-gradient(0deg, color-mix(in srgb, var(--acc, var(--gold)) 22%, transparent), transparent 55%), var(--img, none) center 40% / cover no-repeat, var(--panel3)!important; box-shadow:0 0 0 4px var(--frame), 0 0 0 5px var(--line2), 0 18px 40px rgba(var(--shade-rgb),.4), inset 0 0 60px rgba(0,0,0,.5)!important}
+.wg-sec-head::after{content:''; position:absolute; left:10px; right:10px; bottom:6px; height:10px; background:repeating-linear-gradient(90deg, rgba(232,200,134,.85) 0 2px, transparent 2px 5px); -webkit-mask:linear-gradient(180deg, #000, rgba(0,0,0,.2)); mask:linear-gradient(180deg, #000, rgba(0,0,0,.2)); pointer-events:none}
+.wg-sec-head::before{content:''; position:absolute; left:10px; right:10px; bottom:16px; height:1px; background:linear-gradient(90deg, transparent, #e8c886 15%, #e8c886 85%, transparent); pointer-events:none}
+html.wg-light .wg-sec-head{background:linear-gradient(90deg, rgba(243,234,214,.96), rgba(243,234,214,.66) 62%, rgba(243,234,214,.4)), linear-gradient(0deg, color-mix(in srgb, var(--acc, var(--gold)) 18%, transparent), transparent 55%), var(--img, none) center 40% / cover no-repeat, var(--panel3)!important}
+html.wg-light .wg-sec-head::after{background:repeating-linear-gradient(90deg, rgba(138,99,34,.8) 0 2px, transparent 2px 5px)}
+html.wg-light .wg-sec-head::before{background:linear-gradient(90deg, transparent, #8a6322 15%, #8a6322 85%, transparent)}
+.wg-sec-head .wg-sec-text h2, .wg-sec-text h2{display:block; font:600 44px/1.05 var(--f-goth)!important; letter-spacing:.1em!important; text-transform:uppercase!important; transform:none!important; color:var(--text-strong); text-shadow:var(--glow)}
+.wg-sec-head .wg-sec-text h2::first-letter, body.al-tinted .wg-sec-head .wg-sec-text h2::first-letter{color:inherit!important}
+.wg-sec-text h2::before{content:none!important}
+.wg-sec-text small{font:700 12px/1 var(--f-sc)!important; letter-spacing:.24em!important; text-transform:lowercase!important; color:color-mix(in srgb, var(--acc, var(--gold)) 65%, #fff)!important}
+html.wg-light .wg-sec-text small{color:var(--gold-text)!important}
+.wg-sec-text small::before{content:'\25C6\00a0\00a0'; color:var(--wax2)}
+.wg-sec-text p{font:italic 400 19px/1.45 var(--f-fell)!important; color:var(--soft)!important}
+.wg-sec-meta span, .wg-sec-acts a{border-radius:2px!important; font-family:var(--f-sc)!important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.wg-sec-acts a:hover{background:linear-gradient(180deg, #e9cd8c, #b88c45)!important; color:#24170a!important; border-color:transparent!important}
+.wg-sec-head .al-crest-head{top:28px; right:32px; width:58px!important; height:58px!important}
+@media screen and (max-width: 768px){.wg-sec-head{min-height:180px!important; padding:24px 20px 34px!important} .wg-sec-head .wg-sec-text h2{font-size:28px!important}}
+
+/* ---------- elenco delle discussioni: missive con il sigillo ---------- */
+:is(#forum, #search) .forum .big_list{gap:10px!important}
+:is(#forum, #search) .forum .big_list>li.wg-trow{border-radius:2px!important; border:1px solid var(--line2)!important; border-left:3px solid color-mix(in srgb, var(--acc, var(--gold)) 60%, var(--line2))!important; background:var(--grain), linear-gradient(90deg, color-mix(in srgb, var(--acc, var(--gold)) 6%, transparent), transparent 45%), var(--panel2)!important; transition:background .25s, border-color .25s, box-shadow .25s, transform .25s}
+:is(#forum, #search) .forum .big_list>li.wg-trow:hover, :is(#forum, #search) .forum .big_list>li.wg-trow.on{border-color:color-mix(in srgb, var(--acc, var(--gold)) 45%, var(--line2))!important; box-shadow:0 0 22px rgba(255,160,70,.08)}
+:is(#forum, #search) .forum .big_list>li.wg-trow:hover{transform:translateX(2px)}
+.wg-ticon{width:46px!important; height:46px!important; border:0!important; border-radius:49% 51% 47% 53% / 52% 47% 53% 48%!important; background:radial-gradient(circle at 36% 30%, var(--panel3), var(--panel) 70%)!important; box-shadow:inset 0 0 0 2px var(--line3), 0 2px 4px rgba(0,0,0,.4)!important; color:var(--muted)!important}
+.wg-trow.on .wg-ticon, .wg-trow.wg-unread .wg-ticon{background:radial-gradient(circle at 36% 30%, #d0533c, var(--wax) 62%, #4a1009)!important; box-shadow:inset 0 0 0 3px #5e150c, inset 0 0 0 4.5px #c24a33, 0 0 14px rgba(200,70,40,.35)!important; color:#f8e2bd!important}
+:is(#forum, #search) .wg-trow .web{font:500 19px/1.25 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
+:is(#forum, #search) .wg-trow .bb .desc, :is(#forum, #search) .wg-trow .bb h4{font:italic 400 14.5px/1.4 var(--f-fell)!important}
+.wg-ttag{border-radius:2px!important; font-family:var(--f-sc)!important; text-transform:lowercase!important; letter-spacing:.1em!important}
+:is(#forum, #search) .wg-trow .yy>div{border-radius:2px!important}
+:is(#forum, #search) .wg-trow .yy em{font:600 19px/1.1 var(--f-goth)!important}
+:is(#forum, #search) .forum .title.bottom{border-radius:2px}
+
+/* ---------- discussione: intestazione a stendardo ---------- */
+#topic .topic table.mback.av-thead, body.al-tinted .topic table.mback.av-thead{border-radius:2px!important; border:1px solid var(--line3)!important; overflow:hidden; background:var(--grain), radial-gradient(ellipse 55% 140% at 50% 0%, rgba(255,160,70,.12), transparent 72%), linear-gradient(180deg, var(--panel2), var(--panel))!important; box-shadow:0 0 0 4px var(--frame), 0 0 0 5px var(--line2)!important}
+#topic .topic .av-thead .mback_center{padding:32px 24px 30px!important}
+#topic .topic .av-thead .mback_center::before{content:''; display:block; width:170px; height:40px; margin:0 auto 12px; background:var(--gold); -webkit-mask:var(--orn) center / contain no-repeat; mask:var(--orn) center / contain no-repeat; opacity:.8}
+#topic .topic .av-thead .mtitle{font:600 32px/1.15 var(--f-goth)!important; letter-spacing:.1em!important; text-transform:uppercase!important; text-shadow:var(--glow)!important}
+#topic .topic .av-thead .mtitle::before{content:none!important}
+.av-thead .al-topic-kick span{font:700 12px/1 var(--f-sc)!important; letter-spacing:.24em!important; text-transform:lowercase!important; color:var(--wax2)!important}
+.av-thead .al-topic-kick .al-crest{width:40px!important; height:40px!important}
+@media (max-width:768px){#topic .topic .av-thead .mtitle{font-size:22px!important}}
+
+/* ---------- giocate: il testo come una cronaca miniata ---------- */
+.al3-game .av-narr{font:400 17.5px/1.85 var(--f-display)!important; color:var(--text)}
+.al3-game .av-narr::first-letter{float:left; margin:6px 12px 0 0; padding:8px 10px 6px; font:400 3.2em/.9 var(--f-glyph)!important; color:#f3dfb0!important; background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--vc, var(--wax)) 70%, #3a160d), color-mix(in srgb, var(--vc, var(--wax)) 45%, #12080a)); border:1px solid #c49a4f; box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), 0 0 0 2px var(--panel), 0 0 0 3px rgba(196,154,79,.5); text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.al3-game .av-narr .av-say{font-weight:600; font-style:italic; color:var(--text-strong)}
+.av-rib-n, .av-rib-b{font-family:var(--f-sc)}
+.av-rib-n{border-radius:2px}
+.wg-bico{background:linear-gradient(180deg, #e9cd8c, #a67a36)!important; color:#24170a!important}
+
+/* ---------- scheda del personaggio ---------- */
+.al3-sheet .al3-sh-hero{background:var(--grain), radial-gradient(circle at 0 0, color-mix(in srgb, var(--vc) 16%, transparent), transparent 55%), var(--panel)}
+.al3-sh-id blockquote{font:italic 400 18px/1.5 var(--f-fell)!important; border-left-color:var(--wax2)!important}
+.al3-idt{border-radius:2px!important}
+.al3-tab{font-family:var(--f-sc)!important; font-weight:700!important; letter-spacing:.1em; text-transform:lowercase; border-radius:2px!important}
+.al3-sh-sub{font:italic 400 16px/1.3 var(--f-fell)!important}
+
+/* sistema di gioco: statistiche derivate e abilita' */
+.ws-derived{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px}
+.ws-derived>span{flex:1 1 90px; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 8px 8px; border:1px solid var(--line2); border-top:2px solid color-mix(in srgb, var(--vc, var(--gold)) 70%, var(--line2)); background:var(--panel2)}
+.ws-derived b{font:600 24px/1 var(--f-goth); color:var(--text-strong)}
+.ws-derived small{font:700 11px/1 var(--f-sc); letter-spacing:.1em; text-transform:lowercase; color:var(--muted)}
+.ws-derived.is-compact{gap:5px; margin:8px 0 2px}
+.ws-derived.is-compact>span{flex:1 1 40px; padding:6px 2px 5px; gap:3px}
+.ws-derived.is-compact b{font-size:16px}
+.ws-derived.is-compact small{font-size:9.5px; letter-spacing:.02em}
+.ws-abil{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:4px 22px}
+.ws-ab{display:grid; grid-template-columns:1fr auto 18px; align-items:center; gap:2px 10px; padding:6px 2px; border-bottom:1px dotted var(--line3)}
+.ws-ab-n{font:500 15px/1.2 var(--f-display); color:var(--soft)}
+.ws-ab-p{display:flex; gap:3px}
+.ws-ab-p i{width:8px; height:8px; transform:rotate(45deg); border:1px solid var(--line3); background:transparent}
+.ws-ab-p i.on{border-color:#a67a36; background:linear-gradient(135deg, #f0d79b, #a67a36)}
+.ws-ab b{font:600 15px/1 var(--f-goth); text-align:right; color:var(--text-strong)}
+.ws-ab.is-high .ws-ab-n{color:var(--text-strong); font-weight:700}
+.ws-ab.is-low .ws-ab-n{color:var(--faint)}
+.ws-ab-s{grid-column:1 / -1; font:italic 400 13.5px/1.3 var(--f-fell); color:var(--gold-text)}
+.ws-qual-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px}
+.ws-qual-grid h4{margin:0 0 8px; font:600 13px/1 var(--f-goth); letter-spacing:.16em; text-transform:uppercase}
+.ws-q-good h4{color:var(--gold-text)}
+.ws-q-bad h4{color:var(--wax2)}
+
+/* ---------- homepage: registro e alleanze ---------- */
+.al-registry, .al-partners{border-radius:2px!important; border-color:var(--line2)!important; background:var(--grain), radial-gradient(circle at 50% 0, rgba(255,160,70,.06), transparent 60%), var(--panel)!important; box-shadow:0 0 0 4px var(--frame), 0 0 0 5px var(--line)!important}
+.al-pop-k{width:30px!important; height:30px!important; border-radius:49% 51% 47% 53% / 52% 47% 53% 48%!important; display:grid!important; place-items:center; font:600 13px/1 var(--f-goth)!important; color:color-mix(in srgb, var(--vc) 22%, #fff4e0)!important; background:radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--vc) 55%, #fff 18%), color-mix(in srgb, var(--vc) 58%, #1a0d08) 62%)!important; border:0!important; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--vc) 45%, #120a06)!important}
+.al-pop-bar i{background:linear-gradient(90deg, color-mix(in srgb, var(--vc) 70%, #000), var(--vc))!important}
+.al-pt-head h3{font:600 24px/1.1 var(--f-goth)!important; letter-spacing:.12em; text-transform:uppercase; text-shadow:var(--glow)}
+.al-pt{border-radius:2px!important}
+
+/* immagini piu' calde, a pieno colore al passaggio */
+.wg-ava img, .al-on img, .al-ci-pic img, .al3-seen-av img{filter:sepia(.35) saturate(.8); transition:filter .3s}
+.wg-ava:hover img, .al-on:hover img, .al-ci:hover .al-ci-pic img, .al3-seen-u:hover img{filter:none}
+
+/* modalita' giorno */
+html.wg-light input, html.wg-light textarea, html.wg-light select{color:var(--text)}
+html.wg-light [id="ffAdStart" i]>.container{background:var(--frame)!important; border-color:var(--line)!important}
+html.wg-light .wg-card .wg-card-title, html.wg-light #topic .topic .av-thead .mtitle{text-shadow:none!important}
+html.wg-light .al-rail-cast, html.wg-light .al-kick{color:#fbecd0!important}
+@media (prefers-reduced-motion: reduce){.board .big_list>li.wg-card, .av-pop-card{transition:none}}
+
+/* scheda scritta a mano (codice della scheda) */
+.wg-sheet{border-radius:2px; overflow:hidden}
+.wg-sh-name{font:600 40px/1.05 var(--f-goth)!important; letter-spacing:.1em!important; text-transform:uppercase!important; text-shadow:var(--glow)!important}
+.wg-sh-pic img{border-radius:0; clip-path:var(--shield)}
+.wg-sh-facts>div{border-radius:2px; border-left-width:1px!important}
+.wg-sh-foot span{border-radius:2px}
+li.visitatore .aa.thumbs a{border-radius:50%!important}
+
+/* scheda dell'account accanto ai post fuori gioco */
+.al3-ac-grp{transform:none!important; border-radius:2px!important; font-family:var(--f-sc)!important; text-transform:lowercase}
+.al3-ac-grp.is-staff{background:linear-gradient(180deg, var(--wax2), var(--wax))!important; border-color:transparent!important; color:#f8e7c8!important}
+.al3-ac-facts>div{border-left-width:1px!important; border-radius:2px}
+.al3-ac-facts b{font:600 17px/1 var(--f-goth)!important}
+
+/* il resto: pillole e angoli tondi diventano ferro e pergamena */
+.wg-hub-tabs button{clip-path:none!important; border-radius:2px!important; font-family:var(--f-sc)!important; text-transform:lowercase; letter-spacing:.1em}
+.wg-card .wg-last-title{text-transform:none!important; letter-spacing:0!important}

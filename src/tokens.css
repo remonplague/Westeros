@@ -1,0 +1,46 @@
+/* =====================================================================
+   WESTEROS - identita' visiva
+   Notte (lume di candela): pietra scura, ferro, ottone e braci; foto virate in seppia.
+   Giorno (pergamena): vello chiaro, inchiostro ferrogallico, rubriche color sangue di bue.
+   ===================================================================== */
+:root{
+ --page:#0d0b09; --frame:#13100d; --panel:#181410; --panel2:#1d1813; --panel3:#241e17; --tile:#2b241c; --head:#100d0a;
+ --line:#2a231b; --line2:#3a3026; --line3:#5c4b38;
+ --text:#cdbfa6; --text-strong:#f2e7d1; --soft:#dccfb6; --muted:#a8977c; --dim:#958469; --faint:#7f705a;
+ --gold:#c39a52; --gold-text:#dcbb7c; --red:#a63a2a; --rose:#c2633c; --acc:var(--gold); --acc-rgb:195,154,82; --on-acc:#1b1209;
+ --wax:#8e2418; --wax2:#c0402b; --iron:#2f2924; --iron2:#4a4038;
+ --ink-rgb:255,236,200; --shade-rgb:0,0,0; --radius:4px; --cut:0px;
+ --band-ink:#140f0b; --band-text:#f4e9d3;
+ --f-goth:'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+ --f-display:'Alegreya', Georgia, serif; --f-title:'Cinzel', 'Times New Roman', serif; --f-thin:'Alegreya Sans', 'Segoe UI', sans-serif;
+ --f-quote:'Alegreya', Georgia, serif; --f-text:'Alegreya Sans', 'Segoe UI', Arial, sans-serif; --f-heavy:'Cinzel', 'Times New Roman', serif;
+ --f-card:'Alegreya', Georgia, serif; --f-glyph:'Cinzel Decorative', 'Cinzel', serif; --f-fell:'IM Fell English', 'Alegreya', Georgia, serif;
+ --f-sc:'Alegreya Sans SC', 'Alegreya Sans', 'Segoe UI', sans-serif;
+ --glow:0 1px 0 rgba(0,0,0,.7), 0 0 22px rgba(255,170,80,.16);
+ --halo:0 0 0 1px rgba(195,154,82,.38), 0 0 22px rgba(255,160,70,.14);
+ --veil:rgba(12,10,8,.84);
+ --photo:sepia(.45) saturate(.7) contrast(1.06) brightness(.72);
+ --bg-photo:url('https://images.unsplash.com/photo-1673211364111-6a84b565646c?w=1920&q=55&auto=format&fit=crop');
+ --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 44' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M76 22H6M94 22h70'/%3E%3Cpath d='M72 22l-4-3.5-4 3.5 4 3.5zM106 22l-4-3.5-4 3.5 4 3.5z' fill='%23000'/%3E%3Cpath d='M58 22c-4-6-12-6-14 0 2 6 10 6 14 0M112 22c4-6 12-6 14 0-2 6-10 6-14 0'/%3E%3Cpath d='M78 28v-8l2.4 2.4 2.4-5 2.2 3.6 2.2-3.6 2.4 5L92 20v8z' fill='%23000'/%3E%3Cpath d='M85 8v28'/%3E%3C/svg%3E");
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --hatch:none;
+ --hero-title:#f4e9d3; --hero-sub:#dccfb6;
+ --bg-pat:none;
+ --livery:#4a1a13; --livery2:#2c0f0b;
+ color-scheme:dark;
+}
+html.wg-light{
+ --page:#e4d9c1; --frame:#ede3cd; --panel:#f5eddb; --panel2:#efe5cf; --panel3:#e6d9bd; --tile:#dccdad; --head:#f3ead6;
+ --line:#d6c6a4; --line2:#c6b28b; --line3:#9d8661;
+ --text:#3a2e21; --text-strong:#1c140c; --soft:#2e2419; --muted:#5e4d39; --dim:#6a5841; --faint:#7b684f;
+ --gold:#8a6322; --gold-text:#714d14; --red:#8b2a1c; --rose:#9c4222; --acc-rgb:138,99,34; --on-acc:#fff8ea;
+ --wax:#8b2418; --wax2:#b8392a; --iron:#d8cbb0; --iron2:#bfae8c;
+ --ink-rgb:40,28,14; --shade-rgb:70,50,25; --band-ink:#1f160d;
+ --glow:none; --halo:0 0 0 1px rgba(138,99,34,.32), 0 6px 18px rgba(70,50,25,.12);
+ --veil:rgba(232,222,198,.86);
+ --photo:sepia(.5) saturate(.65) contrast(1.02) brightness(1.02);
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --hero-title:#1c140c; --hero-sub:#3a2e21;
+ --livery:#6e2419; --livery2:#4a160f;
+ color-scheme:light;
+}
