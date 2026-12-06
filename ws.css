@@ -2427,7 +2427,7 @@ html.wg-light body .wg-topbar{background:linear-gradient(90deg, transparent, rgb
 .header.has-img::before{filter:var(--photo)}
 .header.has-img::after{background:radial-gradient(ellipse at 50% 70%, rgba(13,11,9,.15), rgba(13,11,9,.78) 75%), linear-gradient(180deg, transparent 50%, var(--frame))}
 html.wg-light .header.has-img::after{background:radial-gradient(ellipse at 50% 70%, rgba(237,227,205,.12), rgba(237,227,205,.74) 75%), linear-gradient(180deg, transparent 50%, var(--frame))}
-.header a::before{content:'\25C6\00a0\00a0cronache dei sette regni\00a0\00a0\25C6'; font:700 12px/1 var(--f-sc); letter-spacing:.32em; text-transform:lowercase; color:var(--gold-text)}
+.header a::before{content:'\25C6\00a0\00a0 cronache dei sette regni\00a0\00a0\25C6'; font:700 12px/1 var(--f-sc); letter-spacing:.32em; text-transform:lowercase; color:var(--gold-text)}
 .header a>span:not(.wg-tagline){font:600 60px/1 var(--f-goth); letter-spacing:.24em; text-transform:uppercase; padding-left:.24em; background:linear-gradient(180deg, #fbefcf 0%, #e3c27c 42%, #a67a36 56%, #f0d79b 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 2px 0 rgba(0,0,0,.7)) drop-shadow(0 0 24px rgba(255,160,70,.25))}
 html.wg-light .header a>span:not(.wg-tagline){background:linear-gradient(180deg, #6b4a17, #3d2a0d); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
 @media screen and (max-width: 768px){.header a>span:not(.wg-tagline){font-size:34px}}
@@ -2528,18 +2528,18 @@ html.wg-light .board .mtitle{text-shadow:0 1px 0 rgba(0,0,0,.5)!important}
 .board .big_list>li.wg-card.has-img::before{background:linear-gradient(180deg, rgba(0,0,0,.05) 25%, var(--panel2) 98%), linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--acc, var(--gold)) 22%, transparent)), var(--img) center / cover no-repeat!important; filter:contrast(1.04) brightness(.86)!important}
 .board .big_list>li.wg-card.has-img:hover::before{filter:contrast(1.06) brightness(1)!important}
 html.wg-light .board .big_list>li.wg-card.has-img::before{filter:brightness(1.02)!important}
-.wg-card .wg-card-title{margin:-40px 0 0; padding:0 18px 2px; font:600 18px/1.15 var(--f-goth)!important; letter-spacing:.1em!important; text-transform:uppercase!important; text-shadow:0 1px 0 rgba(0,0,0,.8), 0 0 16px rgba(0,0,0,.6)!important}
+.wg-card .wg-card-title{margin:-50px 0 0; padding:0 18px 24px; font:600 18px/1.15 var(--f-goth)!important; letter-spacing:.1em!important; text-transform:uppercase!important; text-shadow:0 1px 0 rgba(0,0,0,.8), 0 0 16px rgba(0,0,0,.6)!important}
 html.wg-light .wg-card .wg-card-title{text-shadow:0 1px 0 rgba(255,250,235,.8)!important}
 .wg-card .wg-card-title a:hover{color:var(--gold-text)!important}
 .wg-card.on .wg-card-title a::after{content:'\25C6'; margin-left:8px; font:400 10px/1 var(--f-text); vertical-align:middle; color:var(--wax2); text-shadow:0 0 10px var(--rose)}
-.wg-card .wg-card-desc{padding:10px 20px 14px; font:italic 400 15px/1.45 var(--f-display)!important; color:var(--muted)!important}
+.wg-card .wg-card-desc{position:relative; z-index:1; padding:6px 20px 14px; font:italic 400 15px/1.45 var(--f-display)!important; color:var(--muted)!important}
 .wg-card .wg-chips a{padding:4px 10px 3px; border-radius:2px; border:1px solid color-mix(in srgb, var(--acc, var(--gold)) 40%, var(--line3)); font:700 11.5px/1.3 var(--f-sc); letter-spacing:.08em; text-transform:lowercase}
 .wg-card .wg-card-bar{background:linear-gradient(90deg, color-mix(in srgb, var(--acc, var(--gold)) 10%, transparent), transparent 80%), rgba(0,0,0,.08)!important; border-top:1px solid var(--line2)}
 .wg-card .wg-ava{border-radius:0!important; clip-path:var(--shield); box-shadow:none!important}
 .wg-card .wg-last-title{font:500 15px/1.25 var(--f-display)!important; text-transform:none!important; letter-spacing:0!important}
 .wg-card .wg-last-when, .wg-card .wg-last-who{font:700 11px/1.5 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:lowercase!important}
 .wg-card .wg-last-empty{font:italic 400 14.5px/1.3 var(--f-fell)}
-.ws-card-seal{position:absolute; z-index:3; top:116px; right:14px; pointer-events:none}
+.ws-card-seal{position:absolute; z-index:3; top:12px; right:12px; pointer-events:none; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .ws-card-seal .al-crest{width:34px; height:34px}
 
 /* ---------- pagina di una sezione: un arazzo con la frangia d'oro ---------- */
@@ -2610,7 +2610,7 @@ html.wg-light .wg-sec-text small{color:var(--gold-text)!important}
 .ws-derived.is-compact b{font-size:16px}
 .ws-derived.is-compact small{font-size:9.5px; letter-spacing:.02em}
 .ws-abil{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:4px 22px}
-.ws-ab{display:grid; grid-template-columns:1fr auto 18px; align-items:center; gap:2px 10px; padding:6px 2px; border-bottom:1px dotted var(--line3)}
+.ws-ab{display:grid; grid-template-columns:1fr auto 18px; align-items:center; gap:2px 10px; padding:6px 2px; border-bottom:1px dotted var(--line3); text-align:left}
 .ws-ab-n{font:500 15px/1.2 var(--f-display); color:var(--soft)}
 .ws-ab-p{display:flex; gap:3px}
 .ws-ab-p i{width:8px; height:8px; transform:rotate(45deg); border:1px solid var(--line3); background:transparent}
@@ -2659,3 +2659,21 @@ li.visitatore .aa.thumbs a{border-radius:50%!important}
 /* il resto: pillole e angoli tondi diventano ferro e pergamena */
 .wg-hub-tabs button{clip-path:none!important; border-radius:2px!important; font-family:var(--f-sc)!important; text-transform:lowercase; letter-spacing:.1em}
 .wg-card .wg-last-title{text-transform:none!important; letter-spacing:0!important}
+
+/* v2: luoghi sotto la descrizione, citazione della sezione, riquadri di ForumFree */
+.ws-places{display:block; margin-top:6px; font:700 11.5px/1.5 var(--f-sc); font-style:normal; letter-spacing:.08em; text-transform:lowercase; color:var(--gold-text)}
+.ws-places i{margin:0 7px; font-style:normal; font-size:8px; vertical-align:2px; color:var(--wax2)}
+.wg-sec-text p .ws-places{margin-top:10px; font-size:12.5px; color:color-mix(in srgb, var(--acc, var(--gold)) 55%, #f2e7d1)}
+html.wg-light .wg-sec-text p .ws-places{color:var(--gold-text)}
+.wg-sec-meta em{font:italic 400 16px/1.4 var(--f-fell)!important; color:var(--gold-text)!important}
+.wg-sec-meta em::before{content:'\201C'; margin-right:2px; color:var(--wax2)}
+.wg-sec-meta em::after{content:'\201D'; margin-left:2px; color:var(--wax2)}
+#FFA-box .FFA-title, #FFA-box h2, #FFA-box h3, [id="FFA-box"]>div:first-child{font-family:var(--f-goth)!important; letter-spacing:.12em!important}
+/* v2: profilo con il ritratto a scudo, avvisi leggibili di giorno, testata chiara piu' velata */
+.al3-pf-name{font:600 32px/1.1 var(--f-goth)!important; letter-spacing:.1em; text-transform:uppercase; text-shadow:var(--glow)!important}
+.al3-pf-name::first-letter{color:inherit!important}
+html.wg-light .al3-pf-name{text-shadow:none!important}
+.al3-pf-pic{border:0!important; box-shadow:none!important; padding:5px!important; clip-path:var(--shield); background:linear-gradient(160deg, #f0d79b, #b88c45 35%, #6e5022 60%, #d8b56d 85%, #8a6630)!important}
+.al3-pf-pic img{display:block; width:100%; clip-path:var(--shield)}
+html.wg-light .alert{color:#6e1b12!important; background:rgba(139,30,30,.08)!important; border-color:rgba(139,30,30,.35)!important}
+html.wg-light .header.has-img::after{background:radial-gradient(ellipse at 50% 60%, rgba(237,227,205,.5), rgba(237,227,205,.86) 75%), linear-gradient(180deg, transparent 50%, var(--frame))}

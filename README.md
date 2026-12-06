@@ -63,3 +63,7 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   in pergamena; Cinzel, Alegreya e IM Fell English; sala d'ingresso con anello d'ottone,
   emblema e braci; stendardi dei regni; ritratti a scudo e sigilli di ceralacca per le regioni;
   scheda con le abilita' di A Song of Ice and Fire Roleplaying.
+- **v2**: luoghi delle regioni su una riga a parte (schede e testate), sigilli in alto a destra
+  sulle schede delle sezioni, descrizioni non piu' coperte dalla foto, anello d'ottone piu' ampio
+  e discreto, focolare piu' compatto, citazioni delle sezioni in corsivo, ritratto a scudo nel
+  profilo, avvisi leggibili in modalita' Giorno, pulsanti della lettera d'ingresso leggibili.

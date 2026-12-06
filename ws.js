@@ -8041,7 +8041,44 @@ var WG_CONFIG = {
       li.appendChild(s);
     });
   }
+  /* luoghi dopo il simbolo nelle descrizioni: "... \u2726 Grande Inverno, Porto Bianco" diventa una riga a parte */
+  function places() {
+    [].slice.call(d.querySelectorAll(".wg-card .wg-card-desc, .wg-sec-text > p")).forEach(function (el) {
+      if (el.getAttribute("data-ws-pl") || el.querySelector(".ws-places")) return;
+      var t = el.textContent || "",
+        i = t.indexOf("\u2726");
+      if (i < 0) return;
+      el.setAttribute("data-ws-pl", "1");
+      var head = t.slice(0, i).trim(),
+        list = t
+          .slice(i + 1)
+          .split(",")
+          .map(function (x) {
+            return x.trim();
+          })
+          .filter(Boolean);
+      var esc = function (x) {
+        return x.replace(/[&<>"']/g, function (ch) {
+          return "&#" + ch.charCodeAt(0) + ";";
+        });
+      };
+      el.innerHTML = esc(head) + '<span class="ws-places">' + list.map(esc).join("<i>\u25C6</i>") + "</span>";
+    });
+  }
   ready(function () {
+    try {
+      places();
+    } catch (e) {}
+    setTimeout(function () {
+      try {
+        places();
+      } catch (e) {}
+    }, 700);
+    setTimeout(function () {
+      try {
+        places();
+      } catch (e) {}
+    }, 2200);
     try {
       particles();
     } catch (e) {}
