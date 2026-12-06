@@ -104,6 +104,8 @@
       if (v2 && v2.indexOf("url(") > -1) img = v2.trim();
     }
     if (!img && C.banners && C.banners[0]) img = 'url("' + C.banners[0] + '")';
+    /* nella fascia serve la versione grande dell'illustrazione */
+    if (img.indexOf("artstation.com") > -1) img = img.replace("/medium/", "/large/");
     var b = d.createElement("div");
     b.className = "ws-band ws-band-" + (d.body.id || "page") + (head ? " ws-band-sec" : "");
     if (sec && sec.acc) b.style.setProperty("--acc", sec.acc);
@@ -281,6 +283,32 @@
     });
   }
 
+  /* messaggi di gioco: via gli a capo iniziali, cosi' il capolettera miniato prende la prima lettera */
+  function narrTrim() {
+    [].slice.call(d.querySelectorAll("td.av-narr")).forEach(function (c) {
+      if (c.getAttribute("data-ws-trim")) return;
+      c.setAttribute("data-ws-trim", "1");
+      var n = c.firstChild;
+      while (n && ((n.nodeType === 3 && !n.nodeValue.trim()) || n.nodeName === "BR")) {
+        var nx = n.nextSibling;
+        c.removeChild(n);
+        n = nx;
+      }
+    });
+  }
+
+  /* testate fuori dallo schermo: animazioni in pausa */
+  function watchOff() {
+    if (!("IntersectionObserver" in window)) return;
+    [].slice.call(d.querySelectorAll(".ws-hero, .ws-band")).forEach(function (el) {
+      if (el.getAttribute("data-ws-io")) return;
+      el.setAttribute("data-ws-io", "1");
+      new IntersectionObserver(function (es) {
+        el.classList.toggle("is-off", !(es[0] && es[0].isIntersecting));
+      }).observe(el);
+    });
+  }
+
   function run(W) {
     safe(hero);
     safe(afterBoard);
@@ -306,6 +334,8 @@
   function boot() {
     safe(hero);
     safe(indice);
+    safe(narrTrim);
+    safe(watchOff);
     if (!one(".ws-grain")) d.body.insertAdjacentHTML("beforeend", '<div class="ws-grain" aria-hidden="true"></div>');
     onScroll();
   }

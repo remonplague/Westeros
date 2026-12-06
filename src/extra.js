@@ -18,9 +18,11 @@
     var ctx = cv.getContext("2d"),
       W = 0,
       H = 0,
-      dpr = Math.min(window.devicePixelRatio || 1, 2),
+      dpr = 1,
       P = [],
-      N = season === "inverno" ? 90 : season === "autunno" ? 34 : 60,
+      N = season === "inverno" ? 70 : season === "autunno" ? 26 : 38,
+      lastT = 0,
+      ember = d.createElement("canvas"),
       run = true;
     function light() {
       return d.documentElement.classList.contains("wg-light");
@@ -54,7 +56,24 @@
       return p;
     }
     for (var i = 0; i < N; i++) P.push(spawn({}, true));
-    function draw() {
+    /* una brace disegnata una volta sola e poi copiata: molto piu' leggera di un gradiente per particella */
+    ember.width = ember.height = 32;
+    (function () {
+      var c = ember.getContext("2d"),
+        g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, "rgba(255,205,130,1)");
+      g.addColorStop(0.35, "rgba(255,140,50,.6)");
+      g.addColorStop(1, "rgba(255,90,20,0)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, 32, 32);
+    })();
+    function draw(now) {
+      /* 30 fotogrammi al secondo bastano per braci e neve */
+      if (now && now - lastT < 32) {
+        if (run && !still) requestAnimationFrame(draw);
+        return;
+      }
+      lastT = now || 0;
       ctx.clearRect(0, 0, W, H);
       var L = light();
       for (var i = 0; i < P.length; i++) {
@@ -85,16 +104,14 @@
           a = Math.max(0, Math.min(1, (H - p.y) / H)) * (0.5 + 0.5 * Math.sin(p.ph * 3));
           if (L) {
             ctx.fillStyle = "rgba(150,110,50," + a * 0.45 + ")";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, 6.283);
+            ctx.fill();
           } else {
-            var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-            g.addColorStop(0, "rgba(255,205,130," + a + ")");
-            g.addColorStop(0.35, "rgba(255,140,50," + a * 0.6 + ")");
-            g.addColorStop(1, "rgba(255,90,20,0)");
-            ctx.fillStyle = g;
+            ctx.globalAlpha = a;
+            ctx.drawImage(ember, p.x - p.r * 4, p.y - p.r * 4, p.r * 8, p.r * 8);
+            ctx.globalAlpha = 1;
           }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, L ? p.r : p.r * 4, 0, 6.283);
-          ctx.fill();
         }
       }
       if (run && !still) requestAnimationFrame(draw);
