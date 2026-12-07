@@ -117,3 +117,6 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   L'immagine della testata si cambia nel riquadro homepage (background-image); data-title="no" nasconde
   il titolo scritto se l'immagine nuova lo ha gia'. Strato in src/v10.css e src/v10.js. La v9 resta
   disponibile con @v9 nei riquadri (e il riquadro homepage della release v9).
+- **v11**: fondo non piu' nero pieno ma bruno caldo (#1a1410) con la trama a losanghe piu' visibile e
+  pozze di luce di candela; pannelli, messaggi e menu un tono sopra il fondo. Nuova immagine segnaposto
+  della testata (montagne nella nebbia, Unsplash).
