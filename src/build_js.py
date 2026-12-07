@@ -258,7 +258,10 @@ a = s.index("'<span class=\"al-brand-plate al-mark\" aria-hidden=\"true\">")
 b = s.index(";\n", a)
 s = s[:a] + ("'<span class=\"al-brand-plate al-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"18\"/>"
              "<path d=\"M20 6.5v27M16.5 12h7M20 7.5\"/><path class=\"al-dot\" d=\"M11 25.5v-7l2.6 2.8 2.8-5 2.2 3.6L20 15l1.4 4.9 2.2-3.6 2.8 5 2.6-2.8v7z\"/>"
-             "<path d=\"M11 28h18\"/></svg></span><span class=\"al-brand-name\">Westeros<small>Cronache dei Sette Regni</small></span>'") + s[b:]
+             "<path d=\"M11 28h18\"/></svg></span><span class=\"al-brand-name\"><em>Cronache</em> dei Sette Regni</span>'") + s[b:]
+
+# v6: le righe della tagboard servono anche fuori dal pannello a schede
+rep("    function buildHub() {\n      var hub = q(\".wg-hub\");", "    W.tagRows = tagRows;\n    function buildHub() {\n      var hub = q(\".wg-hub\");")
 
 # 8) homepage: dagli archi agli stendardi
 rep('''/* ===== TRE CIELI - arrivo in homepage: gli archi scorrono fino al mondo ===== */''', '''/* ===== WESTEROS - homepage: gli stendardi portano alla regione ===== */''')
@@ -275,7 +278,7 @@ rep("esc(tcGroup(u).toLowerCase()) +", "esc(wsGroup(u) === \"Amministrazione\" ?
 s = s.replace("tcGroup(", "wsGroup(").replace("tcPhoto(", "wsPhoto(")
 s = s.replace("/* ===== TRE CIELI - ", "/* ===== WESTEROS - ")
 s = s.replace("TRE CIELI", "WESTEROS")
-s = s.rstrip("\n") + "\n" + extra
+s = s.rstrip("\n") + "\n" + extra + "\n" + (ROOT / "src/v6.js").read_text() + "\n" + (ROOT / "src/v10.js").read_text()
 
 for bad in ["Tre Cieli", "tre cieli", "Ataraxia", "Midgard", "Iphraxia", "Prythian", "Erilea", "acotar", "Tre-Cieli", "tcGroup", "tcPhoto"]:
     if bad in s:

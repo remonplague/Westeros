@@ -106,6 +106,7 @@
     if (!img && C.banners && C.banners[0]) img = 'url("' + C.banners[0] + '")';
     /* nella fascia serve la versione grande dell'illustrazione */
     if (img.indexOf("artstation.com") > -1) img = img.replace("/medium/", "/large/");
+    if (img.indexOf("images.unsplash.com") > -1) img = img.replace(/([?&]w=)\d+/, "$11800");
     var b = d.createElement("div");
     b.className = "ws-band ws-band-" + (d.body.id || "page") + (head ? " ws-band-sec" : "");
     if (sec && sec.acc) b.style.setProperty("--acc", sec.acc);

@@ -5,7 +5,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 tc = (ROOT.parent / "remonplague/tre-cieli/tc.css").read_text().split("\n")
 tokens = (ROOT / "src/tokens.css").read_text()
-layer = (ROOT / "src/layer.css").read_text() + "\n" + (ROOT / "src/v4.css").read_text()
+layer = "\n".join((ROOT / "src" / f).read_text() for f in ["layer.css", "v4.css", "orn.css", "v6.css", "v10.css"])
 
 i_id = next(i for i, l in enumerate(tc) if l.startswith("/* =====") and "TRE CIELI - identita'" in tc[i + 1])
 i_fin = next(i for i, l in enumerate(tc) if l.startswith("/* =====") and "TRE CIELI - finiture" in tc[i + 1])
@@ -29,7 +29,7 @@ mid = re.sub(r"html\.wg-light \.av-cat-ataraxia\{[^\n]*\n", "", mid)
 mid = mid.replace("/* iniziali gotiche (mondi, scorciatoie, sigilli) */", "/* iniziali (regioni, scorciatoie, sigilli) */")
 mid = mid.replace("cupola con foto, filigrana e titolo gotico", "stendardi")
 
-head = "/* Westeros - skin (tentativiwesteros.forumfree.it). Codice di Skylark. Tutti i diritti riservati. */\n"
+head = "/* Cronache dei Sette Regni - skin (cdsrgdr.forumfree.it). Codice di Skylark. Tutti i diritti riservati. */\n"
 out = head + base + "\n" + mid + "\n" + layer
 for bad in ["Tre Cieli", "TRE CIELI", "ataraxia", "midgard", "iphraxia", "tc-"]:
     if bad in out:

@@ -16,16 +16,9 @@ function wsGroup(u, fb) {
   if (/moderat/i.test(String(g["class"] || "") + " " + String(g.name || ""))) return "Moderazione";
   return (+g.id && g.name) || fb || "";
 }
-/* concept art di Kieran Belshaw (Game of Thrones, House of the Dragon) da ArtStation: segnaposto, con credito */
-function wsArt(p) {
-  return "https://cdn" + p.charAt(0) + ".artstation.com/p/assets/images/images/" + p.slice(2);
-}
-/* versione media per i quadri delle sezioni (la fascia in cima alla sezione torna alla grande) */
-function wsArtM(p) {
-  return wsArt(p).replace("/large/", "/medium/");
-}
+/* foto Unsplash (licenza Unsplash: uso libero, anche commerciale), viraggio caldo */
 function wsPhoto(id, w) {
-  return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&auto=format&fit=crop&sat=-25" : "";
+  return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&auto=format&fit=crop&sepia=40&sat=-20" : "";
 }
 var WG_CONFIG = {
   fullBar: true,
@@ -36,12 +29,14 @@ var WG_CONFIG = {
   minChars: 0,
   tagline: "Gioco di ruolo play by forum ambientato a Westeros",
   banner: "",
+  /* terre elencate nella testata della homepage (passandoci sopra cambia l'immagine) */
+  heroLands: ["I Sette Regni", "Oltre i Regni"],
   banners: [
-    wsArt("b~091/914/377/large/kieran-belshaw-dragonstone-extnew-02-v001copy.webp"),
-    wsArt("b~018/093/209/large/kieran-belshaw-redkeepgate-danysview-v014copy.jpg"),
-    wsArt("a~070/657/512/large/kieran-belshaw-stormsendside-v001.jpg"),
-    wsArt("b~017/890/533/large/kieran-belshaw-kl-troopsentering-v002copy.jpg"),
-    wsArt("b~017/762/511/large/kieran-belshaw-winterfell-maincourtyard-v005.jpg"),
+    wsPhoto("1612422499157-addd7df3526e", 1800),
+    wsPhoto("1673211364111-6a84b565646c", 1800),
+    wsPhoto("1629274747234-3607bb8b8334", 1800),
+    wsPhoto("1725793407549-2db8bb5781d9", 1800),
+    wsPhoto("1664997433963-138774f8dacc", 1800),
   ],
   nav: [
     { label: "Manuale", href: "/?f=65112848", icon: "book" },
@@ -91,7 +86,7 @@ var WG_CONFIG = {
   housesPage: "",
   gameCategories: ["I Sette Regni", "Oltre i Regni", "Corvi e trame"],
   /* sezioni di gioco in homepage: "indice" (elenco miniato con anteprima) oppure "nastro" (regioni a fisarmonica) */
-  gameLayout: "indice",
+  gameLayout: "nastro",
   realmCategories: [],
   guideCategory: "",
   avatars: true,
@@ -116,7 +111,6 @@ var WG_CONFIG = {
     ["Ispirazione", "The Rains of Castamere (solo come ispirazione)"],
     ["Ambientazione", "Il mondo delle Cronache del Ghiaccio e del Fuoco di George R. R. Martin, con storia e personaggi originali"],
     ["Sistema di gioco", "A Song of Ice and Fire Roleplaying (Green Ronin), in una versione semplificata"],
-    ["Illustrazioni", "Concept art di Kieran Belshaw per Game of Thrones e House of the Dragon (ArtStation), usate come segnaposto"],
     ["Fotografie", "Unsplash"],
     ["Caratteri", "Cinzel, Cinzel Decorative, Alegreya, Alegreya Sans e IM Fell English (Google Fonts)"],
     ["Piattaforma", "ForumFree"],
@@ -132,31 +126,31 @@ var WG_CONFIG = {
   },
   /* sezioni: colore, foto (Unsplash), citazione */
   sections: {
-    f65112848: { acc: "#C39A52", img: wsArtM("a~057/078/748/large/kieran-belshaw-smallcouncil-001-1.jpg"), quote: "Prima di giurare, si leggono le leggi del regno." },
-    f65112849: { acc: "#C39A52", img: wsArtM("a~007/061/180/large/kieran-belshaw-inn-at-the-crossrox-intdoorview-v002.jpg"), quote: "Ogni viaggiatore dice il proprio nome al cancello." },
-    f65112850: { acc: "#B85A3C", img: wsArtM("a~064/893/958/large/kieran-belshaw-grandseptdoorview-v004.jpg"), quote: "I bandi della corte, inchiodati alla porta del salone." },
-    f65112851: { acc: "#9A8A74", img: wsArtM("b~003/002/639/large/kieran-belshaw-dothraki-daenerys-shipsideprows-v007.jpg"), quote: "Stendardi amici, giunti da altre terre." },
-    f65112852: { acc: "#C39A52", img: wsArtM("b~002/913/923/large/kieran-belshaw-bearisland-hall-v005.jpg"), quote: "Registrati e sigillati dai maestri della Cittadella." },
-    f65112853: { acc: "#C39A52", img: wsArtM("a~002/858/736/large/kieran-belshaw-cersei-chamber-v011.jpg"), quote: "Inchiostro ancora fresco, in attesa di ceralacca." },
-    f65112854: { acc: "#B03A2E", img: wsArtM("b~018/093/209/large/kieran-belshaw-redkeepgate-danysview-v014copy.jpg"), quote: "Ogni stemma racconta una guerra, ogni motto una promessa." },
-    f65112855: { acc: "#C39A52", img: wsArtM("a~002/858/878/large/kieran-belshaw-poison-room-v007.jpg"), quote: "Un volto da prestare a un nome nuovo." },
-    f65112856: { acc: "#B85A3C", img: wsArtM("a~017/574/292/large/kieran-belshaw-winterfell-castle-aryapov-v004.jpg"), quote: "Il sangue chiama il sangue, e i debiti chiamano i debitori." },
-    f65112857: { acc: "#A3B1B8", img: wsArtM("b~017/762/511/large/kieran-belshaw-winterfell-maincourtyard-v005.jpg"), quote: "Nel Nord la neve cancella le orme, non i torti." },
-    f65112858: { acc: "#5E8C80", img: wsArtM("b~002/859/177/large/kieran-belshaw-pyke-ropebridge-v011a.jpg"), quote: "Ciò che il mare prende, il ferro lo riscatta." },
-    f65123229: { acc: "#4A86A8", img: wsArtM("b~002/913/933/large/kieran-belshaw-riverrun-drawbridgetower-v011a.jpg"), quote: "Ogni guado ha visto passare un esercito." },
-    f65123230: { acc: "#8EB2E0", img: wsArtM("b~000/725/423/large/kieran-belshaw-inn-at-the-vale-v004bweb.jpg"), quote: "Alti come le vette, e altrettanto freddi." },
-    f65123231: { acc: "#D4A72C", img: wsArtM("b~017/835/469/large/kieran-belshaw-kingslandinggate-lannisterbanners-v003acopy.jpg"), quote: "L’oro scorre nelle colline come il sangue nelle vene." },
-    f65123232: { acc: "#B03A2E", img: wsArtM("b~017/890/533/large/kieran-belshaw-kl-troopsentering-v002copy.jpg"), quote: "Mille torri, mille orecchie, un solo trono." },
-    f65123233: { acc: "#7AA255", img: wsArtM("b~002/957/567/large/kieran-belshaw-citadel-library-interior-v009-spiralstaircase.jpg"), quote: "Anche la rosa più dolce nasconde le spine." },
-    f65123234: { acc: "#8A7BB8", img: wsArtM("a~070/657/512/large/kieran-belshaw-stormsendside-v001.jpg"), quote: "Qui le tempeste hanno un nome, e un rancore." },
-    f65123235: { acc: "#D9783A", img: wsArtM("b~091/925/685/large/kieran-belshaw-harboursketch-01-v002.webp"), quote: "Il sole non perdona, e Dorne nemmeno." },
-    f65123236: { acc: "#CFE3EA", img: wsArtM("a~002/913/960/large/kieran-belshaw-thegift-wildlingcamp-v005.jpg"), quote: "Oltre il ghiaccio, la notte è più lunga." },
-    f65123237: { acc: "#B0619A", img: wsArtM("b~000/725/419/large/kieran-belshaw-meereen-slums-v004web.jpg"), quote: "Ogni porto ha un prezzo, ogni prezzo un porto." },
-    f65123238: { acc: "#9A8A74", img: wsArtM("b~091/928/627/large/kieran-belshaw-01.webp"), quote: "Ali scure, parole scure." },
-    f65123239: { acc: "#B85A3C", img: wsArtM("a~002/914/006/large/kieran-belshaw-battle-of-bastards-bodypiles-v005.jpg"), quote: "Quando i lord muovono le armate, i regni tremano." },
-    f65123240: { acc: "#8A7BB8", img: wsArtM("b~007/060/885/large/kieran-belshaw-black-cell-v010.jpg"), quote: "Gli uccellini cantano a chi sa ascoltare." },
+    f65112848: { acc: "#C39A52", img: wsPhoto("1722182877533-7378b60bf1e8"), quote: "Prima di giurare, si leggono le leggi del regno." },
+    f65112849: { acc: "#C39A52", img: wsPhoto("1584304636322-7fc611989b45"), quote: "Ogni viaggiatore dice il proprio nome al cancello." },
+    f65112850: { acc: "#B85A3C", img: wsPhoto("1779293109173-a5c9a0f71273"), quote: "I bandi della corte, inchiodati alla porta del salone." },
+    f65112851: { acc: "#9A8A74", img: wsPhoto("1661968534218-46ae1a3f024b"), quote: "Stendardi amici, giunti da altre terre." },
+    f65112852: { acc: "#C39A52", img: wsPhoto("1592781920723-2d37095ec0ef"), quote: "Registrati e sigillati dai maestri della Cittadella." },
+    f65112853: { acc: "#C39A52", img: wsPhoto("1590966237968-8ef11924362d"), quote: "Inchiostro ancora fresco, in attesa di ceralacca." },
+    f65112854: { acc: "#B03A2E", img: wsPhoto("1581953399164-98ae0d8c5d68"), quote: "Ogni stemma racconta una guerra, ogni motto una promessa." },
+    f65112855: { acc: "#C39A52", img: wsPhoto("1701958213755-9e8cb69a96d2"), quote: "Un volto da prestare a un nome nuovo." },
+    f65112856: { acc: "#B85A3C", img: wsPhoto("1760915383861-eda6fa5a890c"), quote: "Il sangue chiama il sangue, e i debiti chiamano i debitori." },
+    f65112857: { acc: "#A3B1B8", img: wsPhoto("1642414234568-46d9eaca0f52"), quote: "Nel Nord la neve cancella le orme, non i torti." },
+    f65112858: { acc: "#5E8C80", img: wsPhoto("1566123561340-af250b1ec246"), quote: "Ciò che il mare prende, il ferro lo riscatta." },
+    f65123229: { acc: "#4A86A8", img: wsPhoto("1739370623042-e21786e28b02"), quote: "Ogni guado ha visto passare un esercito." },
+    f65123230: { acc: "#8EB2E0", img: wsPhoto("1715435967746-ecd128f73d29"), quote: "Alti come le vette, e altrettanto freddi." },
+    f65123231: { acc: "#D4A72C", img: wsPhoto("1629274747234-3607bb8b8334"), quote: "L’oro scorre nelle colline come il sangue nelle vene." },
+    f65123232: { acc: "#B03A2E", img: wsPhoto("1725793407549-2db8bb5781d9"), quote: "Mille torri, mille orecchie, un solo trono." },
+    f65123233: { acc: "#7AA255", img: wsPhoto("1654466543805-98d2bb12da2d"), quote: "Anche la rosa più dolce nasconde le spine." },
+    f65123234: { acc: "#8A7BB8", img: wsPhoto("1457528877294-b48235bdaa68"), quote: "Qui le tempeste hanno un nome, e un rancore." },
+    f65123235: { acc: "#D9783A", img: wsPhoto("1663788225253-0d8458196a8e"), quote: "Il sole non perdona, e Dorne nemmeno." },
+    f65123236: { acc: "#CFE3EA", img: wsPhoto("1551299328-59213e7e391d"), quote: "Oltre il ghiaccio, la notte è più lunga." },
+    f65123237: { acc: "#B0619A", img: wsPhoto("1699388411991-a28749c2d6fa"), quote: "Ogni porto ha un prezzo, ogni prezzo un porto." },
+    f65123238: { acc: "#9A8A74", img: wsPhoto("1572608705929-0e245b6fa24d"), quote: "Ali scure, parole scure." },
+    f65123239: { acc: "#B85A3C", img: wsPhoto("1600081522768-cb2e80ed4491"), quote: "Quando i lord muovono le armate, i regni tremano." },
+    f65123240: { acc: "#8A7BB8", img: wsPhoto("1779119913480-68b86e210052"), quote: "Gli uccellini cantano a chi sa ascoltare." },
     f65123241: { acc: "#B49866", img: wsPhoto("1652862730477-782a6dcb2385"), quote: "Vino caldo, fuoco acceso, nessuna spada sul tavolo." },
     f65123242: { acc: "#B49866", img: wsPhoto("1586165368502-1bad197a6461"), quote: "Ogni gioco è un piccolo trono." },
-    f65123243: { acc: "#9A8A74", img: wsArtM("b~018/171/229/large/kieran-belshaw-throneroom-destroyed-v008copy.jpg"), quote: "Storie concluse, custodite dai maestri." },
+    f65123243: { acc: "#9A8A74", img: wsPhoto("1759732419233-5b84c4cb5a9c"), quote: "Storie concluse, custodite dai maestri." },
   },
 };

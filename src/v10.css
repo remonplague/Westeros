@@ -1,0 +1,120 @@
+/* =====================================================================
+   CRONACHE v10 - "Il tavolo": meno vuoto, piu' cose da toccare
+   Contenuto piu' largo, capitoli compatti (stemma piccolo accanto al titolo, i numeri a destra),
+   quadri pieni con l'immagine dietro, il nastro delle regioni piu' basso, le categorie corte a coppie.
+   ===================================================================== */
+
+/* ---------- il contenuto si allarga ---------- */
+html body .container{max-width:1400px!important}
+html body .board{margin-top:0!important}
+
+/* ---------- homepage: le categorie su una griglia, le corte a coppie ---------- */
+html body#board .container>ul.board{display:grid!important; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:26px; row-gap:0}
+html body#board .container>ul.board>li{grid-column:1 / -1; min-width:0}
+html body#board .container>ul.board>li.ws-half{grid-column:auto}
+html body#board .board>li.skin_tbl{margin:64px 0 0!important}
+html body#board .board>li.skin_tbl:first-child{margin-top:54px!important}
+
+/* ---------- capitoli compatti: stemma, titolo, sottotitolo; a destra i numeri ---------- */
+html body#board .board>li.skin_tbl>table.mback{width:100%!important; margin:0 0 20px!important}
+html body#board .board .mback_left, html body#board .board .mback_right{width:0!important; padding:0!important}
+html body#board .board .mback_center{display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:flex-start!important; gap:18px; padding:0 0 14px!important; text-align:left!important; border-bottom:1px solid rgba(var(--acc-rgb),.2)}
+html body#board .board .mback_center::after{content:''!important; position:absolute!important; inset:auto auto -1px 0!important; width:110px!important; height:2px!important; transform:none!important; background:var(--wax2)!important; -webkit-mask:none!important; mask:none!important}
+html body#board .board .mback_center::before{content:none!important}
+html body#board .ws-arc{flex:none; width:124px!important; margin:0 -4px 0 -10px!important; pointer-events:auto}
+html body#board .ws-ch-porta .ws-arc{margin-bottom:0!important}
+html body#board .ws-arc svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+html body#board .board .mtitle{flex:1; min-width:0; margin:0!important; padding:0!important; text-align:left!important; font:500 25px/1.1 var(--f-goth)!important; letter-spacing:.2em!important; filter:none!important}
+html body#board .board .mtitle::before{margin:0 0 7px!important; font-size:10px!important; letter-spacing:.38em!important}
+html body#board .board .mtitle::after{margin-top:6px!important; font-size:16.5px!important}
+html body#board .board>li.ws-half .ws-arc{width:120px!important}
+html body#board .board>li.ws-half .mtitle{font-size:21px!important}
+.ws-ch-meta{flex:none; align-self:flex-end; margin:0 0 4px; font:600 10px/1.4 var(--f-sc); letter-spacing:.18em; color:var(--faint); text-align:right; white-space:nowrap}
+.ws-ch-meta b{font:500 15px/1 var(--f-goth); letter-spacing:.04em; color:var(--gold-text)}
+.ws-ch-new{display:inline-block; padding:3px 8px; border-radius:20px; background:var(--wax2); font-style:normal; letter-spacing:.12em; color:#fff1e4}
+html body#board .board>li.ws-half .ws-ch-rep{display:none}
+.ws-ch-fold{flex:none; align-self:flex-end; position:relative; width:26px; height:26px; margin:0 0 0 4px; padding:0; border:1px solid rgba(var(--acc-rgb),.25); border-radius:50%; background:transparent; cursor:pointer; transition:border-color .3s, background .3s}
+.ws-ch-fold::before{content:''; position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-5px 0 0 -4px; border-right:1.5px solid var(--gold-text); border-bottom:1.5px solid var(--gold-text); transform:rotate(45deg); transition:transform .3s, margin .3s}
+.ws-ch-fold:hover{border-color:var(--gold); background:rgba(var(--acc-rgb),.1)}
+.box_plus .ws-ch-fold::before{transform:rotate(-45deg); margin:-4px 0 0 -5px}
+html body#board .board>li.box_plus>table.mback{opacity:.75}
+html body#board .board .mainbg{padding:0!important}
+html body#board .board .mainbg>.title.top{display:none!important}
+
+/* ---------- quadri: l'immagine riempie il quadro, il testo sopra ---------- */
+html body#board .board>li:not(.ws-realm) .big_list{display:grid!important; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card{position:relative; isolation:isolate; display:flex!important; flex-direction:column; justify-content:flex-end; min-width:0!important; min-height:236px; margin:0!important; padding:0!important; overflow:hidden; border:1px solid rgba(var(--acc-rgb),.2)!important; background:#0d0c0b!important; color:#efe6d6; transition:border-color .4s, transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card:hover{transform:translateY(-4px)!important; border-color:color-mix(in srgb, var(--acc, var(--gold)) 70%, transparent)!important; box-shadow:0 22px 40px -22px rgba(0,0,0,.95)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card::before{content:''!important; position:absolute!important; inset:0!important; z-index:-2; display:block!important; width:auto!important; height:auto!important; aspect-ratio:auto!important; margin:0!important; border:0!important; box-shadow:none!important; filter:brightness(.62) saturate(.88)!important; transition:transform 1.2s cubic-bezier(.2,.8,.2,1), filter .6s!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card.has-img::before{background:var(--img) center / cover no-repeat!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card:hover::before{transform:scale(1.07); filter:brightness(.8) saturate(1)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card::after{content:''!important; position:absolute!important; inset:0!important; z-index:-1; display:block!important; pointer-events:none; background:linear-gradient(180deg, rgba(7,6,6,.2), rgba(7,6,6,.12) 30%, rgba(7,6,6,.82) 66%, rgba(7,6,6,.95))!important; box-shadow:inset 0 0 0 5px rgba(7,6,6,.45), inset 0 0 0 6px rgba(var(--acc-rgb),.22)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card, html body#board .board>li:not(.ws-realm) .big_list>li.wg-card *{text-align:left!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-top{display:block!important; padding:0 20px!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-title{margin:0!important; font:500 16px/1.25 var(--f-goth)!important; letter-spacing:.16em!important; text-shadow:0 2px 10px rgba(0,0,0,.9)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-title a{color:#f6eddc!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card:hover .wg-card-title a{color:#fff4dc!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-desc{padding:5px 0 0!important; font:italic 400 15px/1.4 var(--f-display)!important; color:#d4c8b2!important; text-shadow:0 1px 8px rgba(0,0,0,.9)}
+@media (hover: hover){
+ html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-desc{max-height:0; overflow:hidden; opacity:0; transition:max-height .5s cubic-bezier(.2,.8,.2,1), opacity .4s}
+ html body#board .board>li:not(.ws-realm) .big_list>li.wg-card:hover .wg-card-desc, html body#board .board>li:not(.ws-realm) .big_list>li.wg-card:focus-within .wg-card-desc{max-height:5.8em; opacity:1}
+}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-bar{display:flex!important; align-items:center; gap:10px; margin:12px 20px 16px!important; padding:10px 0 0!important; background:none!important; border:0!important; border-top:1px solid rgba(var(--acc-rgb),.22)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-ava{flex:none; width:28px!important; height:28px!important; border-radius:50%!important; clip-path:none!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.6)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-last{min-width:0}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-last-title{display:block; overflow:hidden; font:500 15px/1.25 var(--f-display)!important; color:#efe3cc!important; white-space:nowrap; text-overflow:ellipsis}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-last-when, html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-last-who{font-size:10px!important; color:#a99c86!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-last-who a{color:var(--gold-text)!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-last-empty{font:italic 400 14px var(--f-display)!important; color:#a99c86!important}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-count{position:absolute; top:14px; right:14px; padding:5px 9px; background:rgba(7,6,6,.62); border:1px solid rgba(var(--acc-rgb),.25); font:600 9.5px/1 var(--f-sc)!important; letter-spacing:.14em; color:#d8ccb6!important; opacity:.85; transition:opacity .3s}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card:hover .wg-count{opacity:1}
+html body#board .board>li:not(.ws-realm) .big_list>li.wg-card.on{border-color:rgba(200,80,60,.55)!important}
+
+/* ---------- il nastro delle regioni: piu' basso, piu' fitto ---------- */
+html body#board .board>li.ws-realm .mainbg::before{top:-10px!important}
+html body#board .board>li.ws-realm .big_list{height:400px}
+html body#board .board>li.ws-realm.ws-half .big_list{height:340px}
+html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-top{padding-bottom:104px}
+html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-title{padding:0 34px!important; font-size:30px!important}
+html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-desc{padding:0 34px!important; font-size:16.5px!important; max-width:520px}
+html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-bar{left:34px; bottom:26px}
+html body#board .board>li.ws-realm.ws-half .big_list>li.wg-card.is-open .wg-card-title{font-size:24px!important}
+html body#board .board>li.ws-realm.ws-half .big_list>li.wg-card.is-open .wg-card-desc{font-size:15.5px!important}
+html body#board .board>li.ws-realm .big_list>li.wg-card .wg-count{display:block!important; flex:none; margin-left:auto; padding-left:12px; border-left:1px solid rgba(var(--acc-rgb),.2); font:600 9.5px/1.4 var(--f-sc)!important; letter-spacing:.1em; color:#bfb29d!important; white-space:nowrap}
+html body#board .board>li.ws-realm .big_list>li.wg-card:not(.is-open):hover .wg-card-title{color:#fff6e4!important}
+
+/* ---------- registro dei regni e alleanze: meno aria ---------- */
+html body .al-registry{margin-top:70px!important; padding-top:36px!important}
+html body .al-partners{margin-top:30px!important}
+
+/* ---------- pagine interne: la fascia piu' bassa ---------- */
+.ws-band{min-height:clamp(240px, 33vh, 330px); margin-bottom:26px}
+.ws-band-in{width:min(1400px, calc(100% - 96px)); padding:112px 0 34px}
+.ws-band-frame{left:max(20px, calc(50% - 740px)); right:max(20px, calc(50% - 740px))}
+.ws-band-topic{min-height:clamp(230px, 32vh, 320px)}
+.ws-band-sec{min-height:clamp(300px, 44vh, 420px)}
+.ws-band-sec .ws-band-in{padding-bottom:40px}
+.ws-band .wg-sec-head .wg-sec-text h2{font-size:clamp(34px, 4.4vw, 58px)!important}
+
+@media screen and (max-width: 860px){
+ html body#board .board>li.ws-realm .big_list, html body#board .board>li.ws-realm.ws-half .big_list{height:auto!important}
+ html body#board .board>li.ws-realm .big_list>li.wg-card.is-open{display:flex!important; flex-direction:column; justify-content:flex-end; height:auto!important; min-height:360px; padding-bottom:20px!important}
+ html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-top{position:relative!important; padding:84px 0 0!important}
+ html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-title, html body#board .board>li.ws-realm.ws-half .big_list>li.wg-card.is-open .wg-card-title{padding:0 20px!important; font-size:24px!important}
+ html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-desc{padding:0 20px!important; font-size:15.5px!important}
+ html body#board .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-bar{position:relative!important; z-index:2; left:auto!important; bottom:auto!important; min-width:0!important; margin:14px 20px 0!important}
+}
+@media screen and (max-width: 980px){
+ html body#board .container>ul.board{display:block!important}
+ html body#board .board>li.skin_tbl{margin-top:44px!important}
+ html body#board .ws-arc{width:96px!important}
+ .ws-ch-meta{display:none}
+}
+@media screen and (max-width: 700px){
+ html body#board .board .mtitle{font-size:20px!important; letter-spacing:.14em!important}
+ html body#board .board>li:not(.ws-realm) .big_list{grid-template-columns:1fr 1fr; gap:10px!important}
+ html body#board .board>li:not(.ws-realm) .big_list>li.wg-card{min-height:190px}
+ html body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-bar{display:none!important}
+ .ws-band-in{width:calc(100% - 40px)}
+}
+.ws-band-bg{filter:brightness(.6) saturate(.9)!important}
