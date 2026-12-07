@@ -7,14 +7,14 @@
 
 /* ---------- colori ---------- */
 :root{
- --page:#070606; --frame:#070606; --panel:#141210; --panel2:#191613; --panel3:#201c18; --tile:#28231d; --head:#070606;
- --line:#221e19; --line2:#2f2922; --line3:#4d4234;
+ --page:#1a1410; --frame:#1a1410; --panel:#221b15; --panel2:#282018; --panel3:#30271e; --tile:#3a2f24; --head:#1a1410;
+ --line:#2e251d; --line2:#3c3127; --line3:#5a4a39;
  --text:#ddd3c1; --text-strong:#f4ecdd; --soft:#e6dccb; --muted:#a09481; --dim:#8a7e6d; --faint:#655b4e;
  --gold:#c4a467; --gold-text:#dcc08a; --acc-rgb:196,164,103; --on-acc:#160f06;
  --gold-hi:#f1dca6; --gold-lo:#8c6d38;
  --wax:#7d2219; --wax2:#b1402f; --lapis:#2b4778; --lapis2:#4c6fa9;
- --ink:#070606; --ink-rgb2:13,12,11;
- --veil:rgba(7,6,6,.94);
+ --ink:#1a1410; --ink-rgb2:26,20,16;
+ --veil:rgba(26,20,16,.94);
  --f-book:'Alegreya', 'Cormorant Garamond', Georgia, serif;
 }
 html.wg-light{
@@ -29,11 +29,11 @@ html.wg-light{
 }
 
 /* ---------- pagina: inchiostro caldo, trama a losanghe, pozze di luce, grana ---------- */
-html, html body{background:#070606 var(--t-loz-d) 0 0 / 46px 46px repeat!important}
+html, html body{background:#1a1410 var(--t-loz-d) 0 0 / 46px 46px repeat!important}
 html.wg-light, html.wg-light body{background:#ece3cf var(--t-loz-l) 0 0 / 46px 46px repeat!important}
 html.wg-light .container, html body .container{background:transparent!important; box-shadow:none!important; border:0!important}
-html body::before{background:radial-gradient(ellipse 55% 40% at 50% 0, rgba(255,170,90,.07), transparent 70%), radial-gradient(ellipse 45% 35% at 8% 55%, rgba(125,34,25,.07), transparent 70%), radial-gradient(ellipse 45% 35% at 94% 80%, rgba(43,71,120,.07), transparent 70%)!important}
-html body::after{background:radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(0,0,0,.6))!important}
+html body::before{background:radial-gradient(ellipse 70% 45% at 50% 0, rgba(255,176,96,.1), transparent 70%), radial-gradient(ellipse 40% 50% at 0 60%, rgba(150,45,30,.11), transparent 70%), radial-gradient(ellipse 40% 50% at 100% 85%, rgba(60,90,140,.07), transparent 70%)!important}
+html body::after{background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.42))!important}
 html.wg-light body::before{background:radial-gradient(ellipse 55% 40% at 50% 0, rgba(255,225,160,.45), transparent 70%), radial-gradient(ellipse 45% 35% at 8% 55%, rgba(160,60,40,.06), transparent 70%)!important}
 html.wg-light body::after{background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(90,60,25,.16))!important}
 .ws-grain{position:fixed; inset:0; z-index:2147483000; pointer-events:none; background:var(--t-grain) 0 0 / 220px 220px; opacity:.05}
@@ -46,7 +46,7 @@ html.ws-banded .menuwrap.Ghost{display:none!important}
 html body .wg-topbar{height:76px!important; padding:0 30px!important; gap:2px!important; background:transparent!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; box-shadow:none!important; transition:height .45s, background .45s, box-shadow .45s}
 html body .wg-topbar::before{content:''; position:absolute; inset:0 0 -50px; z-index:-1; background:linear-gradient(180deg, rgba(3,3,3,.85), rgba(3,3,3,.4) 55%, transparent); pointer-events:none; transition:opacity .45s}
 html body .wg-topbar::after{content:''!important; position:absolute; left:0; right:0; bottom:0; top:auto!important; height:1px!important; background:linear-gradient(90deg, transparent, rgba(var(--acc-rgb),.5) 22%, rgba(var(--acc-rgb),.5) 78%, transparent)!important; opacity:0; transition:opacity .45s}
-html.ws-scrolled body .wg-topbar, html:not(.ws-banded) body .wg-topbar{height:62px!important; background:rgba(5,5,5,.95)!important; -webkit-backdrop-filter:blur(8px)!important; backdrop-filter:blur(8px)!important; box-shadow:0 14px 34px rgba(0,0,0,.55)!important}
+html.ws-scrolled body .wg-topbar, html:not(.ws-banded) body .wg-topbar{height:62px!important; background:rgba(22,17,13,.96)!important; -webkit-backdrop-filter:blur(8px)!important; backdrop-filter:blur(8px)!important; box-shadow:0 14px 34px rgba(0,0,0,.55)!important}
 html.ws-scrolled body .wg-topbar::before, html:not(.ws-banded) body .wg-topbar::before{opacity:0}
 html.ws-scrolled body .wg-topbar::after, html:not(.ws-banded) body .wg-topbar::after{opacity:1}
 html.wg-light body .wg-topbar::before{background:linear-gradient(180deg, rgba(3,3,3,.75), rgba(3,3,3,.3) 55%, transparent)}
@@ -55,10 +55,10 @@ html.wg-light.ws-scrolled body .wg-topbar, html.wg-light:not(.ws-banded) body .w
 /* il medaglione: al centro, appeso alla barra */
 html body .wg-topbar a.al-brand{position:absolute!important; left:50%!important; top:9px; z-index:3; order:0!important; margin:0!important; padding:0!important; transform:translateX(-50%); display:block!important; transition:top .45s}
 html body .wg-topbar a.al-brand .al-brand-name{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-html body .wg-topbar .al-brand-plate{position:relative; display:grid!important; place-items:center; width:66px!important; height:66px!important; margin:0!important; border:0!important; border-radius:50%!important; background:radial-gradient(circle at 50% 32%, #2b241c, #0f0d0b 72%)!important; color:var(--gold-text)!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.75), 0 0 0 5px #070606, 0 0 0 6px rgba(var(--acc-rgb),.35), 0 12px 26px rgba(0,0,0,.75)!important; transition:width .45s, height .45s, box-shadow .45s}
+html body .wg-topbar .al-brand-plate{position:relative; display:grid!important; place-items:center; width:66px!important; height:66px!important; margin:0!important; border:0!important; border-radius:50%!important; background:radial-gradient(circle at 50% 32%, #2b241c, #0f0d0b 72%)!important; color:var(--gold-text)!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.75), 0 0 0 5px var(--page), 0 0 0 6px rgba(var(--acc-rgb),.35), 0 12px 26px rgba(0,0,0,.75)!important; transition:width .45s, height .45s, box-shadow .45s}
 html body .wg-topbar .al-brand-plate svg{width:42px!important; height:42px!important; filter:drop-shadow(0 1px 2px #000)}
 html body .wg-topbar .al-brand-plate::after{content:''; position:absolute; inset:-14px; border-radius:50%; background:radial-gradient(circle, rgba(255,180,90,.16), transparent 65%); z-index:-1; pointer-events:none}
-html body .wg-topbar a.al-brand:hover .al-brand-plate{box-shadow:0 0 0 1px var(--gold-hi), 0 0 0 5px #070606, 0 0 0 6px rgba(var(--acc-rgb),.6), 0 0 30px rgba(255,180,90,.25)!important}
+html body .wg-topbar a.al-brand:hover .al-brand-plate{box-shadow:0 0 0 1px var(--gold-hi), 0 0 0 5px var(--page), 0 0 0 6px rgba(var(--acc-rgb),.6), 0 0 30px rgba(255,180,90,.25)!important}
 html.ws-scrolled body .wg-topbar a.al-brand, html:not(.ws-banded) body .wg-topbar a.al-brand{top:7px}
 html.ws-scrolled body .wg-topbar .al-brand-plate, html:not(.ws-banded) body .wg-topbar .al-brand-plate{width:48px!important; height:48px!important}
 html.ws-scrolled body .wg-topbar .al-brand-plate svg, html:not(.ws-banded) body .wg-topbar .al-brand-plate svg{width:32px!important; height:32px!important}
@@ -107,15 +107,15 @@ html body .wg-topbar form.wg-fn-trigger :is(.wg-fn-kbd, svg, .wg-fn-ico){display
 html.wg-light.ws-scrolled body .wg-topbar form.wg-fn-trigger input{filter:invert(.75)}
 
 /* menu a tendina: pergamena scura con filo d'oro */
-html body .wg-topbar ul ul, html body .wg-topbar .menu>ul{background:#0d0c0b!important; border:1px solid rgba(var(--acc-rgb),.3)!important; border-radius:0!important; box-shadow:0 24px 50px rgba(0,0,0,.75)!important}
+html body .wg-topbar ul ul, html body .wg-topbar .menu>ul{background:var(--panel)!important; border:1px solid rgba(var(--acc-rgb),.3)!important; border-radius:0!important; box-shadow:0 24px 50px rgba(0,0,0,.75)!important}
 html.wg-light body .wg-topbar ul ul, html.wg-light body .wg-topbar .menu>ul{background:#f5eee0!important}
 
 /* ---------- fascia delle pagine interne ---------- */
 html.ws-banded .container>.header{display:none!important}
 .ws-band{position:relative; z-index:1; isolation:isolate; display:flex; align-items:flex-end; min-height:clamp(300px, 40vh, 400px); margin:0 0 34px; overflow:hidden; background:#070606; color:#efe6d6}
-.ws-band-bg{position:absolute; left:0; right:0; top:-40px; bottom:-80px; z-index:-3; background:#0d0c0b center 38% / cover no-repeat; filter:brightness(.5) saturate(.82); animation:ws-ken 34s ease-out both; will-change:transform}
+.ws-band-bg{position:absolute; left:0; right:0; top:-40px; bottom:-80px; z-index:-3; background:var(--panel) center 38% / cover no-repeat; filter:brightness(.5) saturate(.82); animation:ws-ken 34s ease-out both; will-change:transform}
 @keyframes ws-ken{from{scale:1.12} to{scale:1}}
-.ws-band-veil{position:absolute; inset:0; z-index:-2; background:linear-gradient(180deg, rgba(7,6,6,.82), rgba(7,6,6,.15) 34%, rgba(7,6,6,.25) 62%, #070606 99%), radial-gradient(ellipse 75% 95% at 50% 45%, transparent 38%, rgba(7,6,6,.72))}
+.ws-band-veil{position:absolute; inset:0; z-index:-2; background:linear-gradient(180deg, rgba(7,6,6,.82), rgba(7,6,6,.15) 34%, rgba(7,6,6,.25) 62%, #1a1410 99%), radial-gradient(ellipse 75% 95% at 50% 45%, transparent 38%, rgba(7,6,6,.72))}
 .ws-band-veil{overflow:hidden}
 .ws-band-veil::after{content:''; position:absolute; left:0; bottom:0; width:calc(100% + 1200px); height:70%; background:var(--t-fog) 0 100% / 1200px 400px repeat-x; opacity:.1; -webkit-mask:linear-gradient(180deg, transparent, #000 55%, #000 80%, transparent); mask:linear-gradient(180deg, transparent, #000 55%, #000 80%, transparent); will-change:transform; animation:ws-fogx 90s linear infinite}
 @keyframes ws-fogx{to{transform:translate3d(-1200px,0,0)}}
@@ -188,7 +188,7 @@ html.wg-light .ws-band-veil{background:linear-gradient(180deg, rgba(7,6,6,.8), r
 /* ---------- discussione: ogni messaggio e' una pagina del codice ---------- */
 #topic .topic>.skin_tbl, #topic .topic>.skin_tbl>.mainbg{background:none!important; border:0!important; box-shadow:none!important; padding:0!important}
 #topic .topic ol.List{display:flex; flex-direction:column; gap:84px; padding:0!important}
-.topic li.post{position:relative; margin:0!important; background:linear-gradient(180deg, rgba(255,236,200,.028), rgba(255,236,200,.008) 40%), #0d0c0b!important; border:1px solid rgba(var(--acc-rgb),.22)!important; border-radius:0!important; box-shadow:inset 0 0 0 6px #0d0c0b, inset 0 0 0 7px rgba(var(--acc-rgb),.12), 0 40px 80px -40px rgba(0,0,0,.95)!important; overflow:visible!important}
+.topic li.post{position:relative; margin:0!important; background:linear-gradient(180deg, rgba(255,236,200,.028), rgba(255,236,200,.008) 40%), var(--panel)!important; border:1px solid rgba(var(--acc-rgb),.22)!important; border-radius:0!important; box-shadow:inset 0 0 0 6px var(--panel), inset 0 0 0 7px rgba(var(--acc-rgb),.12), 0 40px 80px -40px rgba(0,0,0,.95)!important; overflow:visible!important}
 .topic li.post::before{content:''!important; position:absolute; inset:10px; z-index:3; pointer-events:none; background:linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); opacity:.7; -webkit-mask:var(--m-tl) top left / 38px no-repeat, var(--m-tr) top right / 38px no-repeat, var(--m-bl) bottom left / 38px no-repeat, var(--m-br) bottom right / 38px no-repeat; mask:var(--m-tl) top left / 38px no-repeat, var(--m-tr) top right / 38px no-repeat, var(--m-bl) bottom left / 38px no-repeat, var(--m-br) bottom right / 38px no-repeat}
 .topic li.post+li.post::after, .topic li.post~li.post::after{content:''!important; position:absolute; left:50%; top:-56px; width:220px; height:24px; margin-left:-110px; background:linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-hi) 50%, var(--gold) 70%, transparent); opacity:.7; -webkit-mask:var(--m-div) center / contain no-repeat; mask:var(--m-div) center / contain no-repeat}
 html.wg-light .topic li.post{background:linear-gradient(180deg, #fbf6ea, #f4ecdb)!important; box-shadow:inset 0 0 0 6px #f7f0e2, inset 0 0 0 7px rgba(var(--acc-rgb),.2), 0 30px 60px -36px rgba(70,50,25,.5)!important}
@@ -233,14 +233,14 @@ html.wg-light .topic .al3-ac-nick{background:linear-gradient(180deg, #8f6a2a, #5
 .post .signature, .post .sign{margin-top:26px!important; padding-top:18px!important; border-top:1px solid rgba(var(--acc-rgb),.12)!important; opacity:.85}
 
 /* risposta rapida e barre */
-#topic form.al3-qr, #topic .al3-qr{position:relative; background:#0d0c0b!important; border:1px solid rgba(var(--acc-rgb),.22)!important; border-radius:0!important; box-shadow:inset 0 0 0 6px #0d0c0b, inset 0 0 0 7px rgba(var(--acc-rgb),.12)!important}
+#topic form.al3-qr, #topic .al3-qr{position:relative; background:var(--panel)!important; border:1px solid rgba(var(--acc-rgb),.22)!important; border-radius:0!important; box-shadow:inset 0 0 0 6px var(--panel), inset 0 0 0 7px rgba(var(--acc-rgb),.12)!important}
 html.wg-light #topic form.al3-qr{background:#f7f0e2!important; box-shadow:inset 0 0 0 6px #f7f0e2, inset 0 0 0 7px rgba(var(--acc-rgb),.2)!important}
 #topic .navsub, #topic .al3-ns{background:none!important; border:0!important; box-shadow:none!important}
 .al-btn, #topic .buttons a, #topic .navsub .buttons a{border-radius:0!important}
 
 /* ---------- pannelli laterali ---------- */
 .al-side, .al-cast{background:#0b0a09!important; border-color:rgba(var(--acc-rgb),.22)!important}
-.al-rail{background:rgba(7,6,6,.9)!important; border:1px solid rgba(var(--acc-rgb),.18)!important; border-right:0!important}
+.al-rail{background:rgba(26,20,16,.92)!important; border:1px solid rgba(var(--acc-rgb),.18)!important; border-right:0!important}
 .al-rail .al-rail-jump{display:none!important}
 .al-side-tab{background:#0b0a09!important}
 html.wg-light .al-side, html.wg-light .al-cast{background:#f5eee0!important}

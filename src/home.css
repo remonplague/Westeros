@@ -12,7 +12,7 @@
 .ws-hero-bg i.on{opacity:1}
 .ws-hero-bg i:first-child{animation:ws-ken 40s ease-out both}
 @keyframes ws-ken{from{scale:1.1} to{scale:1}}
-.ws-hero::before{content:''; position:absolute; inset:0; z-index:-3; pointer-events:none; background:linear-gradient(90deg, rgba(4,4,4,.86) 0, rgba(4,4,4,.5) 32%, rgba(4,4,4,.08) 56%, rgba(4,4,4,.45) 76%, rgba(4,4,4,.82)), linear-gradient(180deg, rgba(4,4,4,.72), transparent 20%, transparent 62%, rgba(7,6,6,.96) 97%)}
+.ws-hero::before{content:''; position:absolute; inset:0; z-index:-3; pointer-events:none; background:linear-gradient(90deg, rgba(4,4,4,.86) 0, rgba(4,4,4,.5) 32%, rgba(4,4,4,.08) 56%, rgba(4,4,4,.45) 76%, rgba(4,4,4,.82)), linear-gradient(180deg, rgba(4,4,4,.72), transparent 20%, transparent 62%, rgba(26,20,16,.98) 97%)}
 .ws-hero::after{content:''; position:absolute; inset:0; z-index:-3; pointer-events:none; background:linear-gradient(0deg, color-mix(in srgb, var(--la) 18%, transparent), transparent 40%); opacity:0; transition:opacity 1s}
 .ws-hero.is-land::after{opacity:1}
 .ws-hero-fog{position:absolute; inset:0; z-index:-4; overflow:hidden; pointer-events:none}
@@ -114,7 +114,7 @@ html.ws-hero-notitle .ws-hero-kick, html.ws-hero-notitle .ws-hero-title, html.ws
 
 /* ---------- il tavolo: ultime a schede e tagboard affiancate ---------- */
 .ws-live{display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); gap:24px; margin:30px 0 0; text-align:left}
-.ws-panel{position:relative; display:flex; flex-direction:column; height:460px; min-width:0; background:linear-gradient(180deg, rgba(255,236,200,.03), transparent 120px), #0d0c0b; border:1px solid rgba(var(--acc-rgb),.2); box-shadow:inset 0 0 0 6px #0d0c0b, inset 0 0 0 7px rgba(var(--acc-rgb),.1), 0 40px 70px -40px rgba(0,0,0,.9)}
+.ws-panel{position:relative; display:flex; flex-direction:column; height:460px; min-width:0; background:linear-gradient(180deg, rgba(255,236,200,.03), transparent 120px), var(--panel); border:1px solid rgba(var(--acc-rgb),.2); box-shadow:inset 0 0 0 6px var(--panel), inset 0 0 0 7px rgba(var(--acc-rgb),.1), 0 40px 70px -40px rgba(0,0,0,.9)}
 .ws-panel::before{content:''; position:absolute; inset:9px; z-index:2; pointer-events:none; background:linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); opacity:.6; -webkit-mask:var(--m-tl) top left / 30px no-repeat, var(--m-tr) top right / 30px no-repeat, var(--m-bl) bottom left / 30px no-repeat, var(--m-br) bottom right / 30px no-repeat; mask:var(--m-tl) top left / 30px no-repeat, var(--m-tr) top right / 30px no-repeat, var(--m-bl) bottom left / 30px no-repeat, var(--m-br) bottom right / 30px no-repeat}
 html.wg-light .ws-panel{background:#f7f0e2; box-shadow:inset 0 0 0 6px #f7f0e2, inset 0 0 0 7px rgba(var(--acc-rgb),.2), 0 30px 60px -36px rgba(70,50,25,.45)}
 
@@ -133,7 +133,7 @@ html.wg-light .ws-panel{background:#f7f0e2; box-shadow:inset 0 0 0 6px #f7f0e2, 
 .ws-tab .wg-recent-item{display:grid!important; grid-template-columns:44px minmax(0, 1fr) auto; align-items:center; gap:16px; margin:0!important; padding:13px 10px 13px 4px!important; background:none!important; border:0!important; border-bottom:1px solid rgba(var(--acc-rgb),.09)!important; border-radius:0!important; box-shadow:none!important; transition:background .3s, padding .3s}
 .ws-tab .wg-recent-item:last-child{border-bottom:0!important}
 .ws-tab .wg-recent-item:hover{padding-left:12px!important; background:linear-gradient(90deg, rgba(var(--acc-rgb),.08), transparent 80%)!important}
-.ws-tab .wg-recent-item .wg-ava{width:44px!important; height:44px!important; border-radius:50%!important; clip-path:none!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.6), 0 0 0 3px #0d0c0b, 0 0 0 4px rgba(var(--acc-rgb),.2)!important}
+.ws-tab .wg-recent-item .wg-ava{width:44px!important; height:44px!important; border-radius:50%!important; clip-path:none!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.6), 0 0 0 3px var(--panel), 0 0 0 4px rgba(var(--acc-rgb),.2)!important}
 .ws-tab .wg-recent-title{display:block; overflow:hidden; font:500 19px/1.3 var(--f-display)!important; text-transform:none!important; letter-spacing:.01em!important; color:var(--text-strong)!important; text-overflow:ellipsis; white-space:nowrap}
 .ws-tab .wg-recent-title:hover{color:var(--gold-hi)!important}
 .ws-tab .wg-recent-txt small{display:block; margin-top:4px; font:400 13px/1.3 var(--f-text)!important; text-transform:none!important; letter-spacing:.02em!important; color:var(--muted)!important}
@@ -221,7 +221,7 @@ html.wg-light .ws-tag-box .tag form{background:rgba(143,106,42,.06)}
  .ws-hero-bar{position:relative; width:calc(100% - 40px); grid-template-columns:1fr 1fr}
  .ws-hb{height:auto; padding:14px 12px}
  .ws-hb+.ws-hb::before{display:none}
- .ws-hero::before{background:linear-gradient(180deg, rgba(4,4,4,.75), rgba(4,4,4,.45) 40%, rgba(4,4,4,.7) 70%, #070606 99%)}
+ .ws-hero::before{background:linear-gradient(180deg, rgba(4,4,4,.75), rgba(4,4,4,.45) 40%, rgba(4,4,4,.7) 70%, #1a1410 99%)}
  .ws-hero-frame{display:none}
  .ws-live{grid-template-columns:1fr; margin:20px 14px 0}
  .ws-panel{height:420px}
