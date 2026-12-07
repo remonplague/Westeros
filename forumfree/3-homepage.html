@@ -1,57 +1,52 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v9/ws-home.css">
-<!-- CRONACHE DEI SETTE REGNI - HOMEPAGE: la testata a tutto schermo, la cronaca con i corvi, le ultime dal regno, e dopo le sezioni il focolare (tagboard, sussurri, Concilio). Lo stile sta in ws-home.css, gli script in ws.js (GitHub). -->
-<!-- STAGIONE: cambia data-season in estate, autunno, inverno o primavera (e il testo accanto). In inverno nella testata cade la neve, in autunno le foglie, d'estate salgono le braci. -->
-<section class="ws-hero" data-season="estate" aria-label="Cronache dei Sette Regni">
-<div class="ws-hero-bg" aria-hidden="true"></div>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v10/ws-home.css">
+<!-- CRONACHE DEI SETTE REGNI - HOMEPAGE (v10 "Il tavolo"): testata con le terre (passandoci sopra cambia la scena), poi ultime e tagboard affiancate, poi le sezioni. Chi e' online, i numeri e le terre si riempiono da soli. -->
+<!-- DA CAMBIARE A MANO:
+     - l'immagine della testata: l'indirizzo dentro background-image qui sotto (ora e' una foto Unsplash segnaposto). Se la nuova immagine ha gia' il titolo disegnato, scrivere data-title="no" nella prima riga della sezione.
+     - la stagione (data-season: estate, autunno, inverno, primavera) e la sua frase;
+     - l'evento: titolo, link e data in data-ws-count (formato 2026-12-20T21:00);
+     - i corvi e i sussurri, nelle loro schede. -->
+<section class="ws-hero" data-season="estate" data-title="si" aria-label="Cronache dei Sette Regni">
+<div class="ws-hero-bg" aria-hidden="true"><i class="on" style="background-image:url('https://images.unsplash.com/photo-1657868674989-4061c2d335fb?w=2200&q=62&auto=format&fit=crop&sepia=30&sat=-10')"></i><i></i></div>
 <div class="ws-hero-fog" aria-hidden="true"><i></i><i></i></div>
 <canvas class="ws-embers" aria-hidden="true"></canvas>
 <div class="ws-hero-birds" aria-hidden="true"></div>
 <div class="ws-hero-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="ws-hero-in">
-<div class="ws-hero-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="ws-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbefcf"/><stop offset=".45" stop-color="#d9b46a"/><stop offset=".55" stop-color="#9c7333"/><stop offset="1" stop-color="#e8cd8e"/></linearGradient><linearGradient id="ws-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838a"/><stop offset=".5" stop-color="#eef1f4"/><stop offset="1" stop-color="#6b7178"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#ws-gold)" stroke-width="1"/><path d="M50 27l3 4v47l-3 9-3-9V31z" fill="url(#ws-steel)" stroke="#2a221a" stroke-width=".6"/><rect x="35" y="25" width="30" height="4.4" rx="2" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".5"/><rect x="48" y="14" width="4" height="11" fill="#5a3a1c" stroke="#2a1a0c" stroke-width=".5"/><circle cx="50" cy="12" r="3.4" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".5"/><path d="M29 61V50l3.5 4.2 4.2-9 3.2 7.4 3.4-6.4 3.4 6.4L50 41l3.3 11.6 3.4-6.4 3.4 6.4 3.2-7.4 4.2 9L71 50v11z" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".7" stroke-linejoin="round"/><rect x="29" y="61" width="42" height="5.2" fill="url(#ws-gold)" stroke="#3a2a12" stroke-width=".7"/></svg></div>
+<div class="ws-hero-left">
+<div class="ws-hero-id">
 <span class="ws-hero-kick">gioco di ruolo &middot; play by forum</span>
 <h1 class="ws-hero-title"><span>Cronache</span> dei Sette Regni</h1>
-<p class="ws-hero-sub">Dalla Barriera alle sabbie di Dorne, le casate contano alleanze e debiti. Le storie, qui, le scrivete voi.</p>
-<p class="ws-hero-season"><b>Estate</b><span>La Cittadella non ha ancora mandato i corvi bianchi</span></p>
+<p class="ws-hero-sub">Le casate contano alleanze e debiti. Le storie, qui, le scrivete voi.</p>
+<div class="ws-cta"><a class="ws-btn ws-btn-main" href="#ws-board">Entra nel regno</a><a class="ws-btn" href="/?f=65112848">Il manuale</a><a class="ws-btn" href="/?f=65112853">Scrivi la scheda</a></div>
 </div>
-<a class="ws-hero-cue" href="#ws-start" aria-label="Scendi nelle cronache"><span>scendi</span><i></i></a>
-</section>
-
-<section class="ws-intro" id="ws-start">
-<article class="ws-chron">
-<span class="ws-k">La cronaca</span>
-<h2>Il regno trattiene il respiro</h2>
-<p>Dalla Barriera di ghiaccio alle sabbie rosse di Dorne, i Sette Regni respirano piano, come chi aspetta un colpo. Le stagioni durano anni e nessuno sa dire quanto mancher&agrave; all&rsquo;inverno.</p>
-<p>Nelle sale dei castelli si contano le alleanze, nei porti si contano le monete, nei boschi si contano i morti. Ogni casata ha un motto, e ogni motto un prezzo.</p>
-<p>Qui l&rsquo;epoca &egrave; nostra: nessun personaggio dei libri, nessuna trama gi&agrave; scritta. Solo il mondo, le sue leggi e le storie che porterete voi.</p>
-</article>
-<aside class="ws-ravens" aria-label="Corvi in arrivo">
-<span class="ws-k">Corvi in arrivo</span>
-<a class="ws-u" href="/?f=65112850"><time>6 dicembre</time><b>Le porte si aprono</b><span>Le sezioni di gioco dei Sette Regni sono pronte. L&rsquo;epoca &egrave; ancora da scegliere.</span></a>
-<a class="ws-u" href="/?f=65112853"><time>6 dicembre</time><b>La Cittadella accetta schede</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda con le abilit&agrave; del manuale.</span></a>
-<a class="ws-u" href="/?f=65112854"><time>6 dicembre</time><b>Il registro delle casate</b><span>Le casate dei giocatori: stemma, motto, terre e risorse.</span></a>
-</aside>
-</section>
-
-<section class="ws-news" aria-label="Le ultime dal regno">
-<div class="ws-news-col">
-<span class="ws-k">Nel gioco</span>
-<div class="wg-recent-list" data-ws-recent="gdr"><p class="wg-recent-empty">Sto consultando gli archivi&hellip;</p></div>
+<div class="ws-hero-cap" aria-live="polite"></div>
 </div>
-<div class="ws-news-col">
-<span class="ws-k">Fuori dal gioco</span>
-<div class="wg-recent-list" data-ws-recent="forum"><p class="wg-recent-empty">Sto consultando gli archivi&hellip;</p></div>
+<nav class="ws-lands" data-ws-lands aria-label="Le terre"><span class="ws-lands-h">Le terre</span><em class="ws-lands-wait">Si aprono le mappe&hellip;</em></nav>
+</div>
+<div class="ws-hero-bar">
+<div class="ws-hb ws-hb-season"><span>Nel regno</span><b>Estate</b><em>La Cittadella non ha ancora mandato i corvi bianchi</em></div>
+<a class="ws-hb ws-hb-event" href="/?f=65123239"><span>Evento</span><b>Il torneo della Mano</b><time data-ws-count="2026-12-20T21:00">&nbsp;</time></a>
+<div class="ws-hb ws-hb-online"><span>A corte ora</span><div class="ws-faces" data-ws-online><em>&hellip;</em></div></div>
+<div class="ws-hb ws-hb-stats" data-ws-stats><div><b>&ndash;</b><small>giocatori</small></div><div><b>&ndash;</b><small>personaggi</small></div><div><b>&ndash;</b><small>messaggi</small></div></div>
 </div>
 </section>
 
-<section class="ws-after" aria-label="Il focolare">
-<div class="ws-tag">
-<span class="ws-k">Il focolare</span>
-<div class="ws-tag-box"><p class="wg-recent-empty">La tagboard non &egrave; attiva.</p></div>
+<section class="ws-live" aria-label="Il regno, adesso">
+<div class="ws-panel ws-tabs" data-key="home">
+<div class="ws-tabs-nav" role="tablist">
+<button type="button" role="tab" data-tab="gdr">Nelle terre</button>
+<button type="button" role="tab" data-tab="forum">Fuori dal gioco</button>
+<button type="button" role="tab" data-tab="corvi">Corvi</button>
+<button type="button" role="tab" data-tab="sussurri">Sussurri</button>
 </div>
-<aside class="ws-side">
-<div class="ws-whispers">
-<span class="ws-k">Sussurri</span>
+<div class="ws-tab" data-tab="gdr" role="tabpanel"><div class="wg-recent-list" data-ws-recent="gdr"><p class="wg-recent-empty">Sto consultando gli archivi&hellip;</p></div></div>
+<div class="ws-tab" data-tab="forum" role="tabpanel"><div class="wg-recent-list" data-ws-recent="forum"><p class="wg-recent-empty">Sto consultando gli archivi&hellip;</p></div></div>
+<div class="ws-tab" data-tab="corvi" role="tabpanel">
+<a class="ws-u" href="/?f=65112850"><time>6 dic</time><b>Le porte si aprono</b><span>Le sezioni di gioco sono pronte. L&rsquo;epoca &egrave; ancora da scegliere.</span></a>
+<a class="ws-u" href="/?f=65112853"><time>6 dic</time><b>La Cittadella accetta schede</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda con le abilit&agrave; del manuale.</span></a>
+<a class="ws-u" href="/?f=65112854"><time>6 dic</time><b>Il registro delle casate</b><span>Le casate dei giocatori: stemma, motto, terre e risorse.</span></a>
+</div>
+<div class="ws-tab" data-tab="sussurri" role="tabpanel">
 <ul class="ws-whisper-list">
 <li>Si dice che un lord delle Terre dei Fiumi abbia venduto la figlia per tre navi e un debito.</li>
 <li>A Vecchia Citt&agrave; un maestro ha bruciato una lettera prima di leggerla. Poi ha chiesto vino.</li>
@@ -59,10 +54,10 @@
 <li>Nelle taverne di Lannisport si scommette su chi sar&agrave; il prossimo a cadere in disgrazia.</li>
 </ul>
 </div>
-<div class="ws-council">
-<span class="ws-k">Il Concilio Ristretto</span>
-<div class="ws-council-list" data-auto="1"><span class="ws-mem"><span class="ws-pic">S</span><span class="ws-mem-t"><b>Skylark</b><small>Primo Cavaliere</small></span></span></div>
 </div>
-</aside>
+<div class="ws-panel ws-tag">
+<div class="ws-panel-h"><b>Il focolare</b><small>due parole accanto al fuoco</small></div>
+<div class="ws-tag-box"><p class="wg-recent-empty">La tagboard non &egrave; attiva.</p></div>
+</div>
 </section>
 <!-- /CRONACHE DEI SETTE REGNI - HOMEPAGE -->
