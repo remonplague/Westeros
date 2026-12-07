@@ -106,3 +106,14 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   sola immagine riusata, niente velo di grana su tutta la pagina e niente sfocatura dietro la barra,
   stemmi dei capitoli animati solo al passaggio, testate in pausa quando non si vedono, versione media
   delle illustrazioni nei quadri delle sezioni, entrata della testata piu' rapida.
+- **v10 "Il tavolo"**: di nuovo foto Unsplash (licenza Unsplash) al posto delle concept art. Homepage
+  rifatta: testata piu' bassa con l'elenco delle terre a destra (passandoci sopra cambia l'immagine e
+  compaiono nome, motto, descrizione e attivita'), barra in fondo con stagione, evento e conto alla
+  rovescia, chi e' online, numeri del forum; sotto, ultime a schede (nel gioco, fuori dal gioco, corvi,
+  sussurri) e tagboard affiancate, con un invito alle sezioni quando le ultime sono poche. Sezioni:
+  capitoli compatti (stemma piccolo accanto al titolo, numeri e pulsante per chiudere a destra), quadri
+  con l'immagine dietro e la descrizione al passaggio, di nuovo la fisarmonica delle regioni (piu' bassa),
+  categorie corte affiancate a coppie, contenuto piu' largo. Fasce delle pagine interne piu' basse.
+  L'immagine della testata si cambia nel riquadro homepage (background-image); data-title="no" nasconde
+  il titolo scritto se l'immagine nuova lo ha gia'. Strato in src/v10.css e src/v10.js. La v9 resta
+  disponibile con @v9 nei riquadri (e il riquadro homepage della release v9).
