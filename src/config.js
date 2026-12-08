@@ -29,6 +29,23 @@ var WG_CONFIG = {
   minChars: 0,
   tagline: "Gioco di ruolo play by forum ambientato a Westeros",
   banner: "",
+  /* il Manuale: la sezione e le immagini dei capitoli (foto Unsplash, per numero di capitolo) */
+  manualSection: "65112848",
+  manualImg: {
+    I: "1722182877533-7378b60bf1e8",
+    II: "1779293109173-a5c9a0f71273",
+    III: "1586165368502-1bad197a6461",
+    IV: "1592781920723-2d37095ec0ef",
+    V: "1584304636322-7fc611989b45",
+    VI: "1779119913480-68b86e210052",
+    VII: "1701958213755-9e8cb69a96d2",
+    VIII: "1600081522768-cb2e80ed4491",
+    IX: "1661968534218-46ae1a3f024b",
+    X: "1581953399164-98ae0d8c5d68",
+    XI: "1590966237968-8ef11924362d",
+  },
+  /* il Registro delle casate: la sezione in cui ogni casata ha la sua discussione ("Casata ...") */
+  housesSection: "65112854",
   /* terre elencate nella testata della homepage (passandoci sopra cambia l'immagine) */
   heroLands: ["I Sette Regni", "Oltre i Regni"],
   banners: [

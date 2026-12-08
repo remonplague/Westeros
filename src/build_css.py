@@ -5,7 +5,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 tc = (ROOT.parent / "remonplague/tre-cieli/tc.css").read_text().split("\n")
 tokens = (ROOT / "src/tokens.css").read_text()
-layer = "\n".join((ROOT / "src" / f).read_text() for f in ["layer.css", "v4.css", "orn.css", "v6.css", "v10.css"])
+layer = "\n".join((ROOT / "src" / f).read_text() for f in ["layer.css", "v4.css", "orn.css", "v6.css", "v10.css", "v12.css"])
 
 i_id = next(i for i, l in enumerate(tc) if l.startswith("/* =====") and "TRE CIELI - identita'" in tc[i + 1])
 i_fin = next(i for i, l in enumerate(tc) if l.startswith("/* =====") and "TRE CIELI - finiture" in tc[i + 1])

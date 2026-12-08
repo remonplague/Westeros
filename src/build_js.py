@@ -278,7 +278,7 @@ rep("esc(tcGroup(u).toLowerCase()) +", "esc(wsGroup(u) === \"Amministrazione\" ?
 s = s.replace("tcGroup(", "wsGroup(").replace("tcPhoto(", "wsPhoto(")
 s = s.replace("/* ===== TRE CIELI - ", "/* ===== WESTEROS - ")
 s = s.replace("TRE CIELI", "WESTEROS")
-s = s.rstrip("\n") + "\n" + extra + "\n" + (ROOT / "src/v6.js").read_text() + "\n" + (ROOT / "src/v10.js").read_text()
+s = s.rstrip("\n") + "\n" + extra + "\n" + (ROOT / "src/v6.js").read_text() + "\n" + (ROOT / "src/v10.js").read_text() + "\n" + (ROOT / "src/regions.js").read_text() + "\n" + (ROOT / "src/v12.js").read_text()
 
 for bad in ["Tre Cieli", "tre cieli", "Ataraxia", "Midgard", "Iphraxia", "Prythian", "Erilea", "acotar", "Tre-Cieli", "tcGroup", "tcPhoto"]:
     if bad in s:
