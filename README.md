@@ -120,3 +120,13 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
 - **v11**: fondo non piu' nero pieno ma bruno caldo (#1a1410) con la trama a losanghe piu' visibile e
   pozze di luce di candela; pannelli, messaggi e menu un tono sopra il fondo. Nuova immagine segnaposto
   della testata (montagne nella nebbia, Unsplash).
+- **v12 "La biblioteca"**: il Manuale diventa un libro. Le discussioni della sezione Manuale con descrizione
+  "Capitolo N · ..." sono capitoli: in cima alla sezione c'è la striscia dei capitoli; ogni capitolo si apre
+  con immagine, indice che segue la lettura, parti numerate, schede, tabelle, note, esempi e modelli da
+  copiare (testo in content/manuale, scritto con parole nostre: il manuale originale resta di Green Ronin).
+  Il Registro delle casate: nella sezione Casate ogni "Casata ..." è una discussione con la scheda nel primo
+  messaggio (stemma disegnato dai colori e dalla figura, motto, seggio, le sette risorse, possedimenti,
+  membri, storia) e il diario nelle risposte; in cima alla sezione e nella discussione "Il registro delle
+  casate" tutte le casate in schede, filtrabili per regione. Nelle sezioni di gioco, in testa, la
+  panoramica della regione: Geografia, Storia, Casate (dal Registro) e I numeri (personaggi, giocate,
+  risposte, risorse sommate). Testi delle regioni in src/regions.js, codice in src/v12.js e src/v12.css.
