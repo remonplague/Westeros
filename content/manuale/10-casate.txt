@@ -1,0 +1,95 @@
+Titolo: Casate e domini
+Descrizione: Capitolo X · Risorse, possedimenti e fortune
+---
+[b]La casata[/b]
+A Westeros nessuno è solo se stesso: si è uno Stark, un Lannister, un Frey. La casata dà al personaggio un nome, un rango, una terra da difendere e nemici ereditati. In cambio chiede lealtà, matrimoni utili e, quando serve, la vita.
+Sul forum ogni casata ha la sua voce nel Registro delle casate, con stemma, motto, seggio e le sette risorse che ne misurano la forza. Le risorse cambiano con il gioco: le guerre vinte e perse, le alleanze, le annate buone e cattive.
+
+[b]Tre tipi di casate[/b]
+- [b]Le grandi casate[/b]: le famiglie che governano le regioni. Le muove lo staff; i loro membri dei libri restano personaggi non giocanti.
+- [b]Le casate minori[/b]: alfieri e vassalli delle grandi casate. Alcune le prepara lo staff, altre i giocatori.
+- [b]Le casate dei giocatori[/b]: create da uno o più giocatori con le regole di questo capitolo e approvate dallo staff. Sono il modo migliore per giocare insieme: fratelli, cugini, spade giurate e maestri della stessa famiglia.
+
+[b]Le sette risorse[/b]
+Ogni risorsa va da 0 a circa 70. Venti o trenta sono la normalità di una casata minore; sopra i cinquanta si parla di grandi casate.
+- [b]Difesa[/b]: castelli, torri, mura, strade. Quanto è difficile prendere le tue terre e quanto in fretta muovi gli uomini.
+- [b]Influenza[/b]: il peso del tuo nome nei Sette Regni. Decide lo Status massimo dei membri della casata.
+- [b]Terre[/b]: l'estensione dei tuoi domini, da un villaggio a un intero regno.
+- [b]Legge[/b]: quanto il popolo ti rispetta e quanto i briganti ti temono.
+- [b]Popolazione[/b]: quante persone vivono sotto la tua protezione. Più bocche da sfamare, più braccia per lavorare.
+- [b]Potere[/b]: soldati, cavalieri, alfieri, navi. La forza che puoi radunare.
+- [b]Ricchezza[/b]: oro, commerci, miniere, raccolti. Ciò che paga tutto il resto.
+
+[b]Influenza e Status[/b]
+Nessun membro della casata può avere uno Status più alto di quello consentito dalla sua Influenza.
+| Influenza | Status massimo | Esempio |
+| 1-10 | 2 | un piccolo cavaliere con terre |
+| 11-20 | 3 | un cavaliere con terre di un certo peso |
+| 21-40 | 4 | una casata minore |
+| 41-50 | 5 | una casata minore potente |
+| 51-60 | 6 | una casata importante |
+| 61-70 | 7 | una grande casata |
+I titoli di re, Primo Cavaliere o protettore di una regione danno Status in più, oltre a quello della casata.
+
+[b]Fondare una casata[/b]
+* Scegliete la regione: decide il signore a cui la casata giura fedeltà e modifica le risorse.
+* Per ogni risorsa si tirano sette dadi e si sommano; poi si applicano i modificatori della regione. Nessuna risorsa scende sotto 1. I tiri li fa lo staff.
+* Si raccontano uno o più eventi della storia della casata (una guerra, uno scandalo, un matrimonio, un tradimento), che possono alzare o abbassare le risorse.
+* Si scelgono i possedimenti, il motto e lo stemma.
+* La casata si presenta in Casate, nel formato del Registro, e lo staff la approva.
+
+[b]I modificatori delle regioni[/b]
+| Regione | Dif. | Infl. | Terre | Legge | Pop. | Pot. | Ricch. |
+| Il Nord | +5 | +10 | +20 | −10 | −5 | −5 | −5 |
+| Le Isole di Ferro | +10 | −5 | −5 | 0 | 0 | +10 | 0 |
+| Le Terre dei Fiumi | −5 | −5 | +5 | 0 | +10 | 0 | +5 |
+| La Valle | +20 | +10 | −5 | −10 | −5 | 0 | 0 |
+| Le Terre dell'Ovest | −5 | +10 | −5 | −5 | −5 | 0 | +20 |
+| Approdo del Re | +5 | −5 | −5 | +20 | +5 | −5 | −5 |
+| Roccia del Drago | +20 | −5 | −5 | +5 | 0 | 0 | −5 |
+| L'Altopiano | −5 | +10 | 0 | −5 | +5 | 0 | +5 |
+| Le Terre della Tempesta | +5 | 0 | −5 | +10 | −5 | +5 | 0 |
+| Dorne | 0 | −5 | +10 | −5 | 0 | +10 | 0 |
+
+[b]I possedimenti[/b]
+Le risorse si investono in possedimenti concreti. Investire non consuma la risorsa: ne vincola una parte. Se la risorsa scende sotto quanto investito, il possedimento si perde. Dopo la fondazione, ogni nuovo possedimento richiede mesi o anni di lavori.
+- [b]Fortificazioni[/b] (Difesa): torre 10, sala fortificata 20, piccolo castello 30, castello 40, grande castello 50. Chi difende ha un bonus alla Difesa, da +3 per la torre a +12 per il grande castello. Serve almeno un dominio.
+- [b]Eredi[/b] (Influenza): i figli del lord. Il primogenito vale di più degli altri, e ogni erede è un matrimonio da combinare.
+- [b]Domini[/b] (Terre): territori con il loro paesaggio (pianure, colline, boschi, montagne, coste) e i loro luoghi notevoli: villaggi, città, strade, ponti, guadi, rovine.
+- [b]Reparti[/b] (Potere): truppe addestrate, alfieri, navi da guerra (capitolo IX).
+- [b]Rendite[/b] (Ricchezza): artigiani, un mercato, una miniera, un porto, un maestro della Cittadella, un tempio dei Sette, un bosco sacro per chi è del Nord. Molti migliorano le fortune mensili.
+Legge e Popolazione non si investono: sono la salute della casata.
+
+[b]Il mese della casata[/b]
+Sul forum le casate si amministrano a mesi: ogni mese reale corrisponde a un mese di gioco per la casata. Ogni mese la casata ha una fortuna e un'azione.
+- [b]La fortuna[/b]: l'amministratore della casata (un personaggio o lo staff) tira Status, con i dadi bonus di Amministrazione e i bonus dei possedimenti. Il risultato dice che cosa porta il mese. In alternativa si può rinunciare alla fortuna e alzare di 1 una risorsa a scelta; almeno un mese su tre però la fortuna va tirata.
+- [b]L'azione[/b]: il lord decide una mossa. Convertire una risorsa in un'altra, avviare un nuovo possedimento, arruolare truppe, mandare un erede a corte, preparare una guerra.
+
+[b]Le fortune[/b]
+| Esito | Risultati della prova |
+| Disastro | 2 o meno, 5 |
+| Maledizione | 3, 9, 16, 19, 23, 29 |
+| Declino | 4, 7, 10, 13, 17 |
+| Crescita | 6, 8, 11, 15, 21-22, 24-25, 31-34, 37-41 |
+| Benedizione | 14, 18, 20, 26-27, 30, 35 |
+| Dono | 12, 28, 36, 42 o più |
+> Disastri e maledizioni tolgono risorse e portano guai (una pestilenza, una rivolta, un incendio); crescite e benedizioni le aumentano; un dono è un colpo di fortuna raro. I dettagli li decide lo staff, e spesso diventano trame da giocare.
+
+[b]Convertire le risorse[/b]
+Una volta al mese si può spostare una risorsa in un'altra. Chi ha fretta può fare due conversioni nello stesso mese, ma a un cambio peggiore.
+| Da | A | Cambio | Di fretta |
+| Influenza | Legge | 1 a 1 | 2 a 1 |
+| Terre | Difesa | 1 a 1 | 2 a 1 |
+| Popolazione | Potere | 1 a 1 | 2 a 1 |
+| Potere | Influenza, Legge, Popolazione | 1 a 1 | 2 a 1 |
+| Ricchezza | qualsiasi | 2 a 1 | 3 a 1 |
+Difesa e Legge non si convertono in altro.
+
+[b]Gloria e oro[/b]
+* La Gloria si guadagna con le imprese: battaglie vinte, tornei, intrighi che cambiano le sorti di una regione. Ogni punto donato alla casata alza di 1 una risorsa; in alternativa dà +1B a una prova.
+* Ogni 200 dragoni d'oro versati alla casata ne alzano la Ricchezza di 1.
+* L'Influenza si può anche spendere: 5 punti per aggiungere un dado alla fortuna del mese, 2 punti per +1B in una prova d'intrigo. Ma la si perde.
+
+[b]Sul forum[/b]
+Nella sezione Casate ogni casata ha la sua discussione: il primo messaggio è la sua scheda, con stemma, motto, seggio, risorse e possedimenti; le risposte sono il diario dei mesi, con fortune e azioni. Il Registro delle casate le raccoglie tutte in un colpo d'occhio, e le pagine delle regioni mostrano le casate di quella terra e la somma delle loro risorse.
+Lo staff aggiorna i numeri all'inizio di ogni mese.

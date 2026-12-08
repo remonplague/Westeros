@@ -1,0 +1,66 @@
+Titolo: Le prove
+Descrizione: Capitolo III · Dadi, Difficoltà e gradi di successo
+---
+[b]Quando si tira[/b]
+Il gioco usa soltanto dadi a sei facce. Si tira quando un personaggio tenta qualcosa di incerto e l'esito conta per la storia: scalare un muro sotto la pioggia, mentire a un lord, colpire un nemico. Le azioni facili o senza conseguenze non richiedono tiri.
+Ogni tiro si chiama prova e usa una delle diciannove abilità del personaggio (capitolo V).
+
+[b]Come si fa una prova[/b]
+* Si tirano tanti dadi quanto il grado dell'abilità: con Atletica 3 si tirano tre dadi.
+* Si sommano i risultati: è il risultato della prova.
+* Si aggiungono o tolgono gli eventuali modificatori.
+* Si confronta il risultato con la Difficoltà: se è uguale o più alto, la prova riesce.
+Esempio: Ser Harlan ha Atletica 3 e vuole arrampicarsi su un muro di pietra, Difficoltà 9. Tira tre dadi e ottiene 4, 3 e 5: totale 12. Ce la fa.
+
+[b]La Difficoltà[/b]
+La Difficoltà dice quanto è dura un'azione. Sale di tre in tre: l'ultima colonna indica il grado minimo che serve per avere una possibilità reale di riuscire.
+| Difficoltà | Valore | Grado minimo |
+| Automatica | 0 | 1 |
+| Facile | 3 | 1 |
+| Normale | 6 | 1 |
+| Impegnativa | 9 | 2 |
+| Ardua | 12 | 2 |
+| Difficile | 15 | 3 |
+| Molto difficile | 18 | 3 |
+| Eroica | 21 o più | 4 |
+
+[b]I gradi di successo[/b]
+Superare la Difficoltà di molto rende il successo migliore: più rapido, più pulito, più efficace. In combattimento e negli intrighi i gradi moltiplicano l'effetto del colpo o della parola.
+| Scarto sulla Difficoltà | Gradi | Successo |
+| da 0 a 4 | 1 | Marginale |
+| da 5 a 9 | 2 | Grande |
+| da 10 a 14 | 3 | Incredibile |
+| 15 o più | 4 | Straordinario |
+> A volte il Narratore chiede un certo numero di gradi: per ottenere un'udienza privata, per esempio, non basta cantare bene, bisogna cantare in modo memorabile.
+
+[b]Il fallimento[/b]
+Fallire di solito significa solo che non va: si può riprovare, se c'è tempo. Quando però l'azione è pericolosa e si fallisce di 5 o più, è un fallimento critico: si cade dal muro, si viene scoperti, si perde l'arma. Le conseguenze dipendono dall'azione tentata.
+
+[b]Dadi bonus e specialità[/b]
+Le specialità (per esempio Spade lunghe sotto Combattimento) danno dadi bonus, scritti con la B: 1B, 2B.
+* I dadi bonus si aggiungono al tiro, ma alla fine si tengono solo i migliori, tanti quanti il grado dell'abilità.
+* I dadi bonus non possono mai essere più dei dadi prova: con un'abilità di grado 2 si tirano al massimo quattro dadi.
+Esempio: Combattimento 3 con Spade lunghe 2B. Si tirano cinque dadi (3+2) e si tengono i tre migliori.
+
+[b]Dadi penalità e modificatori[/b]
+- [b]Dadi penalità[/b]: scritti come −1D, −2D. Vengono da ferite gravi e difetti. Dopo il tiro, e dopo aver scartato i dadi bonus, ogni dado penalità elimina uno dei dadi rimasti, il più basso.
+- [b]Modificatori[/b]: numeri fissi aggiunti o tolti al risultato, come +2 o −1. Vengono dall'aiuto degli alleati, dall'ambiente, dalle ferite lievi.
+- [b]Dadi prova aggiuntivi[/b]: alcuni benefici danno +1D, cioè un dado in più che si tiene e si somma, come se l'abilità salisse di un grado.
+
+[b]Aiutarsi[/b]
+Un alleato vicino può aiutare: aggiunge al tuo risultato metà del suo grado nella stessa abilità, arrotondato per difetto, minimo 1. Di solito non aiutano più di due persone alla volta.
+
+[b]Prendersi tempo[/b]
+Se non c'è fretta, si può lavorare con calma: ogni unità di tempo in più (un'ora di ricerca, qualche secondo per prendere la mira) dà un dado prova in più. Al massimo si raddoppiano i dadi dell'abilità.
+
+[b]I tre tipi di prova[/b]
+- [b]Prova semplice[/b]: contro una Difficoltà fissata dal Narratore. Arrampicarsi, ricordare, curare.
+- [b]Prova contrapposta[/b]: due personaggi tirano e vince il risultato più alto. Una gara di corsa, una partita a carte, chi nasconde e chi cerca.
+- [b]Prova di conflitto[/b]: contro la Difesa dell'avversario. Si usa in combattimento (Difesa in combattimento) e negli intrighi (Difesa negli intrighi).
+
+[b]Il risultato passivo[/b]
+Quando non si tira, per esempio per notare qualcuno che ti segue, si usa il risultato passivo: grado dell'abilità moltiplicato per 4, più 1 per ogni dado bonus della specialità adatta.
+Esempio: Percezione 4 dà un risultato passivo di 16; con Notare 2B diventa 18.
+
+[b]Sul forum[/b]
+Quando una scena richiede una prova, si dichiara nel post che cosa si tenta. Il Narratore stabilisce Difficoltà e abilità, tira o fa tirare, e scrive in fondo al post: abilità, dadi tirati e risultato. Nessun tiro si ripete, salvo con i Punti destino (capitolo VI).

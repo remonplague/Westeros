@@ -1,0 +1,94 @@
+Titolo: Creare il personaggio
+Descrizione: Capitolo IV · Dall'età alla scheda, passo dopo passo
+---
+[b]Prima di cominciare[/b]
+Un personaggio di Westeros nasce da tre domande: chi è, da dove viene, che cosa vuole. I numeri vengono dopo e servono a dire che cosa sa fare bene e dove è fragile.
+Prima di scrivere la scheda, prenota il volto in Prestavolti e scegli la regione di origine: determina la casata a cui il personaggio è legato e il modo in cui il mondo lo guarda.
+
+[b]Il concetto[/b]
+Pensa al posto del personaggio nella sua casata o fuori da essa. Qualche spunto:
+- [b]Combattente[/b]: cavaliere, scudiero, spada giurata, mercenario, guardia.
+- [b]Diplomatico[/b]: cortigiano, erede, dama di compagnia, emissario, ostaggio.
+- [b]Studioso[/b]: maestro della Cittadella, septon, guaritore, archivista.
+- [b]Furfante[/b]: spia, ladro, contrabbandiere, cantastorie con troppi segreti.
+- [b]Condottiero[/b]: lord, castellano, capitano, comandante di una flotta.
+Aggiungi un movente, un vizio e un segreto. Sono i fili che lo staff e gli altri giocatori tireranno.
+
+[b]Passo 1: l'età[/b]
+L'età decide quanta Esperienza hai da spendere, quanto in alto puoi portare un'abilità e quanto Destino ti resta. I giovani hanno meno esperienza ma più Punti destino; gli anziani sanno molto e hanno già consumato la loro fortuna.
+| Età | Anni | Esp. abilità | Grado max | Esp. specialità | Destino | Benefici max |
+| Bambino | sotto i 10 | 120 | 4 | 40 | 7 | 3 |
+| Ragazzo | 10-13 | 150 | 4 | 40 | 6 | 3 |
+| Giovane adulto | 14-18 | 180 | 5 | 60 | 5 | 3 |
+| Adulto | 18-30 | 210 | 7 | 80 | 4 | 3 |
+| Mezza età | 30-50 | 240 | 6 | 100 | 3 | 3 |
+| Anziano | 50-70 | 270 | 5 | 160 | 2 | 2 |
+| Vecchio | 70-80 | 330 | 5 | 200 | 1 | 1 |
+| Venerabile | oltre 80 | 360 | 5 | 240 | 0 | 0 |
+> Il grado massimo vale per tutte le abilità tranne lo Status.
+
+[b]Passo 2: lo Status[/b]
+Lo Status dice in che posizione sei nato e quanto conti. È la prima abilità che si compra, con l'Esperienza delle abilità.
+- [b]Status 2[/b]: servitori, soldati semplici, cavalieri erranti, popolo minuto.
+- [b]Status 3[/b]: spade giurate, guardie, scudieri, artigiani stimati.
+- [b]Status 4[/b]: membri importanti di una casata, maestri, septon, cavalieri con terre.
+- [b]Status 5[/b]: alfieri, pupilli, cortigiani di rango, figli cadetti di grandi casate.
+- [b]Status 6[/b]: lord, eredi, lady di una casata, alti ufficiali della corte.
+- [b]Status 7[/b]: i lord supremi delle grandi casate e la famiglia reale.
+Lo Status massimo dipende dall'Influenza della tua casata (capitolo X). Per Status 6 e 7 serve l'approvazione dello staff.
+
+[b]Passo 3: le abilità[/b]
+Tutte le diciannove abilità partono da 2. Con l'Esperienza delle abilità le alzi; il costo cresce con il grado. Va spesa tutta.
+| Nuovo grado | Costo in Esperienza |
+| 1 | ne guadagni 50 |
+| 3 | 10 |
+| 4 | 40 |
+| 5 | 70 |
+| 6 | 100 |
+| 7 | 130 |
+* Puoi abbassare un'abilità a 1 per avere 50 Esperienza in più: è un limite vero, da raccontare nella storia del personaggio.
+* Lingue a 2 significa parlare la Lingua Comune. Per parlare altre lingue si spendono gradi: una lingua nuova parte da 1 e ogni grado costa come sopra.
+* Meglio un personaggio con tre o quattro punti di forza che uno con un'unica abilità altissima: a 6, un adulto ha già speso metà della sua Esperienza.
+
+[b]Passo 4: le specialità[/b]
+Le specialità sono campi di esperienza dentro un'abilità (l'elenco completo è nel capitolo V). Ogni dado bonus costa 10 Esperienza delle specialità.
+* Una specialità non può avere più dadi bonus del grado dell'abilità: con Combattimento 3, al massimo Spade lunghe 3B.
+* Le specialità sono il modo migliore per dare un po' di talento a un'abilità rimasta a 2.
+
+[b]Passo 5: Destino e benefici[/b]
+L'età ti dà i Punti destino. Puoi investirne alcuni nei benefici (capitolo VI), fino al massimo indicato nella tabella. Un consiglio: tienine almeno due liberi. I Punti destino sono ciò che ti salva quando i dadi ti tradiscono.
+
+[b]Passo 6: difetti e svantaggi[/b]
+La vita lascia segni. Dall'età adulta in poi, il personaggio comincia con qualche peso.
+- [b]Fino a 18 anni[/b]: nessuno.
+- [b]Adulto[/b]: uno svantaggio a scelta.
+- [b]Mezza età[/b]: un difetto in Agilità, Atletica o Resistenza.
+- [b]Anziano[/b]: uno svantaggio, più un difetto in una tra Agilità, Atletica, Percezione, Astuzia, Resistenza, Combattimento o Tiro.
+- [b]Vecchio[/b]: uno svantaggio, più un difetto in due di quelle abilità.
+- [b]Venerabile[/b]: uno svantaggio, più un difetto in tre di quelle abilità.
+Un difetto dà −1D in un'abilità. Su una stessa abilità i dadi penalità non possono superare il grado meno uno.
+
+[b]Passo 7: l'equipaggiamento[/b]
+Tutti cominciano con abiti adatti al proprio rango, stivali e un pugnale; gli eredi anche con l'anello con il sigillo di famiglia.
+Per il resto si tira una prova di Status: il risultato è il numero di dragoni d'oro a disposizione. Va speso almeno metà in armi, armature, cavalcature e oggetti; il resto si tiene da parte o si versa alla casata. Sul forum la prova la tira lo staff quando approva la scheda.
+
+[b]Passo 8: le statistiche derivate[/b]
+Alcuni numeri derivano dalle abilità. Il forum li calcola da solo nella scheda e accanto ai post.
+| Statistica | Come si calcola |
+| Difesa negli intrighi | Percezione + Astuzia + Status |
+| Compostezza | 3 × Volontà |
+| Difesa in combattimento | Agilità + Atletica + Percezione + scudo − penalità dell'armatura |
+| Salute | 3 × Resistenza |
+| Movimento | 4 metri; +1 ogni 2B in Correre |
+
+[b]Passo 9: la scheda[/b]
+Copia il modello del capitolo XI, compilalo e aprilo in Schede in revisione. Lo staff controlla i conti, tira la prova di Status per il denaro e, quando è tutto in ordine, sposta la scheda in Schede approvate. Da quel momento il personaggio può giocare.
+
+[b]Crescere: Esperienza e Gloria[/b]
+Dopo l'approvazione il personaggio guadagna Esperienza giocando. Lo staff la assegna alla chiusura di ogni giocata: 10 punti per una giocata completa, fino a 20 per quelle lunghe o decisive. Gli eventi possono dare anche Gloria, che va alla casata (capitolo X).
+| Miglioramento | Costo |
+| Nuova specialità a 1B, o +1B a una specialità | 10 Esperienza |
+| +1 grado a un'abilità | 30 Esperienza per grado |
+| Un Punto destino in più | 50 Esperienza |
+* Alzare un'abilità richiede una settimana di addestramento per grado con un maestro che abbia almeno un grado più di te; da soli serve più tempo.
+* I miglioramenti si chiedono in Richieste e legami, con il conto dell'Esperienza spesa.

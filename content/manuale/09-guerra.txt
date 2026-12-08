@@ -1,0 +1,51 @@
+Titolo: La guerra
+Descrizione: Capitolo IX · Eserciti, comandanti e battaglie
+---
+[b]Quando i lord muovono le armate[/b]
+La guerra è il combattimento in grande: non più uomini contro uomini, ma reparti contro reparti. Sul forum le battaglie sono eventi guidati dallo staff; i personaggi vi entrano come comandanti, come eroi o come semplici soldati, e le loro scelte possono decidere una giornata.
+Le regole della guerra prendono quelle del combattimento e le allargano. Qui trovi l'essenziale per capire che cosa succede e che cosa può fare il tuo personaggio.
+
+[b]La scala[/b]
+- [b]Il reparto[/b]: cento uomini a piedi, o una ventina di cavalieri, che si muovono e combattono come un solo corpo.
+- [b]La squadra[/b]: dieci uomini, quando la scena torna a stringersi sui personaggi.
+- [b]Il turno di battaglia[/b]: circa un minuto, il tempo di dieci turni di combattimento.
+- [b]Lo spazio[/b]: le distanze si misurano a gruppi di una decina di metri.
+Sotto la ventina di combattenti si usano le regole normali del combattimento.
+
+[b]Il comandante[/b]
+Ogni esercito ha un comandante, di solito il personaggio con lo Status più alto. È lui a dare gli ordini, e senza di lui l'esercito si sfalda.
+* Ogni turno il comandante può dare tanti ordini quanto il suo grado in Arte della guerra.
+* Può avere un sottoposto ogni due reparti; ogni sottoposto dà un ordine in più.
+* Dare un ordine è una prova di Arte della guerra (Comando) contro la Disciplina del reparto, più difficile se l'ordine è complicato.
+* Un reparto che ha ricevuto un ordine continua a eseguirlo nei turni successivi, finché non ne riceve un altro, raggiunge l'obiettivo o si spezza.
+* Se il comandante cade, i reparti vanno in disordine e continuano a fare l'ultima cosa che gli è stata detta, finché qualcuno con almeno Status 2 non prende il comando.
+
+[b]Gli eroi[/b]
+Accanto al comandante combattono gli eroi: personaggi che con la loro sola presenza cambiano l'andamento di una battaglia. Un esercito può contare un eroe per ogni grado di Status del comandante.
+Gli eroi agiscono per conto proprio: guidano cariche, riportano all'ordine reparti in fuga, si uniscono a un reparto per rafforzarlo, sfidano i campioni nemici.
+
+[b]I reparti[/b]
+I reparti si arruolano con il Potere della casata (capitolo X) e hanno addestramento, equipaggiamento e Disciplina propri.
+- [b]Arcieri[/b]: colpiscono da lontano, soffrono nel corpo a corpo.
+- [b]Cavalleria[/b]: la forza d'urto dei Sette Regni, costosa e decisiva.
+- [b]Fanteria[/b]: il grosso di ogni esercito, scudi e lance.
+- [b]Guarnigione[/b]: difende mura e castelli.
+- [b]Leve contadine[/b]: tanti uomini, poco addestramento, nessuna armatura.
+- [b]Guardie personali[/b]: i migliori uomini di un lord, armati di tutto punto.
+- [b]Mercenari[/b]: abili e ben armati, fedeli finché c'è oro.
+- [b]Esploratori e guerriglieri[/b]: rapidi, leggeri, perfetti per imboscate e ricognizioni.
+- [b]Predoni[/b]: colpisci e fuggi.
+- [b]Marinai e navi da guerra[/b]: la guerra sul mare.
+- [b]Genieri e supporto[/b]: macchine d'assedio, rifornimenti, cerusici.
+- [b]Criminali e reparti speciali[/b]: tutto ciò che non rientra nelle altre voci.
+
+[b]Lo svolgersi di una battaglia[/b]
+* Prima dello scontro i comandanti misurano la loro abilità con prove di Arte della guerra (Strategia): chi prevale sceglie il terreno, sorprende il nemico o si assicura un vantaggio.
+* Ogni turno i comandanti danno gli ordini, i reparti si muovono e attaccano, gli eroi agiscono.
+* I reparti si colpiscono come i personaggi: prova contro la Difesa del reparto avversario, danni moltiplicati per i gradi, armatura che riduce.
+* Un reparto che perde troppi uomini va in disordine, poi si spezza e fugge. Un comandante o un eroe può provare a riportarlo all'ordine.
+* La battaglia finisce quando un esercito è in rotta, distrutto, o il suo comandante si arrende.
+
+[b]Sul forum[/b]
+Le battaglie si aprono in Eventi di trama. Lo staff prepara gli eserciti a partire dalle casate coinvolte, gestisce i tiri dei reparti e scrive l'andamento della battaglia; i giocatori scrivono le azioni dei loro personaggi, che siano comandanti, eroi o soldati.
+Dopo una battaglia le casate guadagnano o perdono Potere, Influenza e Terre a seconda dell'esito, e i personaggi ricevono Esperienza e, se l'hanno meritata, Gloria.

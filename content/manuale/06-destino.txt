@@ -1,0 +1,136 @@
+Titolo: Destino e qualità
+Descrizione: Capitolo VI · Punti destino, benefici e svantaggi
+---
+[b]Il Destino[/b]
+I protagonisti di Westeros non sono persone qualunque: il destino li segue, li salva e li usa. I Punti destino rappresentano questo favore. Si possono spendere, bruciare o investire.
+Non tutti ne hanno: il popolo minuto, i soldati, i mercanti che incroci per strada non hanno Destino. I personaggi dei giocatori e i loro rivali più importanti sì.
+
+[b]Spendere un Punto destino[/b]
+Spendere cambia le cose in piccolo. Il punto non si perde: torna disponibile alla fine del capitolo della storia, cioè quando la giocata raggiunge un obiettivo. Se ne spende uno alla volta, per uno di questi effetti:
+* +1B alla prova, anche oltre il limite normale dei dadi bonus.
+* Trasformare un dado bonus in dado prova.
+* Annullare un dado penalità (−1D).
+* Dare −1D a un avversario.
+* Fare un'azione minore in più.
+* Ignorare la penalità dell'armatura per un turno.
+* Migliorare o peggiorare di un passo l'atteggiamento di un altro personaggio.
+* Annullare un Punto destino speso da un altro.
+* Aggiungere un piccolo dettaglio alla scena: una serratura vecchia, un indizio, una porta lasciata aperta.
+* Attivare o ignorare una caratteristica dell'ambiente.
+
+[b]Bruciare un Punto destino[/b]
+Bruciare cambia le cose in grande, ma il punto è perso per sempre. È come una vita in più. Effetti possibili, uno alla volta:
+* Trasformare tutti i dadi bonus in dadi prova.
+* +5 al risultato di una prova.
+* Riuscire automaticamente in una prova, come se il risultato fosse esattamente la Difficoltà.
+* Cancellare tutti i danni e le lesioni (non le ferite gravi).
+* Quando si viene sconfitti, decidere da sé le conseguenze della sconfitta.
+* Trasformare in fallimento la prova riuscita di un altro.
+* Vincere automaticamente un intrigo contro un altro personaggio.
+* Togliere per sempre le penalità di una qualità negativa.
+* Annullare un Punto destino bruciato da un altro.
+* Aggiungere un dettaglio importante alla scena: un indizio decisivo, una via di fuga.
+* Evitare una morte certa: il personaggio è creduto morto ed esce di scena, finché lo staff non decide che è il momento di ritrovarlo.
+
+[b]Guadagnare e investire[/b]
+- [b]Guadagnare[/b]: si compra un Punto destino con 50 Esperienza. Lo staff può assegnarne uno per una giocata eccezionale. Si può anche prendere uno svantaggio per guadagnarne uno, se la storia lo giustifica; non valgono gli svantaggi subiti in combattimento, in guerra o negli intrighi.
+- [b]Investire[/b]: si lega un Punto destino a una qualità. Un beneficio dà un vantaggio permanente, sempre attivo, senza bisogno di spendere altro. Alla fine di un capitolo della storia si può ritirare l'investimento e riavere il punto, perdendo il beneficio.
+
+[b]Le qualità[/b]
+Le qualità sono di due tipi: i benefici, che costano Punti destino, e gli svantaggi, che pesano sul personaggio. Si dividono in cinque famiglie: di abilità, di destino, di stirpe, marziali e sociali.
+Qui sotto trovi le più comuni, riassunte con parole nostre. Per le altre e per i dettagli completi fa fede il manuale originale; lo staff le approva una per una nella scheda.
+> I requisiti tra parentesi sono i gradi minimi richiesti. "1B" indica un dado bonus nella specialità.
+
+[b]Benefici di abilità[/b]
+- [b]Talentuoso[/b]: +1 al risultato delle prove di un'abilità a scelta. Si può prendere più volte.
+- [b]Esperto[/b]: +1D in una specialità a scelta. Si può prendere più volte.
+- [b]Memoria perfetta[/b]: (Astuzia 2, Memoria 1B) i dadi di Memoria contano come dadi prova.
+- [b]Sensi acuti[/b]: (Percezione 4) ritiri gli 1 nelle prove di Percezione e il tuo risultato passivo cresce di Astuzia.
+- [b]Testa per i numeri[/b]: (Status 3, Amministrazione 1B) aiuta la casata nelle fortune mensili e nel denaro.
+- [b]Grande cacciatore[/b]: (Sopravvivenza 4) vantaggi nel cacciare, seguire e combattere le bestie.
+- [b]Guaritore prodigioso[/b]: (Guarigione 4) una diagnosi riuscita rende molto più efficaci le cure.
+- [b]Campo di studio[/b]: (Conoscenza 4) una competenza senza pari in un argomento preciso. Si può prendere più volte.
+- [b]Poliglotta[/b]: (Astuzia 4, Decifrare 1B) impari le lingue con facilità.
+- [b]Sinistro[/b]: la tua sola presenza mette a disagio.
+- [b]Artista[/b] e [b]Mestiere[/b]: sai creare opere d'arte, o praticare un mestiere da cui ricavare guadagno.
+
+[b]Benefici di destino[/b]
+- [b]Erede[/b]: un giorno erediterai le terre e i titoli della tua famiglia.
+- [b]Capo della casata[/b]: sei il membro più alto in grado della tua casata.
+- [b]Cimelio[/b]: (Erede o Capo della casata) possiedi un'arma in acciaio di Valyria, tramandata dalla tua famiglia. Va approvato dallo staff.
+- [b]Protettore[/b]: hai un alleato potente che veglia su di te.
+- [b]Fedele compagno[/b]: (Status 3) un alleato devoto ti segue ovunque.
+- [b]Compagno animale[/b]: (Animali 3, Addestrare 1B) un animale legato a te, che obbedisce e combatte.
+- [b]Fortunato[/b]: una volta al giorno ritiri una prova e tieni il risultato migliore.
+- [b]Devoto[/b]: (Volontà 3, Dedizione 1B) una volta al giorno +1D, grazie alla fede.
+- [b]Ricco[/b]: le tue casse si riempiono ogni mese.
+- [b]Maestro[/b]: (Astuzia 3, due volte Campo di studio) porti la catena della Cittadella.
+- [b]Confratello dei Guardiani della notte[/b]: hai preso il nero.
+- [b]Cappa bianca[/b]: (Protettore) sei un cavaliere della Guardia reale.
+- [b]Signore dei corvi[/b]: (Animali 3) i tuoi corvi portano messaggi.
+- [b]Occhi della notte[/b]: vedi al buio.
+> Metamorfi, sogni verdi e magia in genere esistono, ma sono rarissimi: si concordano sempre con lo staff prima della scheda.
+
+[b]Benefici di stirpe[/b]
+- [b]Sangue dei Primi Uomini[/b]: sei robusto e resistente come i tuoi antenati del Nord.
+- [b]Sangue degli Andali[/b]: la fortuna ti sorride più spesso che agli altri.
+- [b]Sangue di Valyria[/b]: la bellezza e il magnetismo dei signori dei draghi.
+- [b]Sangue degli Uomini di ferro[/b]: il mare scorre nelle tue vene.
+- [b]Sangue dei Rhoynar[/b]: agile e sfuggente come il popolo del fiume.
+- [b]Sangue dei bruti[/b]: nato libero, sopporti il freddo e la fatica.
+- [b]Sangue di eroi[/b]: un'abilità a scelta può superare il limite di 7.
+- [b]Massiccio[/b]: (Resistenza 5) sei di una mole fuori dal comune.
+
+[b]Benefici marziali[/b]
+- [b]Maestria nelle armi[/b]: +1 al danno di un'arma. Si può prendere più volte.
+- [b]Maestria nelle armature[/b]: l'armatura protegge di più e pesa di meno.
+- [b]Maestria negli scudi[/b]: (Combattimento 3, Scudi 1B) lo scudo ti protegge meglio.
+- [b]Cavaliere da torneo[/b]: (Combattimento 3, Lance 1B, Status 3, Tornei 1B) brilli nella giostra.
+- [b]Unto[/b]: (Protettore) sei un cavaliere consacrato secondo il Credo dei Sette.
+- [b]Senso del pericolo[/b]: (Percezione 4) difficilmente ti colgono di sorpresa.
+- [b]Coriaceo[/b]: (Tempra 1B) aggiungi Tempra alla Salute.
+- [b]Condottiero[/b]: (Arte della guerra 4, Comando 1B) riorganizzi le truppe anche nel caos.
+- [b]Scuole di spada[/b]: per ogni tipo di arma esistono benefici di livello I, II e III (spade lunghe, asce, lance, lame corte, scherma braavosiana, danza dell'acqua e altre). Richiedono Combattimento alto e dadi nella specialità.
+
+[b]Benefici sociali[/b]
+- [b]Carismatico[/b]: (Persuasione 3) +2 al risultato delle prove di Persuasione.
+- [b]Attraente[/b]: ritiri gli 1 nelle prove di Persuasione.
+- [b]Cortese[/b]: hai modi impeccabili, difficili da criticare.
+- [b]Eloquente[/b]: (Lingue 4, Persuasione 4) parli sempre per primo in un intrigo.
+- [b]Autorevole[/b]: l'atteggiamento ostile degli altri ti penalizza meno.
+- [b]Caro ai nobili[/b] e [b]Caro al popolo[/b]: +1B nella Persuasione con chi ha Status 4 o più, o con chi ha Status 3 o meno.
+- [b]Testardo[/b]: (Volontà 3, Dedizione 1B) aggiungi Dedizione alla Compostezza.
+- [b]Infido[/b]: aggiungi il grado di Astuzia ai risultati di Inganno.
+- [b]Leale[/b]: (Volontà 4) la tua fedeltà non vacilla.
+- [b]Rispettato[/b]: (Reputazione 2B) le tue imprese ti precedono.
+
+[b]Gli svantaggi[/b]
+- [b]Difetto[/b]: −1D in un'abilità.
+- [b]Nato bastardo[/b]: niente cognome di famiglia e −1D nella Persuasione con chi ha Status più alto.
+- [b]Debiti[/b]: tutto ti costa il doppio.
+- [b]Nemesi[/b]: qualcuno ti vuole rovinare.
+- [b]Paura[/b]: c'è qualcosa che ti terrorizza.
+- [b]Tormentato[/b]: il passato non ti lascia dormire.
+- [b]Vincolato dall'onore[/b]: non riesci a mentire.
+- [b]Altezzoso[/b]: il tuo rango viene prima della cortesia.
+- [b]Arroganza suprema[/b]: la tua posizione ti rende cieco.
+- [b]Ingenuo[/b]: ti si inganna facilmente.
+- [b]Furioso[/b] e [b]Lascivo[/b]: negli intrighi il primo approccio è sempre l'intimidazione, o la seduzione.
+- [b]Codardo[/b]: −1D a tutte le prove in combattimento e negli intrighi.
+- [b]Esiliato[/b]: −2 allo Status.
+- [b]Disprezzato[/b]: la gente ti detesta.
+- [b]Pupillo[/b]: cresciuto da un'altra casata, −1D nella Persuasione con entrambe le famiglie.
+- [b]Schiavo della bottiglia[/b], [b]Abitudine inquietante[/b], [b]Crudele[/b], [b]Maledetto[/b], [b]Mutilato[/b], [b]Malaticcio[/b]: altri pesi da concordare con lo staff.
+
+[b]I cognomi dei bastardi[/b]
+I figli illegittimi di un nobile prendono il cognome della regione in cui nascono.
+| Regione | Cognome |
+| Il Nord | Snow |
+| Le Isole di Ferro | Pyke |
+| Le Terre dei Fiumi | Rivers |
+| La Valle | Stone |
+| Le Terre dell'Ovest | Hill |
+| Roccia del Drago e le Terre della Corona | Waters |
+| L'Altopiano | Flowers |
+| Le Terre della Tempesta | Storm |
+| Dorne | Sand |

@@ -1,0 +1,51 @@
+Titolo: Le abilità
+Descrizione: Capitolo V · Le diciannove abilità e le loro specialità
+---
+[b]I gradi[/b]
+Ogni abilità ha un grado da 1 a 7. Il grado è il numero di dadi che tiri.
+| Grado | Che cosa significa |
+| 1 | Carente: anche le cose normali ti costano fatica |
+| 2 | Nella media: la persona comune |
+| 3 | Portato: hai un talento naturale |
+| 4 | Addestrato: anni di pratica |
+| 5 | Abile: tra i migliori della tua terra |
+| 6 | Maestro: tra i migliori del mondo |
+| 7 | Leggendario: se ne parlerà dopo la tua morte |
+Ogni abilità ha le sue specialità: campi più ristretti in cui il personaggio si è allenato, che danno dadi bonus quando la prova li riguarda.
+
+[b]Il corpo[/b]
+- [b]Agilità[/b]: destrezza, riflessi e grazia nei movimenti. Serve a schivare, tenersi in equilibrio, rialzarsi, decidere chi agisce per primo in combattimento. Specialità: Acrobazia, Equilibrio, Contorsionismo, Schivare, Rapidità.
+- [b]Atletica[/b]: forza e preparazione fisica. Si usa per arrampicarsi, saltare, correre, nuotare, sollevare e lanciare. Stabilisce il danno di molte armi da mischia. Specialità: Arrampicarsi, Saltare, Correre, Forza, Nuotare, Lanciare.
+- [b]Resistenza[/b]: salute e capacità di sopportare il dolore, la fatica, il veleno. Determina la Salute e quante ferite reggi. Specialità: Tempra, Vigore.
+
+[b]Le armi[/b]
+- [b]Combattimento[/b]: l'uso delle armi corpo a corpo, dai pugni alla spada bastarda. Ogni attacco in mischia è una prova di Combattimento. Specialità: Asce, Armi contundenti, Rissa, Scherma, Spade lunghe, Armi in asta, Scudi, Lame corte, Lance.
+- [b]Tiro[/b]: la precisione con le armi a distanza, dall'arco lungo al mangano. Specialità: Archi, Balestre, Armi d'assedio, Armi da lancio.
+- [b]Arte della guerra[/b]: strategia, tattica e capacità di farsi obbedire sul campo. Serve a guidare uomini, prevedere le mosse del nemico, scegliere il terreno. Specialità: Comando, Strategia, Tattica.
+
+[b]La mente[/b]
+- [b]Percezione[/b]: attenzione a ciò che ti circonda e alle persone. Accorgersi di un pugnale nascosto o di una bugia negli occhi di qualcuno. Entra nella Difesa in combattimento e in quella negli intrighi. Specialità: Empatia, Notare.
+- [b]Astuzia[/b]: intelligenza, logica e memoria. Risolvere enigmi, decifrare messaggi, ricordare un volto visto anni prima. Specialità: Decifrare, Logica, Memoria.
+- [b]Conoscenza[/b]: ciò che sai del mondo: storia, casate, leggi, commerci, e le voci che corrono per le strade. Specialità: Educazione, Ricerca, Vita di strada.
+- [b]Lingue[/b]: parlare, e per i più istruiti leggere e scrivere. Il grado di partenza vale per la Lingua Comune; le altre lingue si imparano a parte. Nessuna specialità: ogni lingua è a sé.
+- [b]Guarigione[/b]: medicina, erbe, ossa da rimettere a posto. Si usa per capire che cosa ha un malato e per curare malattie e ferite. Specialità: Diagnosi, Curare malattie, Curare ferite.
+
+[b]Le parole[/b]
+- [b]Persuasione[/b]: l'arte di cambiare ciò che gli altri pensano e vogliono. Il cuore degli intrighi. Specialità: Contrattare, Incantare, Convincere, Istigare, Intimidire, Sedurre, Provocare.
+- [b]Inganno[/b]: mentire, fingere, travestirsi, barare. Negli intrighi può prendere il posto della Persuasione quando lo scopo è ingannare. Specialità: Recitare, Bluffare, Barare, Travestirsi.
+- [b]Status[/b]: il rango di nascita e ciò che comporta: etichetta, araldica, amministrazione di un feudo, tornei. Decide chi parla per primo in un intrigo. Specialità: Lignaggio, Reputazione, Amministrazione, Tornei.
+- [b]Volontà[/b]: forza d'animo, coraggio, fede. Determina la Compostezza, cioè quanto reggi alla pressione di un intrigo. Specialità: Coraggio, Coordinazione, Dedizione.
+
+[b]Il mondo selvaggio e quello di sotto[/b]
+- [b]Animali[/b]: cavalli, cani, falchi e corvi. Calmarli, addestrarli, guidare un carro, restare in sella in battaglia. Specialità: Ammansire, Guidare, Cavalcare, Addestrare.
+- [b]Sopravvivenza[/b]: vivere lontano dai castelli. Trovare cibo, cacciare, orientarsi, seguire tracce nella neve o nel fango. Specialità: Foraggiare, Cacciare, Orientarsi, Seguire tracce.
+- [b]Furtività[/b]: non farsi notare. Confondersi tra la folla o muoversi in silenzio nell'ombra. Specialità: Mescolarsi, Muoversi in silenzio.
+- [b]Ladrocinio[/b]: le arti di chi vive di mani svelte. Serrature, tasche altrui, oggetti che spariscono. Specialità: Scassinare, Destrezza di mano, Rubare.
+
+[b]Le lingue di Westeros e oltre[/b]
+* Lingua Comune: parlata in tutti i Sette Regni.
+* Alto valyriano: la lingua dell'antica Valyria, studiata dai nobili e dai maestri, quasi mai parlata.
+* Lingua antica: quella dei Primi Uomini, ancora viva tra il popolo libero oltre la Barriera.
+* Dialetti delle Città Libere: discendenti del valyriano, diversi da porto a porto.
+* Dothraki, ghiscari e altre lingue di Essos.
+> Leggere e scrivere non è scontato: con Lingue 2 il personaggio parla la Lingua Comune; per leggerla serve almeno un grado in più, oppure una storia che lo giustifichi.

@@ -1,0 +1,81 @@
+Titolo: L'intrigo
+Descrizione: Capitolo VII · Parole come lame
+---
+[b]Il gioco del trono[/b]
+A Westeros si muore di spada, ma ci si rovina con le parole. Un intrigo è uno scontro senza armi: due personaggi che vogliono qualcosa l'uno dall'altro e usano fascino, minacce, promesse e bugie per ottenerlo.
+L'intrigo ha regole sue, simili a quelle del combattimento: al posto della Salute c'è la Compostezza, al posto dell'armatura l'atteggiamento, al posto delle armi le tecniche.
+
+[b]Tre tipi di intrigo[/b]
+- [b]Semplice[/b]: con personaggi di poco conto o per cose di poco conto. Basta una prova di Persuasione contro la Difesa negli intrighi dell'altro.
+- [b]Normale[/b]: tra personaggi che contano, per qualcosa che conta. Si gioca a scambi, come descritto sotto.
+- [b]Complesso[/b]: un piano ampio che richiede di piegare più persone, una dopo l'altra. Il Narratore fissa i punti vittoria necessari (di solito tre): ogni intrigo vinto ne dà uno, ogni intrigo perso ne toglie uno.
+
+[b]La scena e l'obiettivo[/b]
+Il luogo conta. Corteggiare una septa nel tempio è più difficile che farlo in una taverna: un luogo poco adatto dà +3 alla Difesa negli intrighi di chi resiste, uno inadatto +6, uno del tutto assurdo +12 o più.
+Ogni intrigo ha un obiettivo, che chi lo cerca tiene per sé finché non vince:
+- [b]Amicizia[/b]: un'alleanza, un matrimonio, un nuovo amico, un letto condiviso.
+- [b]Informazioni[/b]: segreti, voci, prove.
+- [b]Un servigio[/b]: un prestito, una spia, una vita risparmiata.
+- [b]Inganno[/b]: far credere il falso. In questo caso si tira Inganno invece di Persuasione.
+
+[b]L'atteggiamento[/b]
+Ognuno entra in un intrigo con un atteggiamento verso l'altro. L'atteggiamento funziona come un'armatura (riduce l'influenza ricevuta) e modifica i tiri di chi parla.
+| Atteggiamento | Riduzione | Mod. Inganno | Mod. Persuasione |
+| Affettuoso | 1 | −2 | +5 |
+| Amichevole | 2 | −1 | +3 |
+| Cordiale | 3 | 0 | +1 |
+| Indifferente | 4 | 0 | 0 |
+| Antipatia | 5 | +1 | −2 |
+| Ostile | 6 | +2 | −4 |
+| Malevolo | 7 | +3 | −6 |
+Il modificatore si applica a chi tira, in base al suo atteggiamento verso l'altro: chi è affettuoso convince meglio e mente peggio.
+* La reputazione sposta l'atteggiamento iniziale: prima dell'intrigo ciascuno può tirare Status (Reputazione), togliere dal risultato la Conoscenza dell'altro e confrontarlo con una Difficoltà Ardua (12); poi può muovere l'atteggiamento dell'altro di un passo per grado di successo, in meglio o in peggio a seconda della fama.
+* All'inizio di ogni scambio ciascuno può migliorare o peggiorare il proprio atteggiamento di un passo, per riflettere come sta andando. Chi è stato influenzato nello scambio precedente non può peggiorarlo.
+
+[b]L'ordine e le tecniche[/b]
+Si tira Status (con la Reputazione): chi ottiene di più parla per primo, ma può anche aspettare. Poi ciascuno sceglie la tecnica dello scambio, cioè il modo in cui prova a convincere. L'influenza che ottiene dipende dalla tecnica.
+| Tecnica | Influenza pari a | Specialità |
+| Contrattare | Astuzia | Contrattare (o Bluffare) |
+| Incantare | Persuasione | Incantare (o Recitare) |
+| Convincere | Volontà | Convincere (o Recitare) |
+| Istigare | Astuzia | Istigare (o Bluffare) |
+| Intimidire | Volontà | Intimidire (o Recitare, Bluffare) |
+| Sedurre | Persuasione | Sedurre (o Bluffare) |
+| Provocare | Percezione | Provocare (o Bluffare) |
+
+[b]Che cosa ottiene ogni tecnica[/b]
+- [b]Contrattare[/b]: uno scambio. Più l'altro ti è amico, più il prezzo scende; se ti odia, ti rifila merce scadente o non mantiene la parola.
+- [b]Incantare[/b]: l'altro migliora di un passo il suo atteggiamento verso di te, finché non lo tradisci, e nel prossimo intrigo con lui hai +1D.
+- [b]Convincere[/b]: l'altro ti aiuta in questa faccenda, anche se ti odia. Ma solo in questa.
+- [b]Istigare[/b]: l'altro si scaglia contro una persona, una casata o un'idea. L'effetto è forte ma breve: si attenua di giorno in giorno.
+- [b]Intimidire[/b]: l'altro fugge, oppure fa ciò che chiedi finché sei presente. Da quel momento ti sarà ostile per sempre.
+- [b]Sedurre[/b]: desiderio, o almeno disponibilità. L'altro diventa cieco ai tuoi difetti, per un po'.
+- [b]Provocare[/b]: l'altro fa ciò che vuoi, ma ti apprezza meno di prima. Se ti detesta già, ti attacca o se ne va.
+
+[b]Uno scambio[/b]
+Dopo un momento di gioco libero, in cui i personaggi parlano e i giocatori scrivono, ciascuno sceglie un'azione. La più comune è influenzare.
+* Si tira Persuasione (o Inganno, se si sta mentendo), con i dadi bonus della specialità della tecnica, più il modificatore del proprio atteggiamento.
+* La Difficoltà è la Difesa negli intrighi dell'altro (Percezione + Astuzia + Status).
+* Se si riesce, l'influenza è pari al grado indicato dalla tecnica moltiplicato per i gradi di successo.
+* L'altro toglie la riduzione del suo atteggiamento; il resto si sottrae alla sua Compostezza (3 × Volontà).
+* A Compostezza zero, l'altro è sconfitto e chi ha vinto ottiene il suo obiettivo.
+Esempio: Lady Alysanne usa Convincere (Volontà 3) e supera la Difesa di Ser Harwin di 10: tre gradi, 9 influenza. Harwin è Cordiale, riduzione 3: perde 6 punti di Compostezza.
+
+[b]Le altre azioni[/b]
+- [b]Leggere l'altro[/b]: Percezione contro l'Inganno passivo dell'altro. Se riesci, scopri il suo atteggiamento e la sua tecnica, e hai +1D per il resto dell'intrigo.
+- [b]Chiacchiera[/b]: un fiume di parole per confondere. Persuasione contro la Volontà passiva dell'altro: con due gradi, perde l'Astuzia dalla Difesa fino allo scambio successivo.
+- [b]Manipolare[/b]: Persuasione contro la Volontà passiva dell'altro. Se riesci, scegli tu la sua tecnica nello scambio dopo.
+- [b]Placare[/b]: prova Ardua (12) di Persuasione per restituire Compostezza a un alleato, o all'avversario che stai spingendo troppo in là.
+- [b]Lo scudo del nome[/b]: Status contro la Volontà dell'altro: se riesci, il suo atteggiamento migliora di un passo. Una volta per intrigo.
+- [b]Chiudersi[/b]: prova di Volontà (Dedizione); il risultato diventa la tua Difesa negli intrighi fino allo scambio successivo.
+- [b]Andarsene[/b]: se c'è una via d'uscita, si lascia l'intrigo. Davanti a testimoni, ha un prezzo.
+- [b]Passare alle armi[/b]: l'intrigo finisce e comincia un combattimento, con tutte le conseguenze del caso.
+
+[b]Frustrazione, resa e sconfitta[/b]
+* Per non cedere si può accettare frustrazione: ogni punto annulla influenza pari alla Volontà, ma dà −1D a Persuasione e Inganno per il resto dell'intrigo. Chi accumula più frustrazione della sua Volontà è sconfitto.
+* Nel proprio turno ci si può arrendere offrendo un compromesso. L'altro può accettare, rilanciare o rifiutare.
+* Chi è sconfitto può bruciare un Punto destino per scegliere un esito diverso, se il Narratore lo accetta.
+* Se qualcuno entra nell'intrigo a metà, l'influenza accumulata si azzera e si ricomincia.
+
+[b]Sul forum[/b]
+Gli intrighi si giocano soprattutto scrivendo: il dialogo è il cuore della scena. Quando un giocatore vuole che l'esito sia deciso dai dadi lo dichiara, e il Narratore gestisce atteggiamenti, tiri e Compostezza in fondo ai post, scambio per scambio. Un buon argomento scritto bene vale un bonus, uno sciatto una penalità.

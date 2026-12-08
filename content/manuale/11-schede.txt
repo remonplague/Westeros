@@ -1,0 +1,93 @@
+Titolo: I modelli
+Descrizione: Capitolo XI · La scheda del personaggio e quella della casata
+---
+[b]Come si usano[/b]
+Le schede si scrivono in un formato fisso: una riga per ogni voce, nella forma Voce: valore, poi le parti in grassetto. Il forum le legge da solo e ne ricava la scheda illustrata, il riquadro accanto ai post, le statistiche e i conteggi delle regioni.
+Copia il modello con il pulsante, incollalo in un nuovo messaggio e sostituisci i testi tra parentesi. Non cambiare i nomi delle voci.
+
+[b]La scheda del personaggio[/b]
+Si apre in Schede in revisione, con il nome del personaggio come titolo della discussione.
+[code]Nome: (nome e cognome)
+Ritratto: (indirizzo dell'immagine del volto)
+Interpretato da: (il tuo nome da giocatore)
+Regione: (una delle regioni di Westeros, o Oltre la Barriera, o Oltre il Mare Stretto)
+Casata: (la casata di appartenenza o di servizio)
+Titolo: (per esempio: Erede di Approdo del Re)
+Ruolo: (per esempio: cavaliere, maestro, dama di compagnia)
+Luogo di nascita: (città o castello)
+Età: (anni)
+Fede: (il Credo dei Sette, gli antichi dei, il Dio Abissale, il Signore della Luce)
+Temperamento: (tre aggettivi)
+Citazione: (una frase del personaggio)
+Destino: (Punti destino liberi)
+Armatura: (penalità dell'armatura che indossa di solito, per esempio -3; 0 se nessuna)
+
+[b]Aspetto[/b]
+(com'è fatto, come si veste, che cosa si nota per primo)
+
+[b]Carattere[/b]
+(come pensa, che cosa vuole, che cosa teme, il suo vizio)
+
+[b]Storia[/b]
+(da dove viene e come è arrivato fin qui)
+
+[b]Abilità[/b]
+Agilità: 2
+Animali: 2
+Atletica: 2
+Percezione: 2
+Astuzia: 2
+Inganno: 2
+Resistenza: 2
+Combattimento: 2
+Guarigione: 2
+Lingue: 2
+Conoscenza: 2
+Tiro: 2
+Persuasione: 2
+Status: 2
+Furtività: 2
+Sopravvivenza: 2
+Ladrocinio: 2
+Arte della guerra: 2
+Volontà: 2
+
+[b]Benefici[/b]
+(un beneficio per riga)
+
+[b]Svantaggi[/b]
+(uno svantaggio o un difetto per riga)
+
+[b]Legami[/b]
+(Nome | che cosa vi lega)[/code]
+> Le specialità si scrivono tra parentesi dopo il grado, con i dadi bonus: Combattimento: 4 (Spade lunghe 2B, Scudi 1B).
+
+[b]Un esempio[/b]
+La scheda di Visenya Targaryen, nelle Schede approvate, è compilata con questo modello: aprila per vedere come diventa una volta approvata.
+
+[b]La scheda della casata[/b]
+Si apre nella sezione Casate, con il titolo Casata seguito dal nome (per esempio: Casata Blackmont).
+[code]Casata: (nome)
+Regione: (la regione in cui sorgono le sue terre)
+Seggio: (il castello o la sala principale)
+Signore: (il capo della casata; da definire, se non c'è ancora)
+Fedeltà: (la casata o il re a cui ha giurato)
+Rango: (Grande casata, Casata minore o Casata dei giocatori)
+Motto: (le parole della casata)
+Stemma: (lo stemma descritto a parole)
+Colori: (due o tre colori: il campo, le partizioni e la figura; per esempio #1d3b2a, #d8c07a, #f1e3c0)
+Simbolo: (una figura: lupo, piovra, trota, falco, leone, cervo, rosa, sole, drago, corona, torre, spada, stella, albero, nave, luna, ascia, chiave, fiamma)
+Partizione: (facoltativa: troncato, partito, inquartato, banda, capriolo, croce, fascia)
+Difesa: (numero)
+Influenza: (numero)
+Terre: (numero)
+Legge: (numero)
+Popolazione: (numero)
+Potere: (numero)
+Ricchezza: (numero)
+Possedimenti: (Nome, tipo, valore; Nome, tipo, valore)
+Membri: (Nome | ruolo; Nome | ruolo)
+
+[b]Storia[/b]
+(come è nata la casata e che cosa ha fatto da allora)[/code]
+> I numeri delle risorse li tira e li controlla lo staff. Nel diario della casata, cioè nelle risposte alla sua discussione, si scrivono la fortuna e l'azione di ogni mese.

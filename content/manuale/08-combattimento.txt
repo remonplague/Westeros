@@ -1,0 +1,86 @@
+Titolo: Il combattimento
+Descrizione: Capitolo VIII · Acciaio, ferite e sconfitta
+---
+[b]Prima del primo colpo[/b]
+Un combattimento a Westeros è breve, sporco e spesso definitivo. Le regole servono a deciderlo in modo onesto quando la storia lo richiede: un duello, un agguato, una rissa in taverna. Per gli scontri con più di una ventina di persone si passa alla guerra (capitolo IX).
+Il combattimento si divide in turni di pochi secondi. In ogni turno ognuno agisce una volta, nell'ordine stabilito dall'iniziativa.
+
+[b]Sorpresa e iniziativa[/b]
+* Se qualcuno viene colto alla sprovvista, chi tende l'agguato ha un turno gratuito prima che comincino tutti gli altri.
+* Per l'ordine dei turni ogni combattente tira Agilità, con i dadi bonus di Rapidità. Si agisce dal risultato più alto al più basso.
+
+[b]Che cosa si fa in un turno[/b]
+Nel proprio turno si sceglie tra un'azione maggiore oppure due azioni minori. Le azioni libere (gridare un ordine, lasciar cadere un'arma) non hanno limite, entro il buon senso.
+- [b]Attacco[/b]: (minore) un colpo con l'arma in pugno o un tiro con l'arco. Uno solo per turno, qualunque sia l'azione.
+- [b]Movimento[/b]: (minore) spostarsi di circa 4 metri, alzarsi da terra o gettarsi a terra.
+- [b]Aiutare[/b]: (minore) dai a un alleato vicino metà del tuo grado nell'abilità che sta usando.
+- [b]Interagire[/b]: (minore) estrarre un'arma, aprire una porta, raccogliere qualcosa.
+- [b]Carica[/b]: (maggiore) raggiungi un nemico fino al doppio del Movimento e colpisci: −1D all'attacco, +2 al danno.
+- [b]Attacco diviso[/b]: (maggiore) dividi i dadi di Combattimento tra più nemici vicini.
+- [b]Due armi[/b]: (maggiore) colpisci con la mano principale aggiungendo al danno il bonus dell'arma secondaria.
+- [b]Schivare[/b]: (maggiore) ti sposti di metà Movimento verso un riparo e tiri Agilità: il risultato sostituisce la tua Difesa fino al tuo turno successivo, anche se è peggiore.
+- [b]Bloccare[/b]: (maggiore) immobilizzi un avversario a mani nude; per liberarsi deve batterti in una prova di forza.
+- [b]Correre[/b]: (maggiore) ti sposti di quattro volte il Movimento, meno l'ingombro.
+- [b]Riprendere fiato[/b]: (maggiore) un momento per recuperare dalla fatica.
+- [b]Arrendersi o fuggire[/b]: a volte è la scelta più saggia.
+
+[b]Colpire[/b]
+* Si tira Combattimento (in mischia) o Tiro (a distanza), con i dadi bonus della specialità dell'arma.
+* La Difficoltà è la Difesa in combattimento del bersaglio: Agilità + Atletica + Percezione, più il bonus dello scudo, meno la penalità dell'armatura.
+* Se si colpisce, il danno è quello base dell'arma moltiplicato per i gradi di successo.
+* L'armatura del bersaglio toglie il suo valore di protezione; il resto si sottrae alla Salute.
+Esempio: Ser Harlan ha Atletica 4 e una spada lunga, danno base Atletica +1, cioè 5. Supera la Difesa dell'avversario di 6: due gradi, 10 danni. L'avversario indossa una cotta di maglia ad anelli (protezione 4): perde 6 punti di Salute.
+
+[b]Alcune armi[/b]
+Il danno di un'arma dipende quasi sempre dall'Atletica (o dall'Agilità per armi leggere e archi) di chi la usa. Le armi che richiedono addestramento danno una penalità a chi non ha almeno quei dadi bonus nella specialità.
+| Arma | Specialità | Addestramento | Danno |
+| Pugnale | Lame corte | nessuno | Agilità −2 |
+| Spada lunga | Spade lunghe | nessuno | Atletica +1 |
+| Spada bastarda | Spade lunghe | 1B | Atletica +1 |
+| Spadone | Spade lunghe | nessuno | Atletica +3 |
+| Lama braavosiana | Scherma | 1B | Agilità |
+| Ascia da battaglia | Asce | nessuno | Atletica |
+| Mazza | Armi contundenti | nessuno | Atletica |
+| Martello da guerra | Armi contundenti | nessuno | Atletica |
+| Lancia | Lance | nessuno | Atletica |
+| Alabarda | Armi in asta | 1B | Atletica +3 |
+| Lancia da guerra (a cavallo) | Lance | 1B | Animali +4 |
+| Arco da caccia | Archi | nessuno | Agilità |
+| Arco lungo | Archi | 1B | Agilità +2 |
+| Balestra pesante | Balestre | nessuno | Agilità +2 |
+| Pugno | Rissa | nessuno | Atletica −3 |
+> Le armi hanno anche qualità particolari (veloce, lenta, a due mani, perforante, devastante e così via): lo staff le riporta nella scheda quando servono.
+
+[b]Armature e scudi[/b]
+L'armatura riduce i danni ma rende più lenti e più facili da colpire.
+| Armatura | Protezione | Penalità alla Difesa | Ingombro |
+| Abiti | 0 | 0 | 0 |
+| Imbottita | 1 | 0 | 0 |
+| Cuoio morbido | 2 | −1 | 0 |
+| Cuoio indurito | 3 | −2 | 0 |
+| Anelli | 4 | −2 | 1 |
+| Maglia | 5 | −3 | 2 |
+| Scaglie | 6 | −3 | 2 |
+| Brigantina | 8 | −4 | 3 |
+| Mezza armatura a piastre | 9 | −5 | 3 |
+| Armatura completa a piastre | 10 | −6 | 3 |
+* Gli scudi aggiungono alla Difesa: +1 il brocchiere, +2 lo scudo normale, +4 quello grande (1B in Scudi), +6 lo scudo a torre (2B).
+* L'ingombro riduce il Movimento di metà del suo valore e la corsa di tutto il suo valore.
+
+[b]Danni, lesioni e ferite gravi[/b]
+Finché resta almeno un punto di Salute (3 × Resistenza) si combatte senza penalità. Quando un colpo rischia di essere troppo, si possono assorbire i danni:
+- [b]Lesione[/b]: annulla danni pari alla Resistenza, ma dà −1 a tutte le prove. Se ne possono accettare al massimo quante il grado di Resistenza.
+- [b]Ferita grave[/b]: annulla tutto il danno di un singolo colpo, ma dà −1D a tutte le prove. Quando le ferite gravi eguagliano la Resistenza, si muore.
+Esempio: un sicario colpisce Ser Harlan per 20 danni, abbastanza da abbatterlo. Harlan accetta una ferita grave: il colpo non gli toglie nulla, ma da ora tira con −1D.
+
+[b]La sconfitta[/b]
+Chi scende a zero Salute è sconfitto, e il vincitore decide che cosa gli succede: prigioniero, ferito, mutilato, morto. Chi vede la sconfitta arrivare può arrendersi prima, e trattare.
+Chi è sconfitto può bruciare un Punto destino per decidere da sé le conseguenze, e un altro per evitare una morte certa.
+
+[b]Guarire[/b]
+* I danni alla Salute spariscono alla fine del combattimento.
+* Le lesioni richiedono giorni: dopo un giorno si tira Resistenza, Normale (6) se si riposa, Impegnativa (9) se si viaggia, Ardua (12) se si combatte o si cavalca. Ogni successo toglie una lesione.
+* Le ferite gravi richiedono settimane o mesi, e spesso un maestro o un guaritore capace.
+
+[b]Sul forum[/b]
+I combattimenti si giocano a turni, nello stesso ordine dell'iniziativa. Ogni giocatore descrive le sue azioni; il Narratore tira e riporta in fondo al post colpi, danni, Salute e lesioni di tutti. Nessuno descrive l'esito di un colpo prima che il Narratore lo abbia deciso.

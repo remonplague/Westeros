@@ -1,0 +1,50 @@
+Titolo: Il mondo
+Descrizione: Capitolo II · Westeros, i Sette Regni e le loro leggi
+---
+[b]Westeros[/b]
+Westeros è un continente lungo e stretto, che dai ghiacci perenni dell'estremo nord scende fino ai deserti rossi di Dorne. A est lo separa da Essos il Mare Stretto; a ovest si apre il Mare del Tramonto, oltre il quale nessuno è mai tornato a raccontare che cosa ci sia.
+Da quasi tre secoli il continente, Barriera esclusa, obbedisce a un solo sovrano: il re che siede sul Trono di Spade, ad Approdo del Re. Lo si chiama ancora "i Sette Regni" perché tanti erano i regni prima della Conquista, e perché le grandi famiglie che li governavano non hanno mai dimenticato di essere state re.
+
+[b]Le terre[/b]
+- [b]Il Nord[/b]: il regno più vasto e più vuoto, freddo, fiero e legato agli antichi dei. Governato da Grande Inverno.
+- [b]Le Isole di Ferro[/b]: un arcipelago di scogli e tempeste, patria di razziatori che rispettano solo il ferro e il mare. Seggio a Pyke.
+- [b]Le Terre dei Fiumi[/b]: pianure fertili attraversate dai rami del Tridente, campo di battaglia di ogni guerra. Seggio a Delta delle Acque.
+- [b]La Valle di Arryn[/b]: una valle fertile chiusa dai Monti della Luna, quasi impossibile da conquistare. Seggio al Nido dell'Aquila.
+- [b]Le Terre dell'Ovest[/b]: colline ricche d'oro e d'argento, porti e miniere. Seggio a Castel Granito.
+- [b]Le Terre della Corona[/b]: i domini diretti del re, intorno ad Approdo del Re e alla Baia delle Acque Nere, con Roccia del Drago al largo.
+- [b]L'Altopiano[/b]: la terra più ricca e popolosa, di vigne, tornei e cavalleria. Seggio ad Alto Giardino; qui sorge Vecchia Città con la Cittadella.
+- [b]Le Terre della Tempesta[/b]: coste battute dal vento, foreste piovose e signori testardi. Seggio a Capo Tempesta.
+- [b]Dorne[/b]: deserti, montagne rosse e fiumi preziosi. Un popolo diverso, con leggi e costumi propri. Seggio a Lancia del Sole.
+
+[b]Oltre i confini[/b]
+- [b]La Barriera[/b]: un muro di ghiaccio alto settecento piedi che chiude il Nord da un mare all'altro, sorvegliato dai Guardiani della notte. Chi prende il nero rinuncia a terre, titoli e famiglia.
+- [b]Oltre la Barriera[/b]: il popolo libero, che i Sette Regni chiamano bruti, vive in clan sparsi tra foreste, montagne e ghiacci, e non si inchina a nessun re.
+- [b]Oltre il Mare Stretto[/b]: le Città Libere di Essos, ricche e litigiose, e più in là le praterie dei dothraki e le rovine di Valyria.
+
+[b]La Corona e il potere[/b]
+Il re regna dal Trono di Spade con l'aiuto del Concilio ristretto: il Primo Cavaliere, che governa in suo nome, il maestro del conio, il maestro delle leggi, il maestro delle navi, il maestro dei sussurri, il Gran Maestro e il Lord Comandante della Guardia reale.
+Sotto il re stanno i lord supremi delle grandi casate, ciascuno signore della propria regione; sotto di loro i vassalli, poi i cavalieri con terre, i cavalieri erranti e infine il popolo minuto, che è la stragrande maggioranza e quasi non conta nelle decisioni dei potenti.
+> Un giuramento a Westeros vale quanto chi lo pronuncia. Le casate si legano con matrimoni, ostaggi, debiti e paura, e ogni legame si può spezzare.
+
+[b]Le fedi[/b]
+- [b]Il Credo dei Sette[/b]: la fede della maggior parte del continente. Un solo dio dalle sette facce: il Padre, la Madre, il Guerriero, il Fabbro, la Vergine, la Vecchia e lo Sconosciuto. Si prega nei tempi, guidati da septon e septe.
+- [b]Gli antichi dei[/b]: gli dei senza nome dei Primi Uomini e dei figli della foresta, venerati soprattutto nel Nord davanti agli alberi diga dai volti intagliati.
+- [b]Il Dio Abissale[/b]: il dio delle Isole di Ferro, che vive sotto le onde. I suoi sacerdoti annegano i fedeli e li riportano in vita.
+- [b]Il Signore della Luce[/b]: R'hllor, dio del fuoco venerato in Essos, i cui sacerdoti rossi leggono il futuro nelle fiamme.
+
+[b]Le stagioni[/b]
+A Westeros le stagioni non hanno una durata fissa. Un'estate può durare dieci anni, un inverno una generazione. La Cittadella osserva i giorni e, quando li vede accorciarsi, manda corvi bianchi in tutto il regno: è cominciato l'autunno, o l'inverno.
+Nel Nord si dice che l'inverno arriva sempre. Altrove si spera di non vederlo.
+
+[b]Il tempo e la moneta[/b]
+Gli anni si contano dalla Conquista di Aegon: si scrive, per esempio, 130 d.C., cioè centotrenta anni dopo la Conquista.
+| Moneta | Valore |
+| Dragone d'oro | 210 cervi d'argento |
+| Luna d'argento | 7 cervi |
+| Cervo d'argento | 7 stelle |
+| Stella di rame | 8 penny |
+| Groat | 4 penny |
+| Penny | 2 mezzi penny |
+
+[b]L'epoca del gioco[/b]
+L'epoca in cui si gioca sarà annunciata in Bacheca insieme alla prima trama. Fino ad allora le schede si scrivono senza riferimenti a eventi precisi, e ogni dubbio si chiarisce con lo staff.
