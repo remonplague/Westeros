@@ -124,11 +124,11 @@
    Testata piu' bassa con le terre a destra (passandoci sopra cambia la scena),
    una barra con stagione, evento, chi c'e' e i numeri; sotto, le ultime a schede
    e la tagboard affiancate, alla stessa altezza. Poi le sezioni.
-   v13: tutto in una colonna piu' stretta (--ws-col 1200, --ws-in 1120), anche la testata.
+   v13/v14: tutto in una colonna da 1120px, la testata compresa, con i bordi allineati al forum.
    ===================================================================== */
 
 /* ---------- la testata ---------- */
-.ws-hero{--la:var(--gold); position:relative; z-index:1; isolation:isolate; box-sizing:border-box; width:min(var(--ws-col, 1200px), calc(100% - 40px)); height:clamp(540px, 74vh, 660px); margin:0 auto!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.16), 0 40px 80px -30px rgba(0,0,0,.8); overflow:hidden; background:#070606; color:#efe6d6; text-align:left}
+.ws-hero{--la:var(--gold); position:relative; z-index:1; isolation:isolate; box-sizing:border-box; width:min(var(--ws-col, 1120px), calc(100% - 32px)); height:clamp(540px, 74vh, 660px); margin:0 auto!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.16), 0 40px 80px -30px rgba(0,0,0,.8); overflow:hidden; background:#070606; color:#efe6d6; text-align:left}
 .ws-hero-bg{position:absolute; left:0; right:0; top:-40px; bottom:-120px; z-index:-5; background:#0a0909; will-change:transform}
 .ws-hero-bg i{position:absolute; inset:0; background:#0a0909 center 42% / cover no-repeat; opacity:0; filter:brightness(.72) saturate(.92) contrast(1.06); transition:opacity 1s ease}
 .ws-hero-bg i.on{opacity:1}
@@ -156,7 +156,7 @@
 /* ForumFree centra ogni div (margin:0 auto): qui no */
 :is(.ws-hero, .ws-live) div{margin-left:0; margin-right:0}
 
-.ws-hero-in{position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(300px, 500px); gap:36px; align-items:center; box-sizing:border-box; width:min(var(--ws-in, 1120px), calc(100% - 80px)); height:100%; margin:0 auto!important; padding:96px 0 104px}
+.ws-hero-in{position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(300px, 500px); gap:36px; align-items:center; box-sizing:border-box; width:calc(100% - 80px); height:100%; margin:0 auto!important; padding:96px 0 104px}
 .ws-hero-left{position:relative; display:grid; align-items:center; min-height:300px}
 .ws-hero-id, .ws-hero-cap{grid-area:1 / 1; transition:opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1)}
 .ws-hero.is-land .ws-hero-id{opacity:0; transform:translateX(-18px); pointer-events:none}
@@ -203,7 +203,7 @@ html.ws-hero-notitle .ws-hero-kick, html.ws-hero-notitle .ws-hero-title, html.ws
 .ws-land.is-new em{background:var(--wax2); color:#fff1e4}
 
 /* la barra in fondo alla testata */
-.ws-hero-bar{position:absolute; left:0; right:0; bottom:0; z-index:2; display:grid; grid-template-columns:1.25fr 1fr 1fr 1.1fr; box-sizing:border-box; width:min(var(--ws-in, 1120px), calc(100% - 80px)); margin:0 auto!important; border-top:1px solid rgba(var(--acc-rgb),.25)}
+.ws-hero-bar{position:absolute; left:0; right:0; bottom:0; z-index:2; display:grid; grid-template-columns:1.25fr 1fr 1fr 1.1fr; box-sizing:border-box; width:calc(100% - 80px); margin:0 auto!important; border-top:1px solid rgba(var(--acc-rgb),.25)}
 .ws-hb{position:relative; display:flex; flex-direction:column; justify-content:center; min-width:0; height:84px; padding:0 18px; color:inherit!important; text-decoration:none!important}
 .ws-hb+.ws-hb::before{content:''; position:absolute; left:0; top:22px; bottom:22px; width:1px; background:rgba(var(--acc-rgb),.18)}
 .ws-hb:first-child{padding-left:0}

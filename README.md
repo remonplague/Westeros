@@ -134,3 +134,5 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   delle sezioni e dei topic diventano riquadri larghi 1200px (ai lati si vede il fondo), il contenuto sta in
   1120px allineato alla testata, e i link della barra in alto restano dentro la stessa colonna. Sui telefoni
   (fino a 700px) testata e fasce tornano da bordo a bordo. Le due misure sono --ws-col e --ws-in in src/v13.css.
+- **v14**: la testata e le fasce larghe quanto il forum (1120px), cosi' i bordi stanno sulla stessa linea;
+  i link della barra in alto partono dove parte il testo della testata.
