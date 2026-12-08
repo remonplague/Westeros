@@ -1,0 +1,26 @@
+Titolo: Casata Tyrell
+Descrizione: Crescendo forti
+---
+Casata: Tyrell
+Regione: L'Altopiano
+Seggio: Alto Giardino
+Signore: da definire
+Fedeltà: Il Trono di Spade
+Rango: Grande casata
+Motto: Crescendo forti
+Stemma: Una rosa d'oro su campo verde
+Colori: #2f6b3a, #e0be55
+Simbolo: rosa
+Difesa: 40
+Influenza: 60
+Terre: 55
+Legge: 35
+Popolazione: 65
+Potere: 60
+Ricchezza: 60
+Possedimenti: Alto Giardino, grande castello, 50; i vigneti e i granai dell'Altopiano, rendita, 15; Vecchia Città e la Cittadella, alleati, 15
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+I Tyrell erano gli attendenti dei Re dell'Altopiano, i Gardener. Quando l'ultimo re cadde nel Campo di Fuoco, il loro attendente aprì le porte di Alto Giardino ad Aegon e ne ricevette in cambio il castello e il governo della regione.
+Governano la terra più ricca e popolosa del continente, ma le famiglie più antiche dell'Altopiano non hanno mai dimenticato da dove vengono.

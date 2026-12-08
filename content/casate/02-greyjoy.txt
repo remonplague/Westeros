@@ -1,0 +1,26 @@
+Titolo: Casata Greyjoy
+Descrizione: Noi non seminiamo
+---
+Casata: Greyjoy
+Regione: Le Isole di Ferro
+Seggio: Pyke
+Signore: da definire
+Fedeltà: Il Trono di Spade
+Rango: Grande casata
+Motto: Noi non seminiamo
+Stemma: Una piovra d'oro su campo nero
+Colori: #141517, #c9a54a
+Simbolo: piovra
+Difesa: 50
+Influenza: 35
+Terre: 25
+Legge: 30
+Popolazione: 30
+Potere: 55
+Ricchezza: 35
+Possedimenti: Pyke, castello, 40; la flotta delle Isole di Ferro, navi da guerra, 40
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+Gli uomini di ferro hanno sempre preso con la spada ciò che altri compravano con l'oro: lo chiamano pagare il prezzo del ferro. I Greyjoy guidano le Isole da quando i draghi di Aegon bruciarono gli ultimi re di Harrenhal e le Isole scelsero un nuovo signore tra loro.
+Fedeli al Dio Abissale e all'Antica Via, tollerano il Trono di Spade finché non vedono un'occasione per tornare liberi.

@@ -1,0 +1,26 @@
+Titolo: Casata Arryn
+Descrizione: Alto come l'onore
+---
+Casata: Arryn
+Regione: La Valle di Arryn
+Seggio: Il Nido dell'Aquila
+Signore: da definire
+Fedeltà: Il Trono di Spade
+Rango: Grande casata
+Motto: Alto come l'onore
+Stemma: Una luna e un falco bianchi su campo azzurro cielo
+Colori: #6f9bd1, #f2f4f6
+Simbolo: falco
+Difesa: 68
+Influenza: 60
+Terre: 40
+Legge: 30
+Popolazione: 35
+Potere: 45
+Ricchezza: 45
+Possedimenti: Il Nido dell'Aquila, grande castello, 50; Porto Gabbiano, città portuale, 15; le Porte della Luna, castello, 40
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+Gli Arryn discendono dai re andali che conquistarono la Valle e la tennero come Re della Montagna e della Valle. Si arresero ad Aegon senza combattere, quando la regina Visenya volò sul suo drago fino al cortile del Nido dell'Aquila.
+La loro casata è antica, orgogliosa e protetta da montagne che nessun esercito ha mai superato con la forza.

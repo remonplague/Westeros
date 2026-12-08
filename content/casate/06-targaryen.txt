@@ -1,0 +1,26 @@
+Titolo: Casata Targaryen
+Descrizione: Fuoco e sangue
+---
+Casata: Targaryen
+Regione: Le Terre della Corona
+Seggio: Approdo del Re e Roccia del Drago
+Signore: da definire
+Fedeltà: siede sul Trono di Spade
+Rango: Casata reale
+Motto: Fuoco e sangue
+Stemma: Un drago rosso a tre teste su campo nero
+Colori: #141011, #a8261d
+Simbolo: drago
+Difesa: 60
+Influenza: 70
+Terre: 40
+Legge: 55
+Popolazione: 50
+Potere: 60
+Ricchezza: 55
+Possedimenti: La Fortezza Rossa, grande castello, 50; Roccia del Drago, grande castello, 50; la Flotta reale, navi da guerra, 30
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+Ultimi signori dei draghi di Valyria, i Targaryen lasciarono la Libera Fortezza poco prima che fosse distrutta e si stabilirono sull'isola di Roccia del Drago. Un secolo dopo, Aegon e le sue sorelle-mogli Visenya e Rhaenys conquistarono sei dei Sette Regni con il fuoco dei loro draghi.
+Da allora siedono sul Trono di Spade, forgiato con le spade dei vinti. Il loro sangue porta bellezza, grandezza e, a volte, follia.

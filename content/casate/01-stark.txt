@@ -1,0 +1,26 @@
+Titolo: Casata Stark
+Descrizione: L'inverno sta arrivando
+---
+Casata: Stark
+Regione: Il Nord
+Seggio: Grande Inverno
+Signore: da definire
+Fedeltà: Il Trono di Spade
+Rango: Grande casata
+Motto: L'inverno sta arrivando
+Stemma: Un metalupo grigio in corsa su campo bianco ghiaccio
+Colori: #e4e9ec, #6c7882
+Simbolo: lupo
+Difesa: 45
+Influenza: 60
+Terre: 68
+Legge: 25
+Popolazione: 30
+Potere: 45
+Ricchezza: 30
+Possedimenti: Grande Inverno, grande castello, 50; il bosco sacro di Grande Inverno, rendita, 5; i giuramenti dei lord del Nord, alfieri, 40
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+Gli Stark discendono dai Primi Uomini e regnarono sul Nord come Re dell'Inverno per migliaia di anni, prima che Torrhen Stark piegasse il ginocchio davanti ad Aegon il Conquistatore per risparmiare il suo esercito. Da allora sono Protettori del Nord.
+Sono una famiglia austera, fedele agli antichi dei e alla parola data. Nel Nord si dice che a Grande Inverno ci sia sempre uno Stark, e che quando non ci sarà più, sarà finita.

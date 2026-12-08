@@ -1,0 +1,26 @@
+Titolo: Casata Lannister
+Descrizione: Ascoltate il mio ruggito
+---
+Casata: Lannister
+Regione: Le Terre dell'Ovest
+Seggio: Castel Granito
+Signore: da definire
+Fedeltà: Il Trono di Spade
+Rango: Grande casata
+Motto: Ascoltate il mio ruggito
+Stemma: Un leone d'oro rampante su campo cremisi
+Colori: #8e1b1b, #d9ae4a
+Simbolo: leone
+Difesa: 50
+Influenza: 65
+Terre: 40
+Legge: 35
+Popolazione: 40
+Potere: 55
+Ricchezza: 70
+Possedimenti: Castel Granito, grande castello, 50; le miniere d'oro dell'Ovest, rendita, 15; Lannisport, città portuale, 15
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+I Lannister furono Re della Roccia finché Loren l'Ultimo non si arrese ad Aegon dopo il Campo di Fuoco. Restarono signori dell'Ovest e della ricchezza che scorre sotto le sue colline.
+Si dice che un Lannister paghi sempre i suoi debiti: è una promessa e una minaccia insieme. Il loro oro ha comprato alleanze, matrimoni e silenzi in ogni angolo del regno.

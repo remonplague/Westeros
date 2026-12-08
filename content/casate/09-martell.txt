@@ -1,0 +1,26 @@
+Titolo: Casata Martell
+Descrizione: Fieri, invitti, intatti
+---
+Casata: Martell
+Regione: Dorne
+Seggio: Lancia del Sole
+Signore: da definire
+Fedeltà: Il Trono di Spade
+Rango: Grande casata
+Motto: Fieri, invitti, intatti
+Stemma: Un sole rosso trafitto da una lancia d'oro su campo arancio
+Colori: #d06b2a, #8a1f17
+Simbolo: sole
+Difesa: 45
+Influenza: 50
+Terre: 55
+Legge: 30
+Popolazione: 35
+Potere: 55
+Ricchezza: 40
+Possedimenti: Lancia del Sole, castello, 40; i Giardini dell'Acqua, sala, 20; i passi delle Montagne Rosse, dominio, 15
+Membri: da definire con l'epoca del gioco
+
+[b]Storia[/b]
+I Martell unirono Dorne quando la principessa Nymeria, arrivata dal fiume Rhoyne con diecimila navi, sposò Mors Martell e insieme sottomisero gli altri signori del deserto. Da allora i sovrani di Dorne si chiamano principi, non re.
+Dorne fu l'unico regno che Aegon non riuscì a conquistare: entrò nei Sette Regni quasi due secoli dopo, con un matrimonio e non con la spada, e conserva leggi e costumi propri.
