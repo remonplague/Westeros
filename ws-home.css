@@ -124,10 +124,11 @@
    Testata piu' bassa con le terre a destra (passandoci sopra cambia la scena),
    una barra con stagione, evento, chi c'e' e i numeri; sotto, le ultime a schede
    e la tagboard affiancate, alla stessa altezza. Poi le sezioni.
+   v13: tutto in una colonna piu' stretta (--ws-col 1200, --ws-in 1120), anche la testata.
    ===================================================================== */
 
 /* ---------- la testata ---------- */
-.ws-hero{--la:var(--gold); position:relative; z-index:1; isolation:isolate; height:clamp(560px, 80vh, 740px); overflow:hidden; background:#070606; color:#efe6d6; text-align:left}
+.ws-hero{--la:var(--gold); position:relative; z-index:1; isolation:isolate; box-sizing:border-box; width:min(var(--ws-col, 1200px), calc(100% - 40px)); height:clamp(540px, 74vh, 660px); margin:0 auto!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.16), 0 40px 80px -30px rgba(0,0,0,.8); overflow:hidden; background:#070606; color:#efe6d6; text-align:left}
 .ws-hero-bg{position:absolute; left:0; right:0; top:-40px; bottom:-120px; z-index:-5; background:#0a0909; will-change:transform}
 .ws-hero-bg i{position:absolute; inset:0; background:#0a0909 center 42% / cover no-repeat; opacity:0; filter:brightness(.72) saturate(.92) contrast(1.06); transition:opacity 1s ease}
 .ws-hero-bg i.on{opacity:1}
@@ -149,13 +150,13 @@
 @keyframes ws-flap{to{transform:scaleY(-.45)}}
 @keyframes ws-bob{to{transform:translateY(-14px)}}
 @keyframes ws-fly{0%{transform:translate3d(0,0,0); opacity:0} 3%{opacity:.85} 42%{opacity:.85} 46%{transform:translate3d(calc(100vw + 180px), -90px, 0); opacity:0} 100%{transform:translate3d(calc(100vw + 180px), -90px, 0); opacity:0}}
-.ws-hero-frame{position:absolute; z-index:-1; left:max(20px, calc(50% - 730px)); right:max(20px, calc(50% - 730px)); top:86px; bottom:96px; pointer-events:none}
+.ws-hero-frame{position:absolute; z-index:-1; left:16px; right:16px; top:86px; bottom:96px; pointer-events:none}
 .ws-hero-frame::before{content:''; position:absolute; inset:20px; border:1px solid rgba(var(--acc-rgb),.12)}
 
 /* ForumFree centra ogni div (margin:0 auto): qui no */
 :is(.ws-hero, .ws-live) div{margin-left:0; margin-right:0}
 
-.ws-hero-in{position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(320px, 500px); gap:48px; align-items:center; box-sizing:border-box; width:min(1380px, calc(100% - 120px)); height:100%; margin:0 auto!important; padding:104px 0 112px}
+.ws-hero-in{position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(300px, 500px); gap:36px; align-items:center; box-sizing:border-box; width:min(var(--ws-in, 1120px), calc(100% - 80px)); height:100%; margin:0 auto!important; padding:96px 0 104px}
 .ws-hero-left{position:relative; display:grid; align-items:center; min-height:300px}
 .ws-hero-id, .ws-hero-cap{grid-area:1 / 1; transition:opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1)}
 .ws-hero.is-land .ws-hero-id{opacity:0; transform:translateX(-18px); pointer-events:none}
@@ -193,7 +194,7 @@ html.ws-hero-notitle .ws-hero-kick, html.ws-hero-notitle .ws-hero-title, html.ws
 .ws-lands-wait{display:block; padding:30px 0; font:italic 400 16px var(--f-display); color:#a99c86}
 .ws-land{--la:var(--gold); position:relative; display:grid; grid-template-columns:24px minmax(0, 1fr) auto; align-items:center; gap:6px; min-width:0; padding:8px 8px 8px 6px; border-bottom:1px solid rgba(var(--acc-rgb),.08); color:#ddd1bb!important; text-decoration:none!important; transition:background .25s, color .25s, padding .25s}
 .ws-land i{font:500 13px/1 var(--f-goth); font-style:normal; color:var(--la); opacity:.75; text-align:center}
-.ws-land b{overflow:hidden; font:500 16px/1.2 var(--f-display); white-space:nowrap; text-overflow:ellipsis}
+.ws-land b{overflow:hidden; font:500 15.5px/1.2 var(--f-display); white-space:nowrap; text-overflow:ellipsis}
 .ws-land em:empty{display:none}
 .ws-land em{min-width:20px; padding:3px 6px; border-radius:20px; background:rgba(var(--acc-rgb),.1); font:600 10px/1 var(--f-sc); font-style:normal; color:#a99c86; text-align:center}
 .ws-land::before{content:''; position:absolute; left:0; top:20%; bottom:20%; width:2px; background:var(--la); transform:scaleY(0); transition:transform .3s}
@@ -202,8 +203,8 @@ html.ws-hero-notitle .ws-hero-kick, html.ws-hero-notitle .ws-hero-title, html.ws
 .ws-land.is-new em{background:var(--wax2); color:#fff1e4}
 
 /* la barra in fondo alla testata */
-.ws-hero-bar{position:absolute; left:0; right:0; bottom:0; z-index:2; display:grid; grid-template-columns:1.25fr 1fr 1fr 1.1fr; box-sizing:border-box; width:min(1380px, calc(100% - 120px)); margin:0 auto!important; border-top:1px solid rgba(var(--acc-rgb),.25)}
-.ws-hb{position:relative; display:flex; flex-direction:column; justify-content:center; min-width:0; height:84px; padding:0 22px; color:inherit!important; text-decoration:none!important}
+.ws-hero-bar{position:absolute; left:0; right:0; bottom:0; z-index:2; display:grid; grid-template-columns:1.25fr 1fr 1fr 1.1fr; box-sizing:border-box; width:min(var(--ws-in, 1120px), calc(100% - 80px)); margin:0 auto!important; border-top:1px solid rgba(var(--acc-rgb),.25)}
+.ws-hb{position:relative; display:flex; flex-direction:column; justify-content:center; min-width:0; height:84px; padding:0 18px; color:inherit!important; text-decoration:none!important}
 .ws-hb+.ws-hb::before{content:''; position:absolute; left:0; top:22px; bottom:22px; width:1px; background:rgba(var(--acc-rgb),.18)}
 .ws-hb:first-child{padding-left:0}
 .ws-hb>span{margin:0 0 7px; font:600 9.5px/1 var(--f-sc); letter-spacing:.38em; color:var(--gold-text)}
@@ -239,11 +240,11 @@ html.ws-hero-notitle .ws-hero-kick, html.ws-hero-notitle .ws-hero-title, html.ws
 .ws-panel::before{content:''; position:absolute; inset:9px; z-index:2; pointer-events:none; background:linear-gradient(135deg, var(--gold-hi), var(--gold) 50%, var(--gold-lo)); opacity:.6; -webkit-mask:var(--m-tl) top left / 30px no-repeat, var(--m-tr) top right / 30px no-repeat, var(--m-bl) bottom left / 30px no-repeat, var(--m-br) bottom right / 30px no-repeat; mask:var(--m-tl) top left / 30px no-repeat, var(--m-tr) top right / 30px no-repeat, var(--m-bl) bottom left / 30px no-repeat, var(--m-br) bottom right / 30px no-repeat}
 html.wg-light .ws-panel{background:#f7f0e2; box-shadow:inset 0 0 0 6px #f7f0e2, inset 0 0 0 7px rgba(var(--acc-rgb),.2), 0 30px 60px -36px rgba(70,50,25,.45)}
 
-.ws-tabs-nav{display:flex; flex:none; gap:4px; margin:0 26px!important; border-bottom:1px solid rgba(var(--acc-rgb),.16)}
-.ws-tabs-nav button{position:relative; display:inline-flex; align-items:center; gap:8px; margin:0; padding:24px 12px 16px; border:0; background:none; font:600 11px/1 var(--f-sc); letter-spacing:.24em; text-transform:lowercase; color:var(--muted); cursor:pointer; transition:color .25s}
+.ws-tabs-nav{display:flex; flex:none; gap:2px; margin:0 22px!important; border-bottom:1px solid rgba(var(--acc-rgb),.16)}
+.ws-tabs-nav button{position:relative; display:inline-flex; align-items:center; gap:8px; margin:0; padding:24px 10px 16px; border:0; background:none; font:600 11px/1 var(--f-sc); letter-spacing:.18em; white-space:nowrap; text-transform:lowercase; color:var(--muted); cursor:pointer; transition:color .25s}
 .ws-tabs-nav button:hover{color:var(--text-strong)}
 .ws-tabs-nav button.is-on{color:var(--gold-text)}
-.ws-tabs-nav button::after{content:''; position:absolute; left:12px; right:12px; bottom:-1px; height:2px; background:var(--wax2); transform:scaleX(0); transition:transform .3s}
+.ws-tabs-nav button::after{content:''; position:absolute; left:10px; right:10px; bottom:-1px; height:2px; background:var(--wax2); transform:scaleX(0); transition:transform .3s}
 .ws-tabs-nav button.is-on::after{transform:none}
 .ws-tabs-nav button em{min-width:18px; padding:3px 5px; border-radius:20px; background:rgba(var(--acc-rgb),.12); font:600 9.5px/1 var(--f-sc); font-style:normal; letter-spacing:0; color:var(--muted); text-align:center}
 .ws-tabs-nav button.is-on em{background:var(--wax2); color:#fff1e4}
@@ -349,6 +350,10 @@ html.wg-light .ws-tag-box .tag form{background:rgba(143,106,42,.06)}
  .ws-tabs-nav{overflow-x:auto; margin:0 14px!important}
  .ws-tabs-nav button{padding:20px 8px 14px; letter-spacing:.16em}
  .ws-tab{padding:8px 14px 14px}
+}
+
+@media screen and (max-width: 700px){
+ .ws-hero{width:100%; box-shadow:none}
 }
 
 @media screen and (max-width: 560px){

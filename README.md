@@ -130,3 +130,7 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   casate" tutte le casate in schede, filtrabili per regione. Nelle sezioni di gioco, in testa, la
   panoramica della regione: Geografia, Storia, Casate (dal Registro) e I numeri (personaggi, giocate,
   risposte, risorse sommate). Testi delle regioni in src/regions.js, codice in src/v12.js e src/v12.css.
+- **v13 "Compatto"**: tutto il sito in una colonna piu' stretta. La testata della homepage e le fasce
+  delle sezioni e dei topic diventano riquadri larghi 1200px (ai lati si vede il fondo), il contenuto sta in
+  1120px allineato alla testata, e i link della barra in alto restano dentro la stessa colonna. Sui telefoni
+  (fino a 700px) testata e fasce tornano da bordo a bordo. Le due misure sono --ws-col e --ws-in in src/v13.css.
