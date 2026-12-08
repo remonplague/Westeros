@@ -1,26 +1,30 @@
 /* =====================================================================
    CRONACHE v13 - "Compatto": tutto il sito in una colonna piu' stretta
    La testata e le fasce delle sezioni diventano riquadri larghi --ws-col
-   (si vede il fondo ai lati); il contenuto sta in --ws-in, allineato alla
-   testata; la barra in alto tiene i link dentro la stessa colonna.
+   (si vede il fondo ai lati); il contenuto sta in --ws-in. v14: le due misure
+   coincidono, cosi' i bordi della testata e del forum sono sulla stessa linea;
+   i link della barra in alto partono dove parte il testo della testata.
    Per allargare o stringere basta cambiare le due misure qui sotto.
    ===================================================================== */
 
-:root{--ws-col:1200px; --ws-in:1120px}
+:root{--ws-col:1120px; --ws-in:1120px}
 
 /* ---------- la colonna ---------- */
 html body .container{max-width:var(--ws-in)!important}
 .tabs.top, .tabs.bottom{max-width:var(--ws-in)}
 
+/* homepage: i quadri delle categorie arrivano fino ai bordi, come la testata */
+html body#board .board>li.skin_tbl .big_list{padding-left:0!important; padding-right:0!important}
+
 /* ---------- le fasce delle sezioni e dei topic: riquadri come la testata ---------- */
-.ws-band{box-sizing:border-box; width:min(var(--ws-col), calc(100% - 40px)); margin-left:auto!important; margin-right:auto!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.16), 0 40px 80px -30px rgba(0,0,0,.8)}
-.ws-band-in{width:min(var(--ws-in), calc(100% - 80px))}
+.ws-band{box-sizing:border-box; width:min(var(--ws-col), calc(100% - 32px)); margin-left:auto!important; margin-right:auto!important; box-shadow:0 0 0 1px rgba(var(--acc-rgb),.16), 0 40px 80px -30px rgba(0,0,0,.8)}
+.ws-band-in{width:calc(100% - 80px)}
 .ws-band-frame{left:16px!important; right:16px!important}
 html.wg-light .ws-band{box-shadow:0 0 0 1px rgba(var(--acc-rgb),.3), 0 30px 60px -30px rgba(70,50,25,.35)}
 
 /* ---------- la barra in alto: i link dentro la colonna (il motore usa body.wg-has-rail.wg-bar-boxed, serve piu' peso) ---------- */
 @media screen and (min-width: 861px){
- html:root body .wg-topbar.wg-topbar.wg-topbar{padding:0 max(30px, calc((100% - var(--ws-col)) / 2 + 22px))!important}
+ html:root body .wg-topbar.wg-topbar.wg-topbar{padding:0 max(30px, calc((100% - var(--ws-col)) / 2 + 40px))!important}
 }
 
 /* ---------- piccoli schermi: di nuovo da bordo a bordo ---------- */
