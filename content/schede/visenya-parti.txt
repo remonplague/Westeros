@@ -1,0 +1,36 @@
+Archetipo: Erede
+Principi: Dovere / Libertà
+Bilancia: 1 Dovere
+Rango: 4
+Monete: 2
+Forziere: 25
+Tensione: 2
+Cicatrici: nessuna
+Ferite: nessuna
+Armatura: nessuna
+Conforto: La famiglia, il fratello minore Daeron, l'unico che non le chiede niente
+Doti: Il nome apre le porte
+Doni: Cavalcadraghi (Vhaelar), Sogni di drago
+Esperienza: 0
+@@@
+[b]Azioni[/b]
+Osservare: 0
+Studiare: 1
+Cacciare: 0
+Tramare: 0
+Combattere: 0
+Tirare: 0
+Cavalcare: 2
+Muoversi: 0
+Persuadere: 1
+Ingannare: 0
+Comandare: 2
+Frequentare: 1
+
+[b]Il drago[/b]
+Vhaelar è un drago adulto, dalle scaglie color osso venate d'argento e le ali grigie come cenere fredda. Si è legato a Visenya quando lei aveva tredici anni, nella Fossa del Drago, e da allora non ha accettato nessun altro sulla schiena. Obbedisce agli ordini in alto valyriano, quando ne ha voglia.
+Fardello: quando un tiro che coinvolge Vhaelar fa 1-3, il drago agisce da sé. Ogni volta che combatte, la casata Targaryen prende 2 Inimicizie.
+
+[b]I sogni[/b]
+Da quando Vhaelar l'ha scelta, Visenya sogna. Fuoco sull'acqua, una corona spezzata in tre, un inverno senza neve. Non ne ha mai parlato con nessuno, tranne che con il suo maestro, che le ha consigliato di tacere.
+Fardello: ogni sogno costa 2 Tensione, e chi la sente parlarne la crede folle o pericolosa.
