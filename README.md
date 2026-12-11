@@ -1,8 +1,10 @@
 # Westeros
 
 Skin e script del forum **Cronache dei Sette Regni** (cdsrgdr.forumfree.it, prima tentativiwesteros), un GDR play by forum
-nei Sette Regni, con storia e personaggi originali. Sistema di gioco: *A Song of Ice and Fire
-Roleplaying* (Green Ronin), in una versione semplificata.
+nei Sette Regni, con storia e personaggi originali. Sistema di gioco: un Forged in the Dark fatto in casa
+(dalla v16; prima *A Song of Ice and Fire Roleplaying* di Green Ronin, semplificato). Il sistema si basa su
+*Blades in the Dark* (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper,
+e usato con la licenza Creative Commons Attribution 3.0 Unported.
 
 ## File
 
