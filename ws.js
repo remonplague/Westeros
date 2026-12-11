@@ -61,16 +61,14 @@ var WG_CONFIG = {
     wsPhoto("1725793407549-2db8bb5781d9", 1800),
     wsPhoto("1664997433963-138774f8dacc", 1800),
   ],
-  nav: [
-    { label: "Manuale", href: "/?f=65112848", icon: "book" },
-    { label: "Corvi", href: "/?f=65123238", icon: "raven" },
-  ],
+  /* la barra in alto resta pulita: le sezioni stanno nella barra laterale */
+  nav: [],
   railLogo: "",
   rail: [
     { group: "Cronache" },
     { label: "Home", href: "/", icon: "home" },
     { label: "Manuale", href: "/?f=65112848", icon: "book" },
-    { label: "Corvi", href: "/?f=65123238", icon: "raven" },
+    { label: "Corvi e trame", href: "/?f=65123238", icon: "mask" },
     { group: "La Cittadella" },
     { label: "Personaggi", href: "/?act=Members", icon: "users" },
     { label: "Schede in revisione", href: "/?f=65112853", icon: "pen" },
@@ -78,14 +76,31 @@ var WG_CONFIG = {
     { label: "Casate", href: "/?f=65112854", icon: "shield" },
     { group: "Archivi" },
     { label: "Giocate concluse", href: "/?f=65123243", icon: "archive" },
-    { label: "Bacheca", href: "/?f=65112850", icon: "bell" },
+    { label: "Bacheca", href: "/?f=65112850", icon: "banner" },
   ],
+  /* icone (tratto sottile, 24x24): quelle con lo stesso nome del motore lo sostituiscono ovunque, barra in alto compresa */
   icons: {
+    home: "M4 21V9.5l1.5-1V5H8v2h2V5h4v2h2V5h2.5v3.5l1.5 1V21M3 21h18M10 21v-4.5a2 2 0 0 1 4 0V21M7.5 12.5h1M15.5 12.5h1",
+    book: "M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M19 8.5h2v4h-2M12 6.5v7M9.5 9h5",
+    users: "M5.5 21v-6.5C5.5 9 8.4 5 12 5s6.5 4 6.5 9.5V21zM5.5 14h13M12 14v7M8.5 17.5h1.5M14 17.5h1.5M12 5V2.5M10.5 3.5h3",
+    user: "M6 21v-1.5a6 6 0 0 1 12 0V21M12 13.5c2.2 0 4-1.8 4-4V7l-4-3.5L8 7v2.5c0 2.2 1.8 4 4 4zM8 7.5h8",
+    scroll: "M7 3h11a2 2 0 0 1 2 2v12M7 3a2 2 0 0 0-2 2v13a3 3 0 0 0 3 3h10a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-2 2M7 3a2 2 0 0 1 2 2v1H5M11 8.5h5M11 12h5",
+    chat: "M3 6.5h18v11H3zM3 6.5l9 6 9-6M9.8 15.4a2.2 2.2 0 1 0 4.4 0 2.2 2.2 0 1 0-4.4 0",
+    mail: "M3 6.5h18v11H3zM3 6.5l9 6 9-6M9.8 15.4a2.2 2.2 0 1 0 4.4 0 2.2 2.2 0 1 0-4.4 0",
+    bell: "M12 3v1.5M7 16.5 8 10a4 4 0 0 1 8 0l1 6.5zM5 16.5h14M10.5 19.5a1.5 1.5 0 0 0 3 0",
+    crown: "M3 18.5h18M4 18.5 3 8l5 4.2L12 5l4 7.2L21 8l-1 10.5M12 5V3.5M7.5 21h9",
+    star: "M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z",
+    archive: "M3.5 10a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v1h-17zM3.5 11h17v9h-17zM12 9v5M10.5 14h3",
+    pen: "M20 3.5C13 4 8 9 6 16.5L5 21M20 3.5c-.5 6.5-4.5 10.5-11.5 11.5M15 7.5l-5.5 5.5",
+    up: "M12 20V5M7.5 9.5 12 5l4.5 4.5M10 20l2-2 2 2",
+    arrowdown: "M12 4v15M7.5 14.5 12 19l4.5-4.5M10 4l2 2 2-2",
+    search: "M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.5 15.5l5.5 5.5M10.5 7v7M7 10.5h7",
+    help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.6-2.7 2.6M12 17h.01",
+    rss: "M5 3v18M5 4h11l-2.5 4L16 12H5",
     quill: "M20 4C12 4 7 9 5 18l-1 3M20 4c0 7-4 11-11 12M14 9l-5 5",
     castle: "M4 21V9l2-1V5h2v2h2V5h4v2h2V5h2v3l2 1v12M4 21h16M10 21v-5a2 2 0 0 1 4 0v5M8 12h.01M16 12h.01",
     banner: "M6 3v18M6 4h12l-3 4 3 4H6",
     mask: "M4 6c3-1 5-1 8 0 3-1 5-1 8 0v5c0 5-4 9-8 9s-8-4-8-9zM8 11h2M14 11h2M9 16c2 1 4 1 6 0",
-    star: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z",
     moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z",
     flame: "M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z",
     rose: "M12 21v-7M12 14c-4 0-6-3-6-6 2 0 4 1 5 3M12 14c4 0 6-3 6-6-2 0-4 1-5 3M9 6c0-2 1.5-3 3-3s3 1 3 3-1.5 3-3 3-3-1-3-3z",
@@ -100,9 +115,8 @@ var WG_CONFIG = {
     mark: "M6 3h12v18l-6-5-6 5z",
     close: "M6 6l12 12M18 6L6 18",
     down: "M6 9l6 6 6-6",
-    crown: "M3 18h18M4 18L3 7l5 4 4-6 4 6 5-4-1 11",
-    shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
-    raven: "M3 14c3-1 5-3 6-6 1-2 3-3 5-3 2 0 3 1 4 2l3 1-3 1c0 4-2 7-6 8l-2 4-1-3-3 1 1-3c-2 0-3-1-4-2zM15 7h.01",
+    shield: "M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6zM12 3v18M4.2 11.5h15.6",
+    raven: "M2.5 20.5 8 15M8 15c-.6-4.4 1.6-8 5-9.6 1.6-1.6 3.8-2 5.4-1.2L21.5 6l-2.8.9c.6 4.6-1.8 8.8-6.4 10.1M8 15c1.9.6 3.8.8 5.3 1.7M11.5 17l-.8 4.5M14 17l1.2 4.5M16.6 6.2h.01",
   },
   hiddenSections: [],
   stripCategories: [],
@@ -133,9 +147,9 @@ var WG_CONFIG = {
     ["Skin e codice", "Skylark"],
     ["Ispirazione", "The Rains of Castamere (solo come ispirazione)"],
     ["Ambientazione", "Il mondo delle Cronache del Ghiaccio e del Fuoco di George R. R. Martin, con storia e personaggi originali"],
-    ["Sistema di gioco", "A Song of Ice and Fire Roleplaying (Green Ronin), in una versione semplificata"],
-    ["Fotografie", "Unsplash"],
-    ["Caratteri", "Cinzel, Cinzel Decorative, Alegreya, Alegreya Sans e IM Fell English (Google Fonts)"],
+    ["Sistema di gioco", "Forged in the Dark fatto in casa, basato su Blades in the Dark (bladesinthedark.com) di One Seven Design, sviluppato e scritto da John Harper, con licenza Creative Commons Attribution 3.0 Unported"],
+    ["Immagini", "Unsplash e, come segnaposto, concept art di Game of Thrones dello studio Karakter"],
+    ["Caratteri", "Playfair Display, IBM Plex Mono, Source Serif 4, Source Sans 3 e UnifrakturMaguntia (Google Fonts)"],
     ["Piattaforma", "ForumFree"],
   ],
   /* gruppi di sezioni: sottotitolo, iniziale e stemma (porta, catena, spade, ghiaccio, piume, candele) */
@@ -516,6 +530,75 @@ var WG_CONFIG = {
       "</dl></div>"
     );
   }
+  /* la pagina della scheda: il cruscotto del personaggio in gioco */
+  var ATTR_SUB = { piuma: "mente e astuzia", ferro: "armi e corpo", gemma: "corte e parola" };
+  function sheetSys(c) {
+    if (!hasSystem(c)) return "";
+    var D = derived(c),
+      P = principles(c),
+      bv = balVal(c),
+      rk = !isNaN(D.rango) ? Math.max(0, Math.min(4, D.rango)) : NaN,
+      sc = listOf(c.cicatrici),
+      fe = listOf(c.ferite),
+      dn = listOf(c.doni),
+      dt = listOf(c.doti),
+      xp = !isNaN(D.esperienza) ? D.esperienza : 0,
+      k = function (t) {
+        return '<span class="ws-k">' + h(t) + "</span>";
+      };
+    if (isNaN(bv)) bv = 0;
+    var top =
+      '<div class="ws-sy-top">' +
+      '<div class="ws-sy-cell ws-sy-arch">' + k("Archetipo") + "<b>" + h(c.archetipo || "—") + "</b>" + (P ? "<small>" + h(P[0]) + " &middot; " + h(P[1]) + "</small>" : "") + "</div>" +
+      '<div class="ws-sy-cell ws-sy-rank">' + k("Rango") + "<b>" + (isNaN(rk) ? "—" : rk) + "</b><small>" + h(rankName(rk) || "") + "</small>" + (isNaN(rk) ? "" : pips(rk, 4, "ws-pips is-rank")) + "</div>" +
+      '<div class="ws-sy-cell ws-sy-bal">' + k("La Bilancia") + balance(c, true) + "<small>" + (P ? (bv === 0 ? "in equilibrio" : Math.abs(bv) + " verso " + h(bv < 0 ? P[0] : P[1])) : "") + "</small></div>" +
+      "</div>";
+    var attrs =
+      '<div class="ws-sy-attrs">' +
+      ATTRS.map(function (A) {
+        var v = attrVal(c, A);
+        return (
+          '<div class="ws-sy-a is-' + A.k + '"><header><div><b>' + h(A.name) + "</b><span>" + h(ATTR_SUB[A.k] || "") + "</span></div><em>" + v + "</em></header>" +
+          A.acts
+            .map(function (x) {
+              var r = rank(c, x[0]);
+              return '<div class="ws-sy-act' + (r ? "" : " is-zero") + '"><span>' + h(x[1]) + "</span>" + pips(r, 4) + "</div>";
+            })
+            .join("") +
+          "</div>"
+        );
+      }).join("") +
+      "</div>";
+    var scars = "";
+    for (var i = 0; i < 4; i++) scars += "<i" + (sc[i] ? ' class="on" title="' + h(sc[i]) + '"' : "") + "></i>";
+    var state =
+      '<div class="ws-sy-state">' +
+      '<div class="ws-sy-cell ws-sy-ten">' + k("Tensione") + pips(D.tensione, 9, "ws-pips is-stress") + "<em>" + D.tensione + "<small>/9</small></em></div>" +
+      '<div class="ws-sy-cell">' + k("Cicatrici") + '<span class="ws-sy-scars">' + scars + "</span><b>" + h(sc.join(" · ") || "nessuna") + "</b></div>" +
+      '<div class="ws-sy-cell">' + k("Ferite") + "<b>" + h(fe.join(" · ") || "nessuna") + "</b></div>" +
+      '<div class="ws-sy-cell">' + k("Armatura") + "<b>" + h(c.armatura || "nessuna") + "</b></div>" +
+      "</div>";
+    var gifts = dn.length || dt.length
+      ? '<div class="ws-sy-gifts">' +
+        dn.map(function (g) {
+          return '<div class="ws-sy-gift is-blood">' + k("Dono del sangue") + "<b>" + h(g) + "</b></div>";
+        }).join("") +
+        dt.map(function (g) {
+          return '<div class="ws-sy-gift">' + k("Dote") + "<b>" + h(g) + "</b></div>";
+        }).join("") +
+        "</div>"
+      : "";
+    var coins = isNaN(D.monete) ? "" : pips(Math.max(0, Math.min(4, D.monete)), 4, "ws-pips is-coin");
+    var chest = isNaN(D.forziere) ? 0 : Math.max(0, Math.min(40, D.forziere));
+    var res =
+      '<div class="ws-sy-res">' +
+      '<div class="ws-sy-cell">' + k("Monete") + coins + "<em>" + (isNaN(D.monete) ? "—" : D.monete) + "<small>/4</small></em></div>" +
+      '<div class="ws-sy-cell">' + k("Forziere") + '<span class="ws-sy-bar"><i style="width:' + (chest / 40) * 100 + '%"></i></span><em>' + chest + "<small>/40</small></em></div>" +
+      '<div class="ws-sy-cell">' + k("Esperienza") + '<span class="ws-sy-bar is-xp"><i style="width:' + Math.min(100, (xp % 5) * 20) + '%"></i></span><em>' + xp + "<small> px</small></em></div>" +
+      (c.conforto ? '<div class="ws-sy-cell is-wide">' + k("Conforto") + "<b>" + h(c.conforto) + "</b></div>" : "") +
+      "</div>";
+    return '<div class="ws-sy">' + top + attrs + state + gifts + res + "</div>";
+  }
   function fatigue() {
     return "";
   }
@@ -600,6 +683,7 @@ var WG_CONFIG = {
     balVal: balVal,
     statTiles: statTiles,
     abilities: abilities,
+    sheetSys: sheetSys,
     derived: derived,
     hasSystem: hasSystem,
     rank: rank,
@@ -1979,6 +2063,11 @@ var WG_CONFIG = {
         "Temperamento</span><p>" +
         esc(c.atteggiamento || "-") +
         "</p></div></div></div></div>";
+      if (AL.hasSystem && AL.hasSystem(AB))
+        h +=
+          '<section class="ws-sys2"><header class="ws-sys2-h"><span class="ws-k">Il personaggio in gioco</span><h3>Sistema</h3><p>Azioni da 0 a 4: il valore di un attributo \u00e8 il numero delle sue azioni con almeno un punto (capitolo IV del manuale).</p></header>' +
+          AL.sheetSys(AB) +
+          "</section>";
       var T = [
         ["aspetto", "Aspetto", "eye"],
         ["carattere", "Carattere", "heart"],
@@ -2024,13 +2113,7 @@ var WG_CONFIG = {
       var dn = secOf(S, /^benefici|^qualita|^pregi/),
         sv = secOf(S, /^svantaggi|^difetti|^inconvenienti/),
         cn = secOf(S, /^legami|^connession|^relazioni/);
-      if (AL.hasSystem && AL.hasSystem(AB))
-        h +=
-          '<section class="al3-sh-sec ws-sys"><h3 class="al-box-h">' +
-          ico("spark") +
-          "Il personaggio in gioco</h3>" +
-          AL.abilities(AB) +
-          '<p class="al3-note">Azioni da 0 a 4. Il valore di un attributo \u00e8 il numero delle sue azioni con almeno un punto (capitolo IV del manuale).</p></section>';
+
       /* le parti in piu' della scheda (il drago, i sogni, un giuramento...) */
       S.forEach(function (x) {
         var t = fold(x.title || "");
@@ -4906,8 +4989,8 @@ var WG_CONFIG = {
       s +
       '" height="' +
       s +
-      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
-      (ICONS[name] || (C.icons || {})[name] || ICONS.home) +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+      ((C.icons || {})[name] || ICONS[name] || ICONS.home) +
       '"/></svg>'
     );
   }
@@ -10806,6 +10889,524 @@ window.WS_REGIONS = {
       boot(window.WG);
     });
   [800, 2000].forEach(function (ms) {
+    setTimeout(function () {
+      boot(window.WG);
+    }, ms);
+  });
+})();
+
+/* ===== CRONACHE v17 - barra fissa con il ritratto, la Corveria, la Cittadella come schedario, testata a tutto schermo ===== */
+(function () {
+  var d = document,
+    html = d.documentElement,
+    C = window.WG_CONFIG || {},
+    I = C.icons || {};
+  function one(s, r) {
+    return (r || d).querySelector(s);
+  }
+  function all(s, r) {
+    return [].slice.call((r || d).querySelectorAll(s));
+  }
+  function esc(x) {
+    return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) {
+      return "&#" + c.charCodeAt(0) + ";";
+    });
+  }
+  function safe(fn) {
+    try {
+      fn();
+    } catch (e) {
+      if (window.console) console.warn("[ws v17]", e);
+    }
+  }
+  function ico(p, sw, sz) {
+    var s = sz || 18;
+    return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>';
+  }
+  function bg(u) {
+    return /^https?:/.test(u || "") ? " style=\"background-image:url('" + esc(String(u).replace(/'/g, "%27")) + "')\"" : "";
+  }
+  var ARROW = '<svg class="ws-arr" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var FRAMED = false;
+  try {
+    FRAMED = window.self !== window.top;
+  } catch (e) {
+    FRAMED = true;
+  }
+
+  /* ---------- dentro la Corveria: la homepage mostra solo i corvi (la tagboard) ---------- */
+  var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  function letters() {
+    var ol = d.getElementById("tagObject");
+    if (!ol) return;
+    var last = "";
+    all("li.wg-tm", ol).forEach(function (li) {
+      var w = one(".when", li);
+      if (w && !w.getAttribute("data-full")) {
+        var full = w.textContent.trim();
+        w.setAttribute("data-full", full);
+        w.setAttribute("title", full);
+        var tm = full.match(/(\d{1,2}[:.]\d{2})\s*$/);
+        if (tm) w.textContent = tm[1];
+        var dm = full.match(/^(\d{1,2})\/(\d{1,2})(?:\/\d+)?\s/);
+        li.setAttribute("data-dayk", dm ? dm[1] + " " + (MESI[+dm[2] - 1] || dm[2]) : "oggi");
+      }
+      var day = li.getAttribute("data-dayk") || "",
+        lab = one(".ws-dayl", li),
+        first = !!day && day !== last;
+      li.classList.toggle("ws-day1", first);
+      if (first) {
+        if (!lab) {
+          lab = d.createElement("span");
+          lab.className = "ws-dayl";
+          li.insertBefore(lab, li.firstChild);
+        }
+        lab.textContent = day;
+      } else if (lab) lab.remove();
+      last = day;
+    });
+  }
+  if (FRAMED && /[?&]ws=corvi(&|$)/.test(location.search)) {
+    html.classList.add("ws-fr-corvi");
+    var tries = 0;
+    var lift = function () {
+      var box = one(".ws-tag-box[data-on]"),
+        tag = box ? one(".tag", box) : tries > 40 ? one("div.tag") : null;
+      if (!tag || !d.body) {
+        if (tries++ < 120) setTimeout(lift, 150);
+        return;
+      }
+      var root = one(".ws-corvi-root");
+      if (!root) {
+        root = d.createElement("div");
+        root.className = "ws-corvi-root";
+        d.body.insertBefore(root, d.body.firstChild);
+      }
+      root.appendChild(box || tag);
+      var ta = one("textarea, input[type=text]", root);
+      if (ta) ta.setAttribute("placeholder", "Scrivi il messaggio da legare alla zampa…");
+      var sb = one("input[type=submit], button[type=submit]", root);
+      if (sb) {
+        if (sb.tagName === "INPUT") sb.value = "Manda il corvo";
+        else sb.textContent = "Manda il corvo";
+      }
+      html.classList.add("ws-fr-ok");
+      letters();
+      setTimeout(letters, 700);
+      var ol = d.getElementById("tagObject");
+      if (ol && window.MutationObserver)
+        new MutationObserver(function () {
+          letters();
+        }).observe(ol, { childList: true });
+    };
+    if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", lift);
+    else lift();
+    d.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        var h = a.getAttribute("href") || "";
+        if (!h || h.charAt(0) === "#" || /^javascript:/i.test(h)) return;
+        a.target = "_top";
+      },
+      true,
+    );
+  }
+
+  /* ---------- la Corveria: la finestra dei corvi, da ogni pagina ---------- */
+  var box = null;
+  function corveria() {
+    if (box) {
+      box.classList.toggle("is-on", !box.classList.contains("is-on"));
+      return;
+    }
+    box = d.createElement("div");
+    box.className = "ws-cv-wrap";
+    box.innerHTML =
+      '<div class="ws-cv-bg" data-x="1"></div>' +
+      '<div class="ws-cv" role="dialog" aria-label="La Corveria">' +
+      '<span class="ws-cv-rod" aria-hidden="true"></span>' +
+      '<header class="ws-cv-h"><span class="ws-cv-av" aria-hidden="true">' +
+      ico(I.raven || "", 1.5, 22) +
+      '</span><div><b>La Corveria</b><small>i corvi della Cittadella &middot; per tutto il regno</small></div><button type="button" class="ws-cv-x" data-x="1" aria-label="Chiudi">&times;</button></header>' +
+      '<p class="ws-cv-warn">Un corvo, un messaggio. Le ali si stancano: scrivi breve.</p>' +
+      '<div class="ws-cv-scr"><iframe title="La Corveria" src="/?ws=corvi"></iframe><div class="ws-cv-load"><i></i>I corvi tornano alla torre&hellip;</div></div>' +
+      '<span class="ws-cv-rod is-b" aria-hidden="true"></span></div>';
+    d.body.appendChild(box);
+    var fr = one("iframe", box);
+    fr.addEventListener("load", function () {
+      var n = 0;
+      (function ok() {
+        var ready = false;
+        try {
+          var dd = fr.contentDocument;
+          ready = dd.documentElement.classList.contains("ws-fr-ok");
+          /* in prova: il codice nuovo entra anche nella finestra */
+          var dev = sessionStorage.getItem("wsdev-dev-runner.js");
+          if (dev && !fr.getAttribute("data-dev") && !ready && n > 6) {
+            fr.setAttribute("data-dev", "1");
+            fr.contentWindow.eval(dev);
+          }
+        } catch (e) {
+          ready = true;
+        }
+        if (ready || n++ > 60) box.classList.add("is-ready");
+        else setTimeout(ok, 150);
+      })();
+    });
+    box.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("[data-x]")) box.classList.remove("is-on");
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && box) box.classList.remove("is-on");
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        box.classList.add("is-on");
+      });
+    });
+  }
+  window.wsCorveria = corveria;
+
+  /* ---------- la barra laterale: fissa, il ritratto in cima, su / tema / giu' in fondo ---------- */
+  var tip = null;
+  function rail(W) {
+    var r = one("nav.wg-rail");
+    if (!r) return;
+    if (!r.getAttribute("data-ws17")) {
+      r.setAttribute("data-ws17", "1");
+      var foot = one(".wg-rail-foot", r),
+        th = foot && one(".wg-theme-btn", foot),
+        up = foot && one(".wg-up-btn", foot);
+      if (foot && th && up) {
+        var ic = one(".wg-rail-ico", up);
+        if (ic) ic.innerHTML = ico(I.up || "M12 19V5M6 11l6-6 6 6");
+        foot.insertBefore(up, th);
+        var dn = d.createElement("button");
+        dn.type = "button";
+        dn.className = "wg-rail-item ws-down-btn";
+        dn.setAttribute("title", "Vai in fondo");
+        dn.innerHTML = '<span class="wg-rail-ico">' + ico(I.arrowdown || "M12 5v14M6 13l6 6 6-6") + '</span><span class="wg-rail-label">Vai in fondo</span>';
+        foot.appendChild(dn);
+        dn.addEventListener("click", function () {
+          window.scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" });
+        });
+      }
+      var list = one(".wg-rail-list", r);
+      if (list && !one(".ws-corvi-btn", list)) {
+        var g = d.createElement("span");
+        g.className = "wg-rail-group";
+        g.textContent = "Strumenti";
+        list.appendChild(g);
+        var b = d.createElement("button");
+        b.type = "button";
+        b.className = "wg-rail-item ws-corvi-btn";
+        b.setAttribute("title", "La Corveria");
+        b.innerHTML = '<span class="wg-rail-ico">' + ico(I.raven || "", 1.6) + '</span><span class="wg-rail-label">La Corveria</span>';
+        b.addEventListener("click", function (e) {
+          e.preventDefault();
+          corveria();
+        });
+        list.appendChild(b);
+      }
+      /* il nome di ogni voce al passaggio, accanto alla barra */
+      r.addEventListener("mouseover", function (e) {
+        var a = e.target.closest ? e.target.closest(".wg-rail-item, .ws-who") : null;
+        if (!a) return;
+        var t = a.getAttribute("data-t") || a.getAttribute("title") || ((one(".wg-rail-label", a) || {}).textContent || "");
+        if (a.getAttribute("title")) {
+          a.setAttribute("data-t", a.getAttribute("title"));
+          a.removeAttribute("title");
+        }
+        if (!t) return;
+        tip = tip || d.body.appendChild(d.createElement("span"));
+        tip.className = "ws-tip";
+        tip.textContent = t;
+        var rc = a.getBoundingClientRect();
+        tip.style.left = rc.right + 12 + "px";
+        tip.style.top = rc.top + rc.height / 2 - 13 + "px";
+        tip.hidden = false;
+      });
+      r.addEventListener("mouseout", function () {
+        if (tip) tip.hidden = true;
+      });
+    }
+    who(W, r);
+  }
+  /* in cima alla barra: il ritratto del tuo personaggio (apre il pannello), non la lettera del forum */
+  function who(W, r) {
+    var crest = one(".wg-rail-crest", r);
+    if (!crest) return;
+    if (d.body.classList.contains("guest")) {
+      crest.classList.add("ws-gone");
+      return;
+    }
+    if (!W || !W.myId || !W.myId()) return;
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "ws-who";
+    b.setAttribute("title", "Il mio personaggio");
+    b.innerHTML = '<span class="ws-who-pic"><i>' + ico(I.user || "", 1.6, 20) + "</i></span>";
+    crest.parentNode.replaceChild(b, crest);
+    b.addEventListener("click", function () {
+      var t = one("#al-side-tab");
+      if (t) t.click();
+    });
+    if (W.getChar)
+      W.getChar(W.myId()).then(function (c) {
+        if (!c) return;
+        var pic = one(".ws-who-pic", b);
+        if (c.ritratto && /^https?:/.test(c.ritratto)) pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+        else if (c.nome) pic.innerHTML = "<b>" + esc(c.nome.charAt(0)) + "</b>";
+        if (c.nome) b.setAttribute(b.getAttribute("data-t") ? "data-t" : "title", c.nome + " · il mio personaggio");
+      });
+  }
+
+  /* ---------- la testata della homepage: tutto lo schermo, "scorri" scende al forum ---------- */
+  function hero() {
+    var h = one(".ws-hero");
+    if (!h || h.getAttribute("data-ws17")) return;
+    h.setAttribute("data-ws17", "1");
+    var b = one(".ws-scroll", h);
+    if (!b) {
+      b = d.createElement("button");
+      b.type = "button";
+      b.className = "ws-scroll";
+      b.innerHTML = "<span>Scorri</span><i></i>";
+      h.appendChild(b);
+    }
+    b.addEventListener("click", function () {
+      var to = one(".ws-strip") || one(".board");
+      if (to) window.scrollTo({ top: to.getBoundingClientRect().top + window.pageYOffset - 58, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- la Cittadella: il fascicolo a sinistra, chi cammina nei regni a destra ---------- */
+  function num(t) {
+    var m = String(t || "").match(/\d+/);
+    return m ? +m[0] : 0;
+  }
+  function cittadella(W) {
+    var cat = one("#c65112852") || all(".board>li.skin_tbl").filter(function (li) {
+      return /cittadella/i.test((one(".mtitle", li) || {}).textContent || "");
+    })[0];
+    if (!cat || one(".ws-cit", cat)) return;
+    var gl = one(".big_list", cat);
+    if (!gl) return;
+    var cards = all(":scope>li.wg-card", gl);
+    if (!cards.length) return;
+    var info = cards.map(function (li) {
+      var a = one(".wg-card-title a", li),
+        lt = one(".wg-card-bar .wg-last-title a", li) || one(".wg-card-bar .wg-last-title", li);
+      return {
+        id: li.id,
+        t: a ? a.textContent.trim() : "",
+        h: a ? a.getAttribute("href") : "#",
+        n: num((one(".wg-count", li) || {}).textContent),
+        img: (li.style.getPropertyValue("--img") || "").trim(),
+        last: lt
+          ? {
+              t: lt.textContent.trim(),
+              h: lt.getAttribute("href") || "#",
+              who: ((one(".wg-card-bar .wg-last-who a", li) || one(".wg-card-bar .wg-last-who", li) || {}).textContent || "").replace(/^\s*scritto da\s*/i, "").trim(),
+              when: ((one(".wg-card-bar .wg-last-when", li) || {}).textContent || "").trim(),
+            }
+          : null,
+      };
+    });
+    var byId = {};
+    info.forEach(function (x) {
+      byId[x.id] = x;
+    });
+    var first = info[0],
+      revision = byId.f65112853 || {},
+      approved = byId.f65112852 || first,
+      faces = byId.f65112855 || {},
+      sub = ((one(".mtitle", cat) || {}).getAttribute ? one(".mtitle", cat).getAttribute("data-sub") : "") || "";
+    var lastOf = info
+      .filter(function (x) {
+        return x.last;
+      })
+      .sort(function (a, b) {
+        return String(b.last.when).localeCompare(String(a.last.when));
+      })[0];
+    var rows = info
+      .map(function (x, i) {
+        return '<a class="ws-dos-r" href="' + esc(x.h) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span>" + esc(x.t) + "</span><b>" + (x.n || "") + "</b>" + ARROW + "</a>";
+      })
+      .join("");
+    var wrap = d.createElement("div");
+    wrap.className = "ws-cit";
+    wrap.innerHTML =
+      '<div class="ws-dos">' +
+      '<a class="ws-dos-ph" href="' + esc(approved.h) + '"' + (approved.img ? ' style="--img:' + esc(approved.img) + '"' : "") + '><span class="ws-dos-stamp">Archivio<br>dei maestri</span><strong>La Cittadella</strong><em>' + esc(sub || "Personaggi, casate e volti") + "</em></a>" +
+      '<div class="ws-dos-b"><p>Ogni nome che entra nei Sette Regni passa da qui: i maestri leggono, sigillano e archiviano.</p>' +
+      '<div class="ws-dos-rows">' + rows + "</div>" +
+      '<div class="ws-dos-steps"><span class="ws-k">Come si entra nel regno</span><ol>' +
+      '<li><b>Prenota un volto</b><small>nei Prestavolti, prima di tutto il resto</small></li>' +
+      '<li><b>Scrivi la scheda</b><small>in Schede in revisione, dal modello del capitolo XII</small></li>' +
+      '<li><b>Attendi il sigillo</b><small>i maestri la leggono e la approvano</small></li></ol></div>' +
+      (lastOf ? '<div class="ws-dos-f"><span class="ws-k">Ultimo sigillo</span><a href="' + esc(lastOf.last.h) + '"><b>' + esc(lastOf.last.t) + "</b><small>" + esc(lastOf.last.who) + (lastOf.last.when ? " &middot; " + esc(lastOf.last.when) : "") + "</small></a></div>" : "") +
+      "</div></div>" +
+      '<aside class="ws-court" aria-label="Chi cammina nei Sette Regni"><p class="ws-court-wait">I maestri sfogliano i registri&hellip;</p></aside>';
+    gl.classList.add("ws-cit-src");
+    gl.parentNode.insertBefore(wrap, gl.nextSibling);
+    cat.classList.add("ws-cat-cit");
+    court(W, one(".ws-court", wrap), { wait: revision.n || 0, facesHref: faces.h || "/?f=65112855", allHref: approved.h || "/?f=65112852" });
+  }
+  function court(W, aside, o) {
+    var NR = window.NR || {},
+      VILL = NR.VILL || [],
+      RI = NR.RI || {};
+    if (!W || !W.sheetIndex || !W.getChar) return paintCourt(aside, [], o, VILL, RI);
+    W.sheetIndex()
+      .then(function (m) {
+        var mids = Object.keys(m || {})
+          .filter(function (k) {
+            return m[k] && m[k].ok;
+          })
+          .slice(0, 120);
+        return Promise.all(
+          mids.map(function (mid) {
+            return W.getChar(mid).catch(function () {
+              return null;
+            });
+          }),
+        );
+      })
+      .then(function (l) {
+        paintCourt(
+          aside,
+          (l || []).filter(function (c) {
+            return c && c.nome;
+          }),
+          o,
+          VILL,
+          RI,
+        );
+      })
+      .catch(function () {
+        paintCourt(aside, [], o, VILL, RI);
+      });
+  }
+  function paintCourt(aside, l, o, VILL, RI) {
+    var NR = window.NR || {},
+      by = {};
+    l.forEach(function (c) {
+      var v = NR.villageOf ? NR.villageOf(c) : null;
+      if (v && v.k) (by[v.k] = by[v.k] || []).push(c);
+    });
+    var lived = Object.keys(by).length;
+    var heroes = l.filter(function (c) {
+      return c.sheet && c.sheet.fame;
+    });
+    if (!heroes.length) heroes = l.slice(0, 4);
+    var cards = heroes
+      .slice(0, 4)
+      .map(function (c) {
+        var v = (NR.villageOf && NR.villageOf(c)) || {};
+        return (
+          '<a class="ws-face-c" href="' + esc((c.sheet && c.sheet.href) || "#") + '" style="--vc:' + esc(v.c || "") + '"><span class="ws-face-pic"' + bg(c.ritratto) + "><i>" + esc(v.kanji || "") + "</i></span><b>" + esc(c.nome) + "</b><small>" + esc([c.archetipo || c.ruolo, v.name].filter(Boolean).join(" · ")) + "</small></a>"
+        );
+      })
+      .join("");
+    for (var k = Math.min(heroes.length, 4); k < 4; k++) cards += '<span class="ws-face-c is-empty"><span class="ws-face-pic"></span><b>Il prossimo volto</b><small>scelto dai maestri</small></span>';
+    var grid = VILL.map(function (v) {
+      var who = by[v.k] || [],
+        fc = who
+          .slice(0, 3)
+          .map(function (c) {
+            return '<span class="ws-ld-face"' + bg(c.ritratto) + "></span>";
+          })
+          .join("");
+      return (
+        '<a class="ws-ld' + (who.length ? " is-on" : "") + '" href="/?f=' + esc(v.f || "") + '" data-k="' + esc(v.k) + '" style="--vc:' + esc(v.c) + '" title="' + esc(v.land) + (who.length ? "" : " · ancora vuota") + '">' +
+        '<span class="ws-ld-n">' + esc(v.kanji) + "</span>" +
+        (RI[v.k] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + RI[v.k] + "</svg>" : "") +
+        '<span class="ws-ld-g">' + esc(v.name) + "</span>" +
+        (who.length ? '<span class="ws-ld-faces">' + fc + (who.length > 3 ? "<i>+" + (who.length - 3) + "</i>" : "") + '</span><span class="ws-ld-c">' + who.length + "</span>" : "") +
+        "</a>"
+      );
+    }).join("");
+    aside.innerHTML =
+      '<div class="ws-court-h"><span class="ws-k">I registri dei regni</span><h3>Chi cammina a Westeros</h3>' +
+      "<p><b>" + l.length + "</b> " + (l.length === 1 ? "personaggio sigillato" : "personaggi sigillati") + " <i>/</i> <b>" + lived + "</b> " + (lived === 1 ? "terra abitata" : "terre abitate") + " <i>/</i> <b>" + (o.wait || 0) + "</b> in attesa</p></div>" +
+      '<div class="ws-faces-w"><div class="ws-faces-h"><span>I volti della corte</span><i>' + Math.min(heroes.length, 4) + " " + (heroes.length === 1 ? "volto" : "volti") + '</i></div><div class="ws-faces-row">' + cards + "</div></div>" +
+      '<div class="ws-lds">' + grid + "</div>" +
+      '<div class="ws-ld-drawer" hidden></div>' +
+      '<div class="ws-court-f"><a href="' + esc(o.allHref) + '">Tutte le schede' + ARROW + '</a><a href="' + esc(o.facesHref) + '">Prenota un volto' + ARROW + "</a></div>";
+    var drawer = one(".ws-ld-drawer", aside);
+    aside.addEventListener("click", function (e) {
+      var x = e.target.closest ? e.target.closest(".ws-ld-x") : null;
+      if (x) {
+        e.preventDefault();
+        drawer.hidden = true;
+        all(".ws-ld.is-open", aside).forEach(function (o2) {
+          o2.classList.remove("is-open");
+        });
+        return;
+      }
+      var cb = e.target.closest ? e.target.closest("a.ws-ld.is-on") : null;
+      if (!cb) return;
+      e.preventDefault();
+      var k = cb.getAttribute("data-k"),
+        v = VILL.filter(function (y) {
+          return y.k === k;
+        })[0] || {},
+        who = by[k] || [],
+        was = cb.classList.contains("is-open");
+      all(".ws-ld.is-open", aside).forEach(function (o2) {
+        o2.classList.remove("is-open");
+      });
+      if (was) {
+        drawer.hidden = true;
+        return;
+      }
+      cb.classList.add("is-open");
+      drawer.style.setProperty("--vc", v.c || "");
+      drawer.innerHTML =
+        '<div class="ws-ldd-h"><span class="ws-ld-n">' + esc(v.kanji || "") + "</span><div><b>" + esc(v.land || "") + "</b><small>" + who.length + " " + (who.length === 1 ? "personaggio" : "personaggi") + ' &middot; <a href="/?f=' + esc(v.f || "") + '">vai alla terra</a></small></div><a href="#" class="ws-ld-x" aria-label="Chiudi">&times;</a></div>' +
+        '<div class="ws-ldd-l">' +
+        who
+          .map(function (c) {
+            return '<a href="' + esc((c.sheet && c.sheet.href) || "#") + '"><span class="ws-ldd-pic"' + bg(c.ritratto) + "></span><b>" + esc(c.nome) + "</b><small>" + esc(c.archetipo || c.ruolo || c.nick || "") + "</small></a>";
+          })
+          .join("") +
+        "</div>";
+      drawer.hidden = false;
+    });
+  }
+
+  /* le terre: Approdo del Re apre il mosaico (cosi' anche i numeri seguono) */
+  function crownFirst() {
+    var li = one(".board>li.ws-realm .big_list>li#f65123232");
+    if (li && li.parentNode.firstElementChild !== li) li.parentNode.insertBefore(li, li.parentNode.firstElementChild);
+  }
+  function boot(W) {
+    if (FRAMED && html.classList.contains("ws-fr-corvi")) return;
+    safe(crownFirst);
+    safe(function () {
+      rail(W);
+    });
+    safe(hero);
+    safe(function () {
+      cittadella(W);
+    });
+  }
+  function run(W) {
+    (W.after = W.after || []).push(function () {
+      boot(W);
+    });
+    boot(W);
+  }
+  if (window.WG && window.WG.ready) run(window.WG);
+  else (window.WG_PLUGINS = window.WG_PLUGINS || []).push(run);
+  if (d.readyState === "loading")
+    d.addEventListener("DOMContentLoaded", function () {
+      boot(window.WG);
+    });
+  [600, 1600, 3200].forEach(function (ms) {
     setTimeout(function () {
       boot(window.WG);
     }, ms);

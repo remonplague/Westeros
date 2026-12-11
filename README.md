@@ -166,3 +166,25 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
     in grande. Nei messaggi il ritratto e' grande a sinistra (2:3) con sotto la scheda: archetipo, rango,
     attributi e azioni a punti, Tensione, Bilancia e doni.
   - Quali strati entrano nel CSS si decide in src/build_css.py (o con la variabile WS_LAYERS).
+- **v17**: correzioni su "Il Concilio".
+  - Barra laterale fissa e stretta (64px, non si apre: il nome delle voci compare al passaggio); in cima il
+    ritratto del tuo personaggio, che apre il pannello "Il mio personaggio" (la lettera del forum e la
+    linguetta laterale non ci sono piu'); in fondo su, tema, giu'. Icone medievali (castello, tomo, elmo,
+    piuma d'oca, pergamena, scudo, forziere, lettera sigillata, corona...) in src/config.js, usate anche
+    nella barra in alto. Nella barra destra solo la navigazione; nella barra in alto niente link alle sezioni.
+  - La testata della homepage copre tutto lo schermo, con "Scorri" in basso a destra; la versione chiara
+    ha la testata chiara. Niente piu' indice a destra nella testata.
+  - La Corveria: la tagboard non sta piu' in homepage (via anche le schede "Nelle terre / Fuori dal gioco /
+    Corvi / Sussurri"); si apre dal corvo nella barra a sinistra, da ogni pagina, come una lettera tra due
+    rulli. Dentro, la homepage caricata con ?ws=corvi mostra solo la tagboard: i messaggi sono lettere
+    sigillate, divise per giorno, le tue a destra.
+  - Le terre: Approdo del Re (Le Terre della Corona) apre il mosaico in grande.
+  - La Cittadella come schedario: a sinistra il fascicolo (le cinque sezioni con i numeri, come si entra
+    nel regno, l'ultimo sigillo), a destra "Chi cammina a Westeros" (i volti della corte - prima le schede
+    in evidenza -, le undici terre con chi le abita, che si aprono al clic).
+  - Messaggi: colonna di 272px, ritratto 3:4 incorniciato (doppio filo, losanghe agli angoli, il segno
+    della terra), capolettera miniato in UnifrakturMaguntia, piu' profondita'.
+  - Scheda del personaggio: testata con il ritratto incorniciato, poi il cruscotto del sistema subito sotto
+    (archetipo, rango, Bilancia; i tre attributi con le azioni; Tensione, cicatrici, ferite, armatura; doni
+    del sangue e doti; monete, forziere, esperienza, conforto); le parti in piu' (il drago, i sogni...)
+    diventano sezioni proprie. Codice in src/v17.js e src/v17.css (strato aggiunto in build_css.py).
