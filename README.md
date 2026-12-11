@@ -136,3 +136,12 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   (fino a 700px) testata e fasce tornano da bordo a bordo. Le due misure sono --ws-col e --ws-in in src/v13.css.
 - **v14**: la testata e le fasce larghe quanto il forum (1120px), cosi' i bordi stanno sulla stessa linea;
   i link della barra in alto partono dove parte il testo della testata.
+- **v15 "Cenere"**: il sito si spoglia. Grigio cenere, immagini in bianco e nero, un solo accento
+  (ottone spento); Cormorant Garamond per i titoli, Alegreya per il testo, IBM Plex Mono per le etichette.
+  Via cantonate, stemmi sui capitoli, losanghe, pozze di luce, nebbia, braci, uccelli e oro in rilievo.
+  Homepage nuova: testata quieta (titolo e tre pulsanti), sotto una striscia con stagione, evento, chi c'e',
+  numeri e una voce di corridoio; l'elenco delle terre esce dalla testata (resta il nastro delle regioni).
+  Ritratti nei messaggi rettangolari, capolettera semplici, pulsanti a filo. Segnaposto: concept art di
+  Game of Thrones dello studio Karakter (karakter.de, come su W.A.N.D.S.) in testata e in molte sezioni,
+  le altre foto Unsplash in bianco e nero. Lo strato e' src/v15.css (ultimo); manuale, casate e regioni
+  sono stati semplificati direttamente in src/v12.css; la homepage in src/home.css.

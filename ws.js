@@ -16,9 +16,14 @@ function wsGroup(u, fb) {
   if (/moderat/i.test(String(g["class"] || "") + " " + String(g.name || ""))) return "Moderazione";
   return (+g.id && g.name) || fb || "";
 }
-/* foto Unsplash (licenza Unsplash: uso libero, anche commerciale), viraggio caldo */
+/* foto Unsplash (licenza Unsplash: uso libero, anche commerciale), in bianco e nero */
 function wsPhoto(id, w) {
-  return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&auto=format&fit=crop&sepia=40&sat=-20" : "";
+  return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&auto=format&fit=crop&sat=-100" : "";
+}
+/* segnaposto: concept art di Game of Thrones dello studio Karakter (karakter.de), come su W.A.N.D.S.
+   Il nome e' quello della miniatura da 768px; le fasce grandi usano l'originale (senza la misura). */
+function wsArt(f) {
+  return f ? "https://karakter.de/wp-content/uploads/" + f : "";
 }
 var WG_CONFIG = {
   fullBar: true,
@@ -143,32 +148,32 @@ var WG_CONFIG = {
   },
   /* sezioni: colore, foto (Unsplash), citazione */
   sections: {
-    f65112848: { acc: "#C39A52", img: wsPhoto("1722182877533-7378b60bf1e8"), quote: "Prima di giurare, si leggono le leggi del regno." },
-    f65112849: { acc: "#C39A52", img: wsPhoto("1584304636322-7fc611989b45"), quote: "Ogni viaggiatore dice il proprio nome al cancello." },
-    f65112850: { acc: "#B85A3C", img: wsPhoto("1779293109173-a5c9a0f71273"), quote: "I bandi della corte, inchiodati alla porta del salone." },
-    f65112851: { acc: "#9A8A74", img: wsPhoto("1661968534218-46ae1a3f024b"), quote: "Stendardi amici, giunti da altre terre." },
-    f65112852: { acc: "#C39A52", img: wsPhoto("1592781920723-2d37095ec0ef"), quote: "Registrati e sigillati dai maestri della Cittadella." },
-    f65112853: { acc: "#C39A52", img: wsPhoto("1590966237968-8ef11924362d"), quote: "Inchiostro ancora fresco, in attesa di ceralacca." },
-    f65112854: { acc: "#B03A2E", img: wsPhoto("1581953399164-98ae0d8c5d68"), quote: "Ogni stemma racconta una guerra, ogni motto una promessa." },
-    f65112855: { acc: "#C39A52", img: wsPhoto("1701958213755-9e8cb69a96d2"), quote: "Un volto da prestare a un nome nuovo." },
-    f65112856: { acc: "#B85A3C", img: wsPhoto("1760915383861-eda6fa5a890c"), quote: "Il sangue chiama il sangue, e i debiti chiamano i debitori." },
-    f65112857: { acc: "#A3B1B8", img: wsPhoto("1642414234568-46d9eaca0f52"), quote: "Nel Nord la neve cancella le orme, non i torti." },
-    f65112858: { acc: "#5E8C80", img: wsPhoto("1566123561340-af250b1ec246"), quote: "Ciò che il mare prende, il ferro lo riscatta." },
-    f65123229: { acc: "#4A86A8", img: wsPhoto("1739370623042-e21786e28b02"), quote: "Ogni guado ha visto passare un esercito." },
+    f65112848: { acc: "#C39A52", img: wsArt("2019/11/KAR-GoT7-archmaester-768x415.jpg"), quote: "Prima di giurare, si leggono le leggi del regno." },
+    f65112849: { acc: "#C39A52", img: wsArt("2019/11/KAR-GoT6-mereen-gates-768x430.jpg"), quote: "Ogni viaggiatore dice il proprio nome al cancello." },
+    f65112850: { acc: "#B85A3C", img: wsArt("2019/11/KAR-GoT7-map-768x920.jpg"), quote: "I bandi della corte, inchiodati alla porta del salone." },
+    f65112851: { acc: "#9A8A74", img: wsArt("2019/12/KAR-GoT5-bank-768x646.jpg"), quote: "Stendardi amici, giunti da altre terre." },
+    f65112852: { acc: "#C39A52", img: wsArt("2019/11/KAR-GoT6-citadel-768x906.jpg"), quote: "Registrati e sigillati dai maestri della Cittadella." },
+    f65112853: { acc: "#C39A52", img: wsArt("2019/11/KAR-GoT2-harrenhal-1-768x949.jpg"), quote: "Inchiostro ancora fresco, in attesa di ceralacca." },
+    f65112854: { acc: "#B03A2E", img: wsArt("2019/12/KAR-GoT8-kingslanding12-768x432.jpg"), quote: "Ogni stemma racconta una guerra, ogni motto una promessa." },
+    f65112855: { acc: "#C39A52", img: wsArt("2019/12/KAR-GoT8-winterfell2-768x432.jpg"), quote: "Un volto da prestare a un nome nuovo." },
+    f65112856: { acc: "#B85A3C", img: wsArt("2019/11/KAR-GoT7-dragonstone3-768x432.jpg"), quote: "Il sangue chiama il sangue, e i debiti chiamano i debitori." },
+    f65112857: { acc: "#A3B1B8", img: wsArt("2019/11/KAR-GoT8-winterfell3-768x395.jpg"), quote: "Nel Nord la neve cancella le orme, non i torti." },
+    f65112858: { acc: "#5E8C80", img: wsArt("2019/11/KAR-GoT8-silence-1-768x415.jpg"), quote: "Ciò che il mare prende, il ferro lo riscatta." },
+    f65123229: { acc: "#4A86A8", img: wsArt("2019/11/KAR-GoT2-harrenhal2-1-768x429.jpg"), quote: "Ogni guado ha visto passare un esercito." },
     f65123230: { acc: "#8EB2E0", img: wsPhoto("1715435967746-ecd128f73d29"), quote: "Alti come le vette, e altrettanto freddi." },
     f65123231: { acc: "#D4A72C", img: wsPhoto("1629274747234-3607bb8b8334"), quote: "L’oro scorre nelle colline come il sangue nelle vene." },
-    f65123232: { acc: "#B03A2E", img: wsPhoto("1725793407549-2db8bb5781d9"), quote: "Mille torri, mille orecchie, un solo trono." },
-    f65123233: { acc: "#7AA255", img: wsPhoto("1654466543805-98d2bb12da2d"), quote: "Anche la rosa più dolce nasconde le spine." },
-    f65123234: { acc: "#8A7BB8", img: wsPhoto("1457528877294-b48235bdaa68"), quote: "Qui le tempeste hanno un nome, e un rancore." },
-    f65123235: { acc: "#D9783A", img: wsPhoto("1663788225253-0d8458196a8e"), quote: "Il sole non perdona, e Dorne nemmeno." },
-    f65123236: { acc: "#CFE3EA", img: wsPhoto("1551299328-59213e7e391d"), quote: "Oltre il ghiaccio, la notte è più lunga." },
-    f65123237: { acc: "#B0619A", img: wsPhoto("1699388411991-a28749c2d6fa"), quote: "Ogni porto ha un prezzo, ogni prezzo un porto." },
+    f65123232: { acc: "#B03A2E", img: wsArt("2019/11/KAR-GoT4-redkeep-2-768x464.jpg"), quote: "Mille torri, mille orecchie, un solo trono." },
+    f65123233: { acc: "#7AA255", img: wsArt("2019/11/KAR-GoT6-oldtown-768x430.jpg"), quote: "Anche la rosa più dolce nasconde le spine." },
+    f65123234: { acc: "#8A7BB8", img: wsArt("2019/11/KAR-GoT3-dragonstine-768x665.jpg"), quote: "Qui le tempeste hanno un nome, e un rancore." },
+    f65123235: { acc: "#D9783A", img: wsArt("2019/11/KAR-GoT6-mereen-park-768x432.jpg"), quote: "Il sole non perdona, e Dorne nemmeno." },
+    f65123236: { acc: "#CFE3EA", img: wsArt("2019/12/KAR-GoT7-eastwatch2-768x433.jpg"), quote: "Oltre il ghiaccio, la notte è più lunga." },
+    f65123237: { acc: "#B0619A", img: wsArt("2019/11/KAR-GoT5-bravos-768x368.jpg"), quote: "Ogni porto ha un prezzo, ogni prezzo un porto." },
     f65123238: { acc: "#9A8A74", img: wsPhoto("1572608705929-0e245b6fa24d"), quote: "Ali scure, parole scure." },
-    f65123239: { acc: "#B85A3C", img: wsPhoto("1600081522768-cb2e80ed4491"), quote: "Quando i lord muovono le armate, i regni tremano." },
-    f65123240: { acc: "#8A7BB8", img: wsPhoto("1779119913480-68b86e210052"), quote: "Gli uccellini cantano a chi sa ascoltare." },
+    f65123239: { acc: "#B85A3C", img: wsArt("2019/11/KAR-GoT6-wunwun2-768x439.jpg"), quote: "Quando i lord muovono le armate, i regni tremano." },
+    f65123240: { acc: "#8A7BB8", img: wsArt("2019/11/KAR-GoT2-qarth-768x432.jpg"), quote: "Gli uccellini cantano a chi sa ascoltare." },
     f65123241: { acc: "#B49866", img: wsPhoto("1652862730477-782a6dcb2385"), quote: "Vino caldo, fuoco acceso, nessuna spada sul tavolo." },
     f65123242: { acc: "#B49866", img: wsPhoto("1586165368502-1bad197a6461"), quote: "Ogni gioco è un piccolo trono." },
-    f65123243: { acc: "#9A8A74", img: wsPhoto("1759732419233-5b84c4cb5a9c"), quote: "Storie concluse, custodite dai maestri." },
+    f65123243: { acc: "#9A8A74", img: wsArt("2019/12/KAR-GoT8-kingslanding15-768x432.jpg"), quote: "Storie concluse, custodite dai maestri." },
   },
 };
 (function (c) {
@@ -8562,6 +8567,7 @@ var WG_CONFIG = {
     /* nella fascia serve la versione grande dell'illustrazione */
     if (img.indexOf("artstation.com") > -1) img = img.replace("/medium/", "/large/");
     if (img.indexOf("images.unsplash.com") > -1) img = img.replace(/([?&]w=)\d+/, "$11800");
+    else if (img.indexOf("karakter.de") > -1) img = img.replace(/-\d+x\d+(\.jpe?g)$/, "$1");
     var b = d.createElement("div");
     b.className = "ws-band ws-band-" + (d.body.id || "page") + (head ? " ws-band-sec" : "");
     if (sec && sec.acc) b.style.setProperty("--acc", sec.acc);
@@ -9438,7 +9444,7 @@ window.WS_REGIONS = {
   function photo(id, w) {
     if (!id) return "";
     if (/^https?:/.test(id)) return id;
-    return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1600) + "&q=60&auto=format&fit=crop&sepia=35&sat=-15";
+    return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1600) + "&q=60&auto=format&fit=crop&sat=-100";
   }
   function roman(n) {
     return ROMAN[n - 1] || String(n);
@@ -10249,7 +10255,7 @@ window.WS_REGIONS = {
           '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
           ch +
           "</g>"
-        : '<text x="50" y="66" text-anchor="middle" font-size="44" font-family="Cinzel,serif" fill="' + c[2] + '">' + esc((h.nome || "?").charAt(0)) + "</text>") +
+        : '<text x="50" y="66" text-anchor="middle" font-size="44" font-family="Cormorant Garamond,Georgia,serif" fill="' + c[2] + '">' + esc((h.nome || "?").charAt(0)) + "</text>") +
       '<rect width="100" height="106" fill="url(#' +
       id +
       'g)"/></g><path d="' +
