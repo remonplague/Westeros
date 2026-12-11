@@ -6,19 +6,20 @@ Regione: La Valle di Arryn
 Seggio: Il Nido dell'Aquila
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Alto come l'onore
 Stemma: Una luna e un falco bianchi su campo azzurro cielo
 Colori: #6f9bd1, #f2f4f6
 Simbolo: falco
-Difesa: 68
-Influenza: 60
-Terre: 40
-Legge: 30
-Popolazione: 35
-Potere: 45
-Ricchezza: 45
-Possedimenti: Il Nido dell'Aquila, grande castello, 50; Porto Gabbiano, città portuale, 15; le Porte della Luna, castello, 40
+Presa: salda
+Terre: 2
+Oro: 2
+Spade: 3
+Voce: 2
+Popolo: 3
+Tesoro: 5
+Inimicizie: 1
+Possedimenti: Il Nido dell'Aquila, castello; Porto Gabbiano, porto; le Porte della Luna, castello
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

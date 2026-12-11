@@ -6,19 +6,20 @@ Regione: Il Nord
 Seggio: Grande Inverno
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: L'inverno sta arrivando
 Stemma: Un metalupo grigio in corsa su campo bianco ghiaccio
 Colori: #e4e9ec, #6c7882
 Simbolo: lupo
-Difesa: 45
-Influenza: 60
-Terre: 68
-Legge: 25
-Popolazione: 30
-Potere: 45
-Ricchezza: 30
-Possedimenti: Grande Inverno, grande castello, 50; il bosco sacro di Grande Inverno, rendita, 5; i giuramenti dei lord del Nord, alfieri, 40
+Presa: salda
+Terre: 4
+Oro: 1
+Spade: 3
+Voce: 1
+Popolo: 3
+Tesoro: 4
+Inimicizie: 1
+Possedimenti: Grande Inverno, castello; il bosco sacro di Grande Inverno, bosco sacro; i giuramenti dei lord del Nord, alfieri
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

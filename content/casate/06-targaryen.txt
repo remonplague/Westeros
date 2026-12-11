@@ -6,19 +6,20 @@ Regione: Le Terre della Corona
 Seggio: Approdo del Re e Roccia del Drago
 Signore: da definire
 Fedeltà: siede sul Trono di Spade
-Rango: Casata reale
+Rango: V, casata reale
 Motto: Fuoco e sangue
 Stemma: Un drago rosso a tre teste su campo nero
 Colori: #141011, #a8261d
 Simbolo: drago
-Difesa: 60
-Influenza: 70
-Terre: 40
-Legge: 55
-Popolazione: 50
-Potere: 60
-Ricchezza: 55
-Possedimenti: La Fortezza Rossa, grande castello, 50; Roccia del Drago, grande castello, 50; la Flotta reale, navi da guerra, 30
+Presa: salda
+Terre: 1
+Oro: 3
+Spade: 3
+Voce: 4
+Popolo: 1
+Tesoro: 8
+Inimicizie: 4
+Possedimenti: La Fortezza Rossa, castello; Roccia del Drago, castello; la Flotta reale, flotta
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

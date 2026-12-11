@@ -6,19 +6,20 @@ Regione: Le Terre dell'Ovest
 Seggio: Castel Granito
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Ascoltate il mio ruggito
 Stemma: Un leone d'oro rampante su campo cremisi
 Colori: #8e1b1b, #d9ae4a
 Simbolo: leone
-Difesa: 50
-Influenza: 65
-Terre: 40
-Legge: 35
-Popolazione: 40
-Potere: 55
-Ricchezza: 70
-Possedimenti: Castel Granito, grande castello, 50; le miniere d'oro dell'Ovest, rendita, 15; Lannisport, città portuale, 15
+Presa: salda
+Terre: 1
+Oro: 4
+Spade: 3
+Voce: 3
+Popolo: 1
+Tesoro: 10
+Inimicizie: 2
+Possedimenti: Castel Granito, castello; le miniere d’oro dell’Ovest, rendita; Lannisport, porto
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

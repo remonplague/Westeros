@@ -6,19 +6,20 @@ Regione: Dorne
 Seggio: Lancia del Sole
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Fieri, invitti, intatti
 Stemma: Un sole rosso trafitto da una lancia d'oro su campo arancio
 Colori: #d06b2a, #8a1f17
 Simbolo: sole
-Difesa: 45
-Influenza: 50
-Terre: 55
-Legge: 30
-Popolazione: 35
-Potere: 55
-Ricchezza: 40
-Possedimenti: Lancia del Sole, castello, 40; i Giardini dell'Acqua, sala, 20; i passi delle Montagne Rosse, dominio, 15
+Presa: salda
+Terre: 2
+Oro: 2
+Spade: 2
+Voce: 3
+Popolo: 3
+Tesoro: 5
+Inimicizie: 2
+Possedimenti: Lancia del Sole, castello; i Giardini dell’Acqua, dominio; i passi delle Montagne Rosse, dominio
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

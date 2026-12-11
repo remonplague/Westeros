@@ -6,20 +6,21 @@ Regione: Le Terre dei Fiumi
 Seggio: Delta delle Acque
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Famiglia, Dovere, Onore
 Stemma: Una trota d'argento che salta su campo ondato d'azzurro e di rosso
 Colori: #2b4f7e, #8e2a2a, #d9dee4
 Simbolo: trota
 Partizione: troncato
-Difesa: 35
-Influenza: 50
-Terre: 45
-Legge: 35
-Popolazione: 55
-Potere: 45
-Ricchezza: 45
-Possedimenti: Delta delle Acque, castello, 40; i guadi del Tridente, dominio, 15; i pedaggi dei fiumi, rendita, 10
+Presa: salda
+Terre: 3
+Oro: 2
+Spade: 2
+Voce: 3
+Popolo: 2
+Tesoro: 5
+Inimicizie: 1
+Possedimenti: Delta delle Acque, castello; i guadi del Tridente, dominio; i pedaggi dei fiumi, strada o ponte
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

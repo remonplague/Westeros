@@ -6,19 +6,20 @@ Regione: Le Terre della Tempesta
 Seggio: Capo Tempesta
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Nostra è la furia
 Stemma: Un cervo nero incoronato su campo d'oro
 Colori: #d6aa3c, #15110c
 Simbolo: cervo
-Difesa: 55
-Influenza: 55
-Terre: 45
-Legge: 45
-Popolazione: 35
-Potere: 55
-Ricchezza: 35
-Possedimenti: Capo Tempesta, grande castello, 50; i boschi della Pioggia, dominio, 15; gli alfieri delle Marche, alfieri, 30
+Presa: salda
+Terre: 2
+Oro: 1
+Spade: 4
+Voce: 2
+Popolo: 3
+Tesoro: 4
+Inimicizie: 2
+Possedimenti: Capo Tempesta, castello; i boschi della Pioggia, dominio; gli alfieri delle Marche, alfieri
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

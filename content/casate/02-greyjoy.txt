@@ -6,19 +6,20 @@ Regione: Le Isole di Ferro
 Seggio: Pyke
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Noi non seminiamo
 Stemma: Una piovra d'oro su campo nero
 Colori: #141517, #c9a54a
 Simbolo: piovra
-Difesa: 50
-Influenza: 35
-Terre: 25
-Legge: 30
-Popolazione: 30
-Potere: 55
-Ricchezza: 35
-Possedimenti: Pyke, castello, 40; la flotta delle Isole di Ferro, navi da guerra, 40
+Presa: salda
+Terre: 1
+Oro: 2
+Spade: 4
+Voce: 1
+Popolo: 4
+Tesoro: 4
+Inimicizie: 3
+Possedimenti: Pyke, castello; la flotta delle Isole di Ferro, flotta
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]

@@ -6,19 +6,20 @@ Regione: L'Altopiano
 Seggio: Alto Giardino
 Signore: da definire
 Fedeltà: Il Trono di Spade
-Rango: Grande casata
+Rango: V, grande casata
 Motto: Crescendo forti
 Stemma: Una rosa d'oro su campo verde
 Colori: #2f6b3a, #e0be55
 Simbolo: rosa
-Difesa: 40
-Influenza: 60
-Terre: 55
-Legge: 35
-Popolazione: 65
-Potere: 60
-Ricchezza: 60
-Possedimenti: Alto Giardino, grande castello, 50; i vigneti e i granai dell'Altopiano, rendita, 15; Vecchia Città e la Cittadella, alleati, 15
+Presa: salda
+Terre: 4
+Oro: 3
+Spade: 2
+Voce: 2
+Popolo: 1
+Tesoro: 8
+Inimicizie: 1
+Possedimenti: Alto Giardino, castello; i vigneti e i granai dell’Altopiano, rendita; Vecchia Città e la Cittadella, alleati
 Membri: da definire con l'epoca del gioco
 
 [b]Storia[/b]
