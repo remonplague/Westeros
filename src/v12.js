@@ -664,15 +664,15 @@
   }
 
   /* ---------- le casate ---------- */
+  /* i cinque pilastri della casata (capitolo X), da 0 a 4 */
   var RES = [
-    ["difesa", "Difesa"],
-    ["influenza", "Influenza"],
     ["terre", "Terre"],
-    ["legge", "Legge"],
-    ["popolazione", "Popolazione"],
-    ["potere", "Potere"],
-    ["ricchezza", "Ricchezza"],
+    ["oro", "Oro"],
+    ["spade", "Spade"],
+    ["voce", "Voce"],
+    ["popolo", "Popolo"],
   ];
+  var RMAX = 4;
   var HKEYS = {
     casata: "nome",
     regione: "regione",
@@ -687,13 +687,14 @@
     partizione: "partizione",
     possedimenti: "possedimenti",
     membri: "membri",
-    difesa: "difesa",
-    influenza: "influenza",
     terre: "terre",
-    legge: "legge",
-    popolazione: "popolazione",
-    potere: "potere",
-    ricchezza: "ricchezza",
+    oro: "oro",
+    spade: "spade",
+    voce: "voce",
+    popolo: "popolo",
+    presa: "presa",
+    tesoro: "tesoro",
+    inimicizie: "inimicizie",
   };
   function parseHouse(blocks) {
     var o = { storia: [] },
@@ -863,15 +864,9 @@
       '" fill="none" stroke="#d9bd7c" stroke-width="3"/><path d="M12 9h76v41c0 22-17 36-38 45-21-9-38-23-38-45z" fill="none" stroke="#d9bd7c" stroke-opacity=".4" stroke-width="1"/></svg>'
     );
   }
-  function maxStatus(inf) {
-    if (inf == null) return null;
-    if (inf <= 0) return 0;
-    if (inf <= 10) return 2;
-    if (inf <= 20) return 3;
-    if (inf <= 40) return 4;
-    if (inf <= 50) return 5;
-    if (inf <= 60) return 6;
-    return 7;
+  function hnum(v) {
+    var n = parseInt(String(v == null ? "" : v).replace(/[^0-9-]/g, ""), 10);
+    return isNaN(n) ? null : n;
   }
   function bars(h, mini) {
     return (
@@ -889,7 +884,7 @@
           '"><span>' +
           (mini ? r[1].slice(0, 3) : r[1]) +
           "</span><i><b style=\"width:" +
-          Math.max(2, Math.min(100, (v / 70) * 100)) +
+          Math.max(2, Math.min(100, (v / (mini === "sum" ? RMAX * 3 : RMAX)) * 100)) +
           '%"></b></i><em>' +
           v +
           "</em></div>"
@@ -927,7 +922,7 @@
   }
   function registryHtml(list) {
     if (!list.length)
-      return '<p class="ws-reg-empty">Il Registro è ancora vuoto. Le casate si aprono nella sezione Casate con il modello del capitolo XI del Manuale.</p>';
+      return '<p class="ws-reg-empty">Il Registro è ancora vuoto. Le casate si aprono nella sezione Casate con il modello del capitolo XII del Manuale.</p>';
     list = list.slice().sort(sortHouses);
     var groups = {},
       order = [];
@@ -1036,7 +1031,8 @@
     var f = realmOf(h),
       reg = REG[f],
       col = realmColor(f),
-      ms = maxStatus(h.influenza);
+      tes = hnum(h.tesoro),
+      nem = hnum(h.inimicizie);
     var hold = String(h.possedimenti || "")
       .split(/\s*;\s*/)
       .filter(Boolean)
@@ -1047,7 +1043,7 @@
           esc(p[0]) +
           "</b>" +
           (p[1] ? "<small>" + esc(p[1]) + "</small>" : "") +
-          (p[2] ? "<em>" + esc(p[2]) + "</em>" : "") +
+          (p[2] && /\d/.test(p[2]) ? "" : p[2] ? "<em>" + esc(p[2]) + "</em>" : "") +
           "</div>"
         );
       })
@@ -1093,9 +1089,14 @@
       (h.motto ? "<q>" + esc(h.motto) + "</q>" : "") +
       '<dl class="ws-hs-facts">' +
       facts +
-      '</dl></div></header><div class="ws-hs-grid"><section class="ws-hs-box"><h3>Le risorse</h3>' +
+      '</dl></div></header><div class="ws-hs-grid"><section class="ws-hs-box"><h3>I pilastri</h3>' +
       bars(h, false) +
-      (ms != null ? '<p class="ws-hs-note">Con questa Influenza, lo Status massimo dei membri della casata è <b>' + ms + "</b>.</p>" : "") +
+      '<div class="ws-hs-tri">' +
+      '<div><small>Presa</small><b>' + esc(h.presa || "salda") + "</b></div>" +
+      (tes != null ? "<div><small>Tesoro</small><b>" + tes + "<i>/12</i></b></div>" : "") +
+      (nem != null ? '<div class="' + (nem >= 7 ? "is-hot" : "") + '"><small>Inimicizie</small><b>' + nem + "<i>/9</i></b></div>" : "") +
+      "</div>" +
+      '<p class="ws-hs-note">Ogni mese il consiglio della casata fa una mossa: entrate, mantenimento e un\u2019azione (capitolo X del Manuale).</p>' +
       '</section><section class="ws-hs-box"><h3>I possedimenti</h3>' +
       (hold ? '<div class="ws-hs-holds">' + hold + "</div>" : '<p class="ws-hs-note">Nessun possedimento registrato.</p>') +
       (mem ? '<h3 class="is-sub">I membri</h3><ul class="ws-hs-mem">' + mem + "</ul>" : "") +
@@ -1226,11 +1227,11 @@
           nh +
           "</b><small>casate</small></div></div>" +
           (sum && nh
-            ? '<h4 class="ws-rg-h4">Le risorse della regione <small>somma delle casate registrate</small></h4>' +
+            ? '<h4 class="ws-rg-h4">I pilastri della regione <small>somma delle casate registrate</small></h4>' +
               '<div class="ws-hres is-sum">' +
               RES.map(function (r) {
                 var v = sum[r[0]],
-                  mx = 70 * Math.max(1, nh);
+                  mx = RMAX * Math.max(1, nh);
                 return (
                   '<div class="ws-hr"><span>' +
                   r[1] +

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Costruisce ws.css: base del motore + strato funzionale + identita' e finiture di Westeros."""
-import re, sys, pathlib
+import re, sys, pathlib, os
+LAYERS = os.environ.get("WS_LAYERS", "orn.css,v12.css,v16.css").split(",")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 tc = (ROOT.parent / "remonplague/tre-cieli/tc.css").read_text().split("\n")
 tokens = (ROOT / "src/tokens.css").read_text()
-layer = "\n".join((ROOT / "src" / f).read_text() for f in ["layer.css", "v4.css", "orn.css", "v6.css", "v10.css", "v12.css", "v13.css", "v15.css"])
+layer = "\n".join((ROOT / "src" / f).read_text() for f in LAYERS)
 
 i_id = next(i for i, l in enumerate(tc) if l.startswith("/* =====") and "TRE CIELI - identita'" in tc[i + 1])
 i_fin = next(i for i, l in enumerate(tc) if l.startswith("/* =====") and "TRE CIELI - finiture" in tc[i + 1])
@@ -35,5 +36,5 @@ for bad in ["Tre Cieli", "TRE CIELI", "ataraxia", "midgard", "iphraxia", "tc-"]:
     if bad in out:
         i = out.index(bad)
         print("attenzione, resta %r: %s" % (bad, out[max(0, i - 60):i + 40].replace("\n", " ")))
-(ROOT / "ws.css").write_text(out)
+(ROOT / os.environ.get("WS_OUT", "ws.css")).write_text(out)
 print("ws.css", len(out))

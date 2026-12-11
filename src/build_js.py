@@ -59,7 +59,7 @@ if left:
 # 5) campi della scheda
 a = s.index("  /* campi della scheda di Tre Cieli (nome interno, etichetta) */")
 b = s.index("  var KEYMAP = {};", a)
-s = s[:a] + """  /* campi della scheda di Westeros (nome interno, etichetta) */
+s = s[:a] + """  /* campi della scheda di Westeros (nome interno, etichetta) - sistema Forged in the Dark */
   var FIELDS = [
     ["villaggio", "Regione"],
     ["regno", "Titolo"],
@@ -77,39 +77,42 @@ s = s[:a] + """  /* campi della scheda di Westeros (nome interno, etichetta) */
     ["scheda", "Scheda"],
     ["nome", "Nome"],
     ["ritratto", "Ritratto"],
-    ["destino", "Destino"],
+    ["archetipo", "Archetipo"],
+    ["principi", "Principi"],
+    ["bilancia", "Bilancia"],
+    ["rango", "Rango"],
+    ["monete", "Monete"],
+    ["forziere", "Forziere"],
+    ["tensione", "Tensione"],
+    ["cicatrici", "Cicatrici"],
+    ["ferite", "Ferite"],
     ["armatura", "Armatura"],
-    ["agilita", "Agilit\\u00e0"],
-    ["animali", "Animali"],
-    ["atletica", "Atletica"],
-    ["percezione", "Percezione"],
-    ["astuzia", "Astuzia"],
-    ["inganno", "Inganno"],
-    ["resistenza", "Resistenza"],
-    ["combattimento", "Combattimento"],
-    ["guarigione", "Guarigione"],
-    ["lingue", "Lingue"],
-    ["conoscenza", "Conoscenza"],
-    ["tiro", "Tiro"],
-    ["persuasione", "Persuasione"],
-    ["status", "Status"],
-    ["furtivita", "Furtivit\\u00e0"],
-    ["sopravvivenza", "Sopravvivenza"],
-    ["ladrocinio", "Ladrocinio"],
-    ["guerra", "Arte della guerra"],
-    ["volonta", "Volont\\u00e0"],
+    ["conforto", "Conforto"],
+    ["doti", "Doti"],
+    ["doni", "Doni"],
+    ["esperienza", "Esperienza"],
+    ["osservare", "Osservare"],
+    ["studiare", "Studiare"],
+    ["cacciare", "Cacciare"],
+    ["tramare", "Tramare"],
+    ["combattere", "Combattere"],
+    ["tirare", "Tirare"],
+    ["cavalcare", "Cavalcare"],
+    ["muoversi", "Muoversi"],
+    ["persuadere", "Persuadere"],
+    ["ingannare", "Ingannare"],
+    ["comandare", "Comandare"],
+    ["frequentare", "Frequentare"],
   ];
   var ALIASES = {
     regione: "villaggio",
     terra: "villaggio",
     provenienza: "villaggio",
     titolo: "regno",
-    rango: "regno",
     "citta natale": "natale",
     origine: "natale",
     famiglia: "casata",
     lignaggio: "casata",
-    archetipo: "ruolo",
     professione: "ruolo",
     religione: "stile",
     "dei": "stile",
@@ -120,35 +123,18 @@ s = s[:a] + """  /* campi della scheda di Westeros (nome interno, etichetta) */
     "nome completo": "nome",
     moodboard: "galleria",
     immagini: "galleria",
-    "punti destino": "destino",
-    "punti destino": "destino",
-    "addestrare animali": "animali",
-    "gestione animali": "animali",
-    consapevolezza: "percezione",
-    "arte della guerra": "guerra",
-    linguaggio: "lingue",
-    lingua: "lingue",
-    mira: "tiro",
-    furto: "ladrocinio",
-    agility: "agilita",
-    "animal handling": "animali",
-    athletics: "atletica",
-    awareness: "percezione",
-    cunning: "astuzia",
-    deception: "inganno",
-    endurance: "resistenza",
-    fighting: "combattimento",
-    healing: "guarigione",
-    language: "lingue",
-    knowledge: "conoscenza",
-    marksmanship: "tiro",
-    persuasion: "persuasione",
-    stealth: "furtivita",
-    survival: "sopravvivenza",
-    thievery: "ladrocinio",
-    warfare: "guerra",
-    will: "volonta",
+    vizio: "conforto",
+    stress: "tensione",
+    trauma: "cicatrici",
+    traumi: "cicatrici",
+    xp: "esperienza",
+    denaro: "monete",
+    dono: "doni",
+    "doni del sangue": "doni",
+    dote: "doti",
+    principio: "principi",
   };
+
 """ + s[b:]
 
 # 6) scheda del personaggio: identita' di Westeros e sistema di gioco
@@ -175,7 +161,7 @@ rep('''      /* scheda di Tre Cieli: identita' e racconto (il sistema di gioco s
       };
       /* abilita': nei campi in alto oppure nella parte "Abilita'" (righe "Agilita': 3 (Schivare 1B)") */
       var AB = {},
-        abSec = secOf(S, /^abilit/);
+        abSec = secOf(S, /^abilit|^azioni/);
       (AL.STATS || []).forEach(function (st) {
         var v = F[st[0]] || F[fold(st[1])];
         if (v) AB[st[0]] = v;
@@ -190,8 +176,13 @@ rep('''      /* scheda di Tre Cieli: identita' e racconto (il sistema di gioco s
             })[0];
           if (hit) AB[hit[0]] = m[2].trim();
         });
-      AB.destino = pick(F, "destino", "punti destino");
-      AB.armatura = pick(F, "armatura");''')
+      ["archetipo", "principi", "bilancia", "rango", "monete", "forziere", "tensione", "cicatrici", "ferite", "armatura", "conforto", "doti", "doni", "esperienza"].forEach(function (k) {
+        var v = pick(F, k);
+        if (v) AB[k] = v;
+      });
+      if (!AB.doni) AB.doni = pick(F, "doni del sangue", "dono");
+      if (!AB.esperienza) AB.esperienza = pick(F, "xp");
+      if (!AB.tensione) AB.tensione = pick(F, "stress");''')
 rep('''        ["gate", "Mondo", v.name || c.villaggio, v.f],
         ["rank", "Razza", c.ruolo],
         ["pin", "Corte o regno", c.regno],''', '''        ["gate", "Regione", v.name || c.villaggio, v.f],
@@ -216,10 +207,22 @@ rep('''      var dn = secOf(S, /^doni|^poteri|^potere|^magia/),
         h +=
           '<section class="al3-sh-sec ws-sys"><h3 class="al-box-h">' +
           ico("spark") +
-          "Abilit\\u00e0 e statistiche</h3>" +
-          AL.statTiles(AB) +
+          "Il personaggio in gioco</h3>" +
           AL.abilities(AB) +
-          '<p class="al3-note">Gradi da 1 a 7 (2 \\u00e8 il grado di base). Specialit\\u00e0 tra parentesi.</p></section>';
+          '<p class="al3-note">Azioni da 0 a 4. Il valore di un attributo \\u00e8 il numero delle sue azioni con almeno un punto (capitolo IV del manuale).</p></section>';
+      /* le parti in piu' della scheda (il drago, i sogni, un giuramento...) */
+      S.forEach(function (x) {
+        var t = fold(x.title || "");
+        if (!t || /^(aspetto|carattere|storia|abilit|azioni|legami|connession|relazioni|benefici|qualita|pregi|svantaggi|difetti|inconvenienti|moodboard|immagini|galleria)/.test(t)) return;
+        if (!sheetLines(x).length) return;
+        h +=
+          '<section class="al3-sh-sec ws-extra"><h3 class="al-box-h">' +
+          ico("spark") +
+          esc(x.title) +
+          '</h3><div class="av-ft">' +
+          richBody(x.body, false) +
+          "</div></section>";
+      });
       if ((dn && sheetLines(dn).length) || (sv && sheetLines(sv).length))
         h +=
           '<section class="al3-sh-sec ws-qual"><h3 class="al-box-h">' +

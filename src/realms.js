@@ -28,28 +28,20 @@
   ];
   var NUKE = { k: "errante", name: "Errante", land: "Senza una terra", kanji: "◆", c: "#B49866" };
   var NONE = { k: "none", name: "", land: "", kanji: "◆", c: "#C39A52" };
-  /* sistema di gioco: le 19 abilita' di A Song of Ice and Fire Roleplaying (grado da 1 a 7, 2 di base) */
-  var STATS = [
-    ["agilita", "Agilità"],
-    ["animali", "Animali"],
-    ["atletica", "Atletica"],
-    ["percezione", "Percezione"],
-    ["astuzia", "Astuzia"],
-    ["inganno", "Inganno"],
-    ["resistenza", "Resistenza"],
-    ["combattimento", "Combattimento"],
-    ["guarigione", "Guarigione"],
-    ["lingue", "Lingue"],
-    ["conoscenza", "Conoscenza"],
-    ["tiro", "Tiro"],
-    ["persuasione", "Persuasione"],
-    ["status", "Status"],
-    ["furtivita", "Furtività"],
-    ["sopravvivenza", "Sopravvivenza"],
-    ["ladrocinio", "Ladrocinio"],
-    ["guerra", "Arte della guerra"],
-    ["volonta", "Volontà"],
+  /* sistema di gioco: Forged in the Dark adattato a Westeros. Tre attributi, quattro azioni ciascuno (0-4 punti).
+     Il nome del primo attributo si cambia qui sotto (ATTRS[0].name) e nel Manuale. */
+  var ATTRS = [
+    { k: "piuma", name: "Piuma", acts: [["osservare", "Osservare"], ["studiare", "Studiare"], ["cacciare", "Cacciare"], ["tramare", "Tramare"]] },
+    { k: "ferro", name: "Ferro", acts: [["combattere", "Combattere"], ["tirare", "Tirare"], ["cavalcare", "Cavalcare"], ["muoversi", "Muoversi"]] },
+    { k: "gemma", name: "Gemma", acts: [["persuadere", "Persuadere"], ["ingannare", "Ingannare"], ["comandare", "Comandare"], ["frequentare", "Frequentare"]] },
   ];
+  var STATS = [];
+  ATTRS.forEach(function (A) {
+    A.acts.forEach(function (x) {
+      STATS.push(x);
+    });
+  });
+  var RANKS = ["Popolano", "Cavaliere", "Nobile minore", "Grande casata", "Sangue reale"];
   var CONDS = [];
   function fold(s) {
     return String(s || "")
@@ -125,18 +117,22 @@
   function sgn(n) {
     return isNaN(n) ? "-" : n > 0 ? "+" + n : String(n);
   }
-  /* grado di un'abilita': il primo numero del campo; 2 se manca (il grado base del manuale) */
+  function h(x) {
+    return String(x == null ? "" : x).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+  /* punti in un'azione: da 0 a 4 */
   function rank(c, k) {
     var n = snum((c || {})[k]);
-    return isNaN(n) ? 2 : Math.max(1, Math.min(7, n));
+    return isNaN(n) ? 0 : Math.max(0, Math.min(4, n));
   }
-  /* specialita' scritte tra parentesi: "Agilita': 4 (Schivare 1B, Rapidita' 2B)" */
-  function specs(c, k) {
-    var m = String((c || {})[k] || "").match(/\(([^)]*)\)/);
-    return m ? m[1].trim() : "";
+  function specs() {
+    return "";
   }
   function hasSystem(c) {
     c = c || {};
+    if (c.archetipo) return true;
     for (var i = 0; i < STATS.length; i++) if (!isNaN(snum(c[STATS[i][0]]))) return true;
     return false;
   }
@@ -151,83 +147,191 @@
       return rank(c, s[0]);
     });
   }
-  /* statistiche derivate (manuale, cap. 3) */
+  /* valore di un attributo: quante delle sue azioni hanno almeno un punto */
+  function attrVal(c, A) {
+    return A.acts.filter(function (x) {
+      return rank(c, x[0]) > 0;
+    }).length;
+  }
+  function principles(c) {
+    var p = String((c || {}).principi || "")
+      .split(/\s*[\/·|,]\s*|\s+e\s+/)
+      .map(function (x) {
+        return x.trim();
+      })
+      .filter(Boolean);
+    return p.length >= 2 ? [p[0], p[1]] : null;
+  }
+  /* la Bilancia: da -3 (primo principio) a +3 (secondo); "1 Dovere", "2 verso Libertà", "-1", "0" */
+  function balVal(c) {
+    var raw = String((c || {}).bilancia || "").trim();
+    if (!raw) return NaN;
+    var n = snum(raw);
+    if (isNaN(n)) return 0;
+    var P = principles(c),
+      f = fold(raw);
+    if (P && n > 0) {
+      if (f.indexOf(fold(P[0])) > -1) return -Math.min(3, n);
+      if (f.indexOf(fold(P[1])) > -1) return Math.min(3, n);
+    }
+    return Math.max(-3, Math.min(3, n));
+  }
+  function balance(c, big) {
+    var P = principles(c);
+    if (!P) return "";
+    var v = balVal(c);
+    if (isNaN(v)) v = 0;
+    var cells = "";
+    for (var i = -3; i <= 3; i++) cells += "<i" + (i === v ? ' class="on"' : i === 0 ? ' class="mid"' : "") + "></i>";
+    return (
+      '<div class="ws-bal' +
+      (big ? " is-big" : "") +
+      '" title="La Bilancia: ' +
+      h(v === 0 ? "in equilibrio" : Math.abs(v) + " verso " + (v < 0 ? P[0] : P[1])) +
+      '"><span class="ws-bal-a' +
+      (v < 0 ? " is-on" : "") +
+      '">' +
+      h(P[0]) +
+      '</span><span class="ws-bal-s">' +
+      cells +
+      '</span><span class="ws-bal-b' +
+      (v > 0 ? " is-on" : "") +
+      '">' +
+      h(P[1]) +
+      "</span></div>"
+    );
+  }
+  function pips(n, max, cls) {
+    var o = "";
+    for (var i = 1; i <= max; i++) o += "<i" + (i <= n ? ' class="on"' : "") + "></i>";
+    return '<span class="' + (cls || "ws-pips") + '">' + o + "</span>";
+  }
+  function listOf(v) {
+    var t = String(v || "").trim();
+    if (!t || /^(nessun[oa]?|-|—)$/i.test(t)) return [];
+    return t
+      .split(/\s*[;,]\s*(?![^()]*\))/)
+      .map(function (x) {
+        return x.trim();
+      })
+      .filter(Boolean);
+  }
   function derived(c) {
-    var arm = snum((c || {}).armatura);
+    c = c || {};
     return {
-      salute: 3 * rank(c, "resistenza"),
-      compostezza: 3 * rank(c, "volonta"),
-      difesa: rank(c, "agilita") + rank(c, "atletica") + rank(c, "percezione") - (isNaN(arm) ? 0 : Math.abs(arm)),
-      intrigo: rank(c, "percezione") + rank(c, "astuzia") + rank(c, "status"),
-      destino: snum((c || {}).destino),
+      tensione: Math.max(0, Math.min(9, snum(c.tensione) || 0)),
+      rango: snum(c.rango),
+      monete: snum(c.monete),
+      forziere: snum(c.forziere),
+      esperienza: snum(c.esperienza),
     };
   }
   function radar() {
     return "";
   }
-  /* le quattro statistiche derivate (e il Destino) accanto ai post e nel pannello */
-  function statTiles(c, compact) {
-    if (!hasSystem(c)) return "";
-    var D = derived(c),
-      T = [
-        ["Salute", D.salute, "3 × Resistenza"],
-        ["Compostezza", D.compostezza, "3 × Volontà"],
-        ["Difesa", D.difesa, "Agilità + Atletica + Percezione"],
-        ["Intrigo", D.intrigo, "Percezione + Astuzia + Status"],
-      ];
-    if (!isNaN(D.destino)) T.push(["Destino", D.destino, "Punti destino"]);
-    return (
-      '<div class="ws-derived' +
-      (compact ? " is-compact" : "") +
-      '">' +
-      T.map(function (t) {
-        return '<span title="' + t[2] + '"><b>' + t[1] + "</b><small>" + t[0] + "</small></span>";
-      }).join("") +
-      "</div>"
-    );
+  function rankName(r) {
+    return isNaN(r) ? "" : RANKS[Math.max(0, Math.min(4, r))] || "";
   }
-  /* tutte le abilita': gradi da 1 a 7 come tacche, specialita' sotto */
-  function abilities(c) {
-    if (!hasSystem(c)) return "";
+  /* le tre colonne degli attributi, con le azioni a punti */
+  function attrsHtml(c) {
     return (
-      '<div class="ws-abil">' +
-      STATS.map(function (s) {
-        var r = rank(c, s[0]),
-          sp = specs(c, s[0]),
-          pips = "";
-        for (var i = 1; i <= 7; i++) pips += "<i" + (i <= r ? ' class="on"' : "") + "></i>";
+      '<div class="ws-fd-attrs">' +
+      ATTRS.map(function (A) {
+        var v = attrVal(c, A);
         return (
-          '<div class="ws-ab' +
-          (r >= 4 ? " is-high" : r <= 1 ? " is-low" : "") +
-          '"><span class="ws-ab-n">' +
-          s[1] +
-          '</span><span class="ws-ab-p" aria-label="grado ' +
-          r +
-          '">' +
-          pips +
-          "</span><b>" +
-          r +
-          "</b>" +
-          (sp ? '<small class="ws-ab-s">' + sp.replace(/[<>&"]/g, "") + "</small>" : "") +
+          '<div class="ws-fd-attr is-' +
+          A.k +
+          '"><div class="ws-fd-ah"><b>' +
+          h(A.name) +
+          "</b><em>" +
+          v +
+          "</em></div>" +
+          A.acts
+            .map(function (x) {
+              var r = rank(c, x[0]);
+              return '<div class="ws-fd-act' + (r ? "" : " is-zero") + '"><span>' + h(x[1]) + "</span>" + pips(r, 4) + "</div>";
+            })
+            .join("") +
           "</div>"
         );
       }).join("") +
       "</div>"
     );
   }
+  /* il riquadro sotto il ritratto, nei messaggi e nel pannello */
+  function statTiles(c, compact) {
+    if (!hasSystem(c)) return "";
+    var D = derived(c),
+      dn = listOf(c.doni),
+      top = [c.archetipo ? "<b>" + h(c.archetipo) + "</b>" : "", !isNaN(D.rango) ? "<span>Rango " + D.rango + (rankName(D.rango) ? " · " + h(rankName(D.rango)) : "") + "</span>" : ""]
+        .filter(Boolean)
+        .join("");
+    return (
+      '<div class="ws-fd' +
+      (compact ? " is-compact" : "") +
+      '">' +
+      (top ? '<div class="ws-fd-top">' + top + "</div>" : "") +
+      attrsHtml(c) +
+      '<div class="ws-fd-row"><span class="ws-fd-k">Tensione</span>' +
+      pips(D.tensione, 9, "ws-pips is-stress") +
+      "<em>" +
+      D.tensione +
+      "/9</em></div>" +
+      balance(c) +
+      (dn.length
+        ? '<div class="ws-fd-gifts">' +
+          dn
+            .map(function (g) {
+              return "<span>" + h(g) + "</span>";
+            })
+            .join("") +
+          "</div>"
+        : "") +
+      "</div>"
+    );
+  }
+  /* la scheda completa: le stesse cose, piu' doti, ferite, cicatrici, ricchezza */
+  function abilities(c) {
+    if (!hasSystem(c)) return "";
+    var D = derived(c),
+      rows = [
+        ["Doti", listOf(c.doti).join(" · ")],
+        ["Doni del sangue", listOf(c.doni).join(" · ")],
+        ["Ferite", listOf(c.ferite).join(" · ") || "nessuna"],
+        ["Cicatrici", listOf(c.cicatrici).join(" · ") || "nessuna"],
+        ["Armatura", c.armatura || ""],
+        ["Conforto", c.conforto || ""],
+        ["Ricchezza", [!isNaN(D.monete) ? D.monete + " monete" : "", !isNaN(D.forziere) ? "Forziere " + D.forziere : ""].filter(Boolean).join(" · ")],
+        ["Esperienza", !isNaN(D.esperienza) ? String(D.esperienza) : ""],
+      ].filter(function (r) {
+        return r[1];
+      });
+    var top = [c.archetipo ? "<b>" + h(c.archetipo) + "</b>" : "", !isNaN(D.rango) ? "<span>Rango " + D.rango + (rankName(D.rango) ? " · " + h(rankName(D.rango)) : "") + "</span>" : ""]
+      .filter(Boolean)
+      .join("");
+    return (
+      '<div class="ws-fd is-full">' +
+      (top ? '<div class="ws-fd-top">' + top + "</div>" : "") +
+      attrsHtml(c) +
+      '<div class="ws-fd-row"><span class="ws-fd-k">Tensione</span>' +
+      pips(D.tensione, 9, "ws-pips is-stress") +
+      "<em>" +
+      D.tensione +
+      "/9</em></div>" +
+      balance(c, true) +
+      '<dl class="ws-fd-dl">' +
+      rows
+        .map(function (r) {
+          return "<div><dt>" + h(r[0]) + "</dt><dd>" + h(r[1]) + "</dd></div>";
+        })
+        .join("") +
+      "</dl></div>"
+    );
+  }
   function fatigue() {
     return "";
   }
   function conds() {
-    return "";
-  }
-  function principles() {
-    return null;
-  }
-  function balVal() {
-    return NaN;
-  }
-  function balance() {
     return "";
   }
   function growth() {

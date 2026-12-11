@@ -48,6 +48,7 @@ var WG_CONFIG = {
     IX: "1661968534218-46ae1a3f024b",
     X: "1581953399164-98ae0d8c5d68",
     XI: "1590966237968-8ef11924362d",
+    XII: "1722182877533-7378b60bf1e8",
   },
   /* il Registro delle casate: la sezione in cui ogni casata ha la sua discussione ("Casata ...") */
   housesSection: "65112854",

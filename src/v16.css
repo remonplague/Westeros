@@ -1,0 +1,450 @@
+/* =====================================================================
+   CRONACHE v16 - "Il Concilio": un sito nuovo da capo
+   Nero piatto, immagini in bianco e nero ad alto contrasto, un solo accento rosso sangue.
+   Titoli in Playfair Display nerissimo e maiuscolo con l'ombra spostata, etichette in IBM Plex Mono,
+   testo in Source Serif 4, interfaccia in Source Sans 3.
+   Barra laterale a icone a sinistra, barra in alto sottile, testata divisa, striscia del regno,
+   capitoli con il numerale gigante, quadri numerati. Niente oro, niente cornici.
+   Sostituisce tutti gli strati grafici precedenti (layer, v4, v6, v10, v13, v15): restano il motore,
+   i componenti del manuale e delle casate (v12) e la homepage (home.css).
+   ===================================================================== */
+
+/* ---------- identita' ---------- */
+:root, html body{
+ --page:#0b0b0b; --frame:#0b0b0b; --panel:#111111; --panel2:#161616; --panel3:#1d1d1d; --tile:#232323; --head:#0b0b0b;
+ --line:#1f1f1f; --line2:#272727; --line3:#3a3a3a;
+ --text:#e6e2da; --text-strong:#f6f2ea; --soft:#ded9d0; --muted:#8e8981; --dim:#827d75; --faint:#5f5b55;
+ --blood:#c23a2b; --blood-hi:#e2533f; --blood-rgb:194,58,43; --blood-text:#e9705f;
+ --brass:var(--blood); --brass-text:var(--blood-text); --brass-rgb:var(--blood-rgb);
+ --gold:var(--blood); --gold-text:var(--blood-text); --gold-hi:#f08a78; --gold-lo:#8d2a1f;
+ --acc:var(--blood); --acc-rgb:150,145,138; --on-acc:#fff;
+ --wax:#8d2a1f; --wax2:var(--blood); --red:var(--blood); --rose:var(--blood-text);
+ --ink:#0b0b0b; --ink-rgb:255,255,255; --ink-rgb2:11,11,11; --shade-rgb:0,0,0; --veil:rgba(11,11,11,.95);
+ --radius:0; --cut:0;
+ --f-head:'Playfair Display', Georgia, serif;
+ --f-goth:var(--f-head); --f-title:var(--f-head); --f-heavy:var(--f-head); --f-glyph:var(--f-head); --f-black:var(--f-head);
+ --f-display:'Source Serif 4', Georgia, serif; --f-quote:var(--f-display); --f-card:var(--f-display); --f-fell:var(--f-display);
+ --f-book:'Source Serif 4', Georgia, serif;
+ --f-text:'Source Sans 3', 'Segoe UI', Arial, sans-serif; --f-thin:var(--f-text);
+ --f-sc:'IBM Plex Mono', ui-monospace, 'Courier New', monospace; --f-mono:var(--f-sc);
+ --photo:grayscale(1) contrast(1.15) brightness(.6);
+ --grain:none; --hatch:none; --bg-pat:none; --glow:none; --halo:none;
+ --hero-title:#f6f2ea; --hero-sub:#e6e2da;
+ --side:76px; --ws-col:1200px; --ws-in:1200px;
+ color-scheme:dark;
+}
+html.wg-light, html.wg-light body{
+ --page:#eeece7; --frame:#eeece7; --panel:#f7f6f2; --panel2:#f2f0ea; --panel3:#e6e3dc; --tile:#dcd8d0; --head:#eeece7;
+ --line:#e0ddd6; --line2:#d3cfc6; --line3:#aaa59b;
+ --text:#26231f; --text-strong:#0e0d0b; --soft:#1d1b18; --muted:#6b665e; --dim:#726d65; --faint:#8b867d;
+ --blood:#a92b1e; --blood-hi:#c23a2b; --blood-text:#a92b1e;
+ --acc-rgb:110,104,96; --on-acc:#fff; --ink:#eeece7; --ink-rgb:0,0,0; --ink-rgb2:238,236,231; --veil:rgba(238,236,231,.94);
+ --photo:grayscale(1) contrast(1.1) brightness(.92);
+ color-scheme:light;
+}
+
+/* ---------- struttura: cio' che il motore mostra e qui non serve ---------- */
+.al-crest::before, .al-crest::after{display:none!important}
+html.ws-banded .container>.header, html body#forum .container>.header, html body#topic .container>h1.header{display:none!important}
+html.ws-banded .menuwrap.Ghost{display:none!important}
+.ws-grain, .ws-hero-fog, .ws-hero-birds, canvas.ws-embers, .ws-hero-frame, .ws-ix-frame, .ws-band-frame{display:none!important}
+.ws-band .al-topic-kick{display:none!important}
+html body#board .board .mainbg>.title.top{display:none!important}
+html body .board .big_list>li.wg-card .ws-card-seal{display:none!important}
+
+/* ---------- pagina ---------- */
+html, html body, html.wg-light, html.wg-light body{background:var(--page)!important}
+html body{font:400 16px/1.6 var(--f-text); color:var(--text)}
+html body::before, html body::after{content:none!important; display:none!important}
+::selection{background:var(--blood); color:#fff}
+html body .container{max-width:var(--ws-in)!important; background:transparent!important; border:0!important; box-shadow:none!important}
+html body a{color:inherit}
+
+/* ---------- la barra laterale: icone, si apre al passaggio ---------- */
+html body nav.wg-rail{display:flex!important; --rw:var(--side); width:var(--side); padding:14px 16px!important; background:#070707!important; border-right:1px solid var(--line2)!important; box-shadow:none!important; z-index:40}
+html body nav.wg-rail:hover, html body nav.wg-rail:focus-within{width:250px; box-shadow:24px 0 60px rgba(0,0,0,.6)!important}
+html.wg-light body nav.wg-rail{background:#f7f6f2!important}
+html body.wg-has-rail{padding-left:var(--side)!important}
+html body .wg-rail-crest{margin:0 0 18px}
+html body .wg-rail-shield{flex:0 0 44px; width:44px; height:44px; border:0!important; border-radius:0!important; background:var(--blood)!important; box-shadow:none!important}
+html body .wg-rail-shield b{font:900 22px/1 var(--f-head)!important; color:#fff!important}
+html body .wg-rail-name{font:900 13px/1.15 var(--f-head)!important; letter-spacing:.02em!important; text-transform:uppercase; color:var(--text-strong)!important}
+html body .wg-rail-group{font:700 9px/22px var(--f-sc)!important; letter-spacing:.14em!important}
+html body nav.wg-rail:hover .wg-rail-group{color:var(--blood-text)!important}
+html body .wg-rail-group::before{background:var(--line2)!important}
+html body .wg-rail-item{border-radius:0!important; min-height:42px; color:var(--muted)!important}
+html body .wg-rail-ico{flex:0 0 44px; width:44px; height:42px; border:0!important; border-radius:0!important; background:none!important; color:var(--muted)!important; box-shadow:none!important}
+html body .wg-rail-label{font:700 10.5px/1 var(--f-sc)!important; letter-spacing:.1em!important; color:var(--soft)!important}
+html body .wg-rail-item:hover{background:var(--panel2)!important}
+html body .wg-rail-item:hover .wg-rail-ico{background:none!important; color:var(--text-strong)!important}
+html body .wg-rail-item.on .wg-rail-ico{color:var(--blood-text)!important; box-shadow:inset 2px 0 0 var(--blood)!important; background:none!important}
+html body .wg-rail-foot{border-top:1px solid var(--line2)!important}
+
+/* ---------- la barra in alto: sottile, il nome a sinistra ---------- */
+html:root body .wg-topbar.wg-topbar.wg-topbar{left:var(--side)!important; height:58px!important; padding:0 26px!important; background:rgba(11,11,11,.96)!important; border:0!important; border-bottom:1px solid var(--line2)!important; box-shadow:none!important; -webkit-backdrop-filter:blur(6px)!important; backdrop-filter:blur(6px)!important}
+html.wg-light:root body .wg-topbar.wg-topbar.wg-topbar{background:rgba(238,236,231,.96)!important}
+html body .wg-topbar::before, html body .wg-topbar::after{content:none!important}
+html body .wg-topbar a.al-brand{position:static!important; transform:none!important; display:flex!important; align-items:center; margin:0 22px 0 0!important}
+html body .wg-topbar .al-brand-plate{display:none!important}
+html body .wg-topbar a.al-brand .al-brand-name{position:static!important; width:auto!important; height:auto!important; clip:auto!important; overflow:visible!important; display:block!important; font:900 15px/1 var(--f-head)!important; letter-spacing:.02em!important; text-transform:uppercase!important; color:var(--text-strong)!important; white-space:nowrap; text-shadow:2px 2px 0 var(--blood)}
+html body .wg-topbar a.al-brand .al-brand-name em{font:inherit!important; color:inherit!important}
+html body .wg-topbar a.al-brand .al-brand-name br{display:none}
+html body .wg-topbar li.wg-nav>a, html body .wg-topbar li.al-tt-li>a{padding:8px 10px!important; background:none!important; border:0!important; box-shadow:none!important; font:700 10.5px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--soft)!important}
+html body .wg-topbar li.wg-nav>a:hover, html body .wg-topbar li.al-tt-li>a:hover{color:var(--blood-text)!important}
+html body .wg-topbar li.wg-nav>a .wg-ico, html body .wg-topbar li.al-tt-li>a .wg-ico{display:none!important}
+html body .wg-topbar ul.left>li>a, html body .wg-topbar ul.right>li>a, html body .wg-topbar .al-theme>*{border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; color:var(--soft)!important}
+html body .wg-topbar ul.left>li>a:hover, html body .wg-topbar ul.right>li>a:hover{color:var(--blood-text)!important}
+html body .wg-topbar .wg-ico{background:none!important; border:0!important; box-shadow:none!important}
+html body .wg-topbar form.wg-fn-trigger{border:1px solid var(--line3)!important; border-radius:0!important; background:var(--panel)!important; box-shadow:none!important}
+html body .wg-topbar form.wg-fn-trigger input{font:500 11px/1 var(--f-sc)!important; color:var(--soft)!important}
+html body .wg-topbar .wg-fn-kbd{border-radius:0!important; border:1px solid var(--line3)!important; background:none!important; font:500 9px/1 var(--f-sc)!important; color:var(--muted)!important}
+html body .wg-topbar ul.left>li:first-child .avatar{border-radius:50%!important; border:1px solid var(--line3)!important; box-shadow:none!important}
+html body .wg-topbar ul ul, html body .wg-topbar .menu>ul{background:var(--panel)!important; border:1px solid var(--line3)!important; border-radius:0!important; box-shadow:0 20px 50px rgba(0,0,0,.6)!important}
+
+/* ---------- pulsanti e etichette ---------- */
+html body .al-kick{background:none!important; clip-path:none!important; padding:0!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.14em!important; text-transform:uppercase!important; color:var(--blood-text)!important}
+html body .al-kick::before{content:''; display:inline-block; width:6px; height:6px; margin-right:8px; background:var(--blood); vertical-align:1px}
+html body .wg-btn{border:1px solid var(--line3)!important; border-radius:0!important; background:none!important; box-shadow:none!important}
+html body .wg-btn span{background:none!important; font:700 10.5px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--soft)!important}
+html body .wg-btn .wg-bico{background:none!important; color:var(--blood-text)!important; border-radius:0!important}
+html body .wg-btn:hover{border-color:var(--blood)!important}
+html body .wg-btn:hover span{color:#fff!important; background:var(--blood)!important}
+html body .wg-btn:hover .wg-bico{background:var(--blood)!important; color:#fff!important}
+.ws-btn{display:inline-flex; align-items:center; height:42px; padding:0 18px; border:1px solid rgba(246,242,234,.35); background:transparent; font:700 11px/1 var(--f-sc); letter-spacing:.1em; text-transform:uppercase; color:#f6f2ea!important; text-decoration:none!important; transition:background .2s, border-color .2s}
+.ws-btn:hover{border-color:#f6f2ea; background:rgba(246,242,234,.08)}
+.ws-btn-main{border-color:var(--blood); background:var(--blood)}
+.ws-btn-main:hover{border-color:var(--blood-hi); background:var(--blood-hi)}
+
+/* ---------- capitoli in homepage: il numerale gigante ---------- */
+html body .board{counter-reset:wsch}
+html body .board>li.skin_tbl{counter-increment:wsch; position:relative; margin:110px 0 0!important; padding:0!important; background:none!important; border:0!important; box-shadow:none!important; border-radius:0!important}
+html body .board>li.skin_tbl:first-child{margin-top:90px!important}
+html body .board>li.skin_tbl::before, html body .board>li.skin_tbl::after{content:none!important}
+html body .board>li.skin_tbl>table.mback{width:100%!important; margin:0 0 30px!important}
+html body .board .mback_left, html body .board .mback_right{display:none!important}
+html body .board .mback_center{position:relative!important; display:grid!important; grid-template-columns:auto minmax(0, 1fr) auto; align-items:end!important; column-gap:22px; height:auto!important; margin:0!important; padding:0 0 18px!important; border:0!important; border-bottom:1px solid var(--line2)!important; background:none!important; text-align:left!important; overflow:visible!important; clip-path:none!important; border-radius:0!important}
+html body .board .mback_center::before{content:counter(wsch, upper-roman)!important; display:block!important; position:static!important; grid-row:1 / span 2; align-self:end; width:auto!important; height:auto!important; margin:0 0 -8px!important; transform:none!important; background:none!important; border:0!important; font:900 104px/.8 var(--f-head)!important; color:transparent!important; -webkit-text-stroke:1.5px var(--blood); text-stroke:1.5px var(--blood); -webkit-mask:none!important; mask:none!important; clip-path:none!important; opacity:1!important}
+html body .board .mback_center::after{content:''!important; position:absolute!important; left:auto!important; right:0!important; bottom:-4px!important; top:auto!important; width:30px!important; height:7px!important; inset:auto 0 -4px auto!important; transform:none!important; background:radial-gradient(circle at 3.5px 3.5px, var(--blood) 3.5px, transparent 4px) 0 0 / 11px 7px repeat-x!important; border:0!important; clip-path:none!important}
+html body .board .mtitle{position:relative!important; margin:0!important; padding:0!important; font:900 46px/.95 var(--f-head)!important; letter-spacing:-.01em!important; text-transform:uppercase!important; text-align:left!important; color:var(--text-strong)!important; background:none!important; -webkit-text-fill-color:currentColor!important; filter:none!important; text-shadow:3px 3px 0 var(--blood)}
+html body .board .mtitle a{color:inherit!important; -webkit-text-fill-color:currentColor!important}
+html body .board .mtitle::before{content:none!important}
+html body .board .mtitle::after{display:block!important; margin:12px 0 0!important; font:700 10.5px/1.3 var(--f-sc)!important; letter-spacing:.14em!important; text-transform:uppercase!important; color:var(--muted)!important; -webkit-text-fill-color:var(--muted)!important; text-shadow:none!important}
+html body .board .mtitle h1, html body .board .mtitle h2{font:inherit!important; margin:0!important; color:inherit!important}
+.ws-arc, .ws-ch-fold{display:none!important}
+html body .ws-ch-meta{grid-column:3; grid-row:1 / span 2; align-self:end; margin:0 0 4px!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase; color:var(--faint)!important; white-space:nowrap}
+html body .ws-ch-meta b{font-weight:700!important; color:var(--soft)!important}
+html body .ws-ch-meta .ws-ch-new{font-style:normal; color:var(--blood-text)!important}
+html body .board .mainbg{padding:0!important; background:none!important; border:0!important; box-shadow:none!important}
+html body .board .mainbg::before, html body .board .mainbg::after{content:none!important}
+
+/* ---------- i quadri delle sezioni: immagine, numero, titolo, piede ---------- */
+html body .board{counter-reset:wsch wscard}
+html body .board .big_list{display:grid!important; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px!important; margin:0!important; padding:0!important}
+html body .board .big_list>li.wg-card{counter-increment:wscard; position:relative!important; display:flex!important; flex-direction:column!important; min-width:0!important; margin:0!important; padding:0!important; overflow:hidden; border:1px solid var(--line2)!important; border-radius:0!important; background:var(--panel)!important; box-shadow:none!important; text-align:left!important; transform:none!important; transition:border-color .25s!important}
+html body .board .big_list>li.wg-card:hover{border-color:var(--line3)!important; transform:none!important; box-shadow:none!important}
+html body .board .big_list>li.wg-card::before{content:''!important; position:relative!important; inset:auto!important; display:block!important; order:-1; width:100%!important; height:auto!important; aspect-ratio:16/9; margin:0!important; border:0!important; border-radius:0!important; background:var(--panel3) var(--img) center / cover no-repeat!important; filter:grayscale(1) contrast(1.15) brightness(.62)!important; transform:none!important; transition:filter .4s!important; -webkit-mask:none!important; mask:none!important; opacity:1!important}
+html body .board .big_list>li.wg-card:hover::before{filter:grayscale(1) contrast(1.15) brightness(.8)!important}
+html body .board .big_list>li.wg-card::after{content:counter(wscard, decimal-leading-zero)!important; position:absolute!important; inset:14px auto auto 14px!important; width:auto!important; height:auto!important; padding:5px 7px!important; background:var(--blood)!important; border:0!important; box-shadow:none!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.04em; color:#fff!important; z-index:3; opacity:1!important; transform:none!important}
+html body .board .big_list>li.wg-card .wg-card-top{position:static!important; display:block!important; padding:18px 20px 0!important; background:none!important}
+html body .board .big_list>li.wg-card .wg-card-title{margin:0!important; padding:0!important; font:900 25px/1.02 var(--f-head)!important; letter-spacing:0!important; text-transform:uppercase!important; text-align:left!important; color:var(--text-strong)!important; text-shadow:2px 2px 0 var(--blood)!important; transform:none!important; writing-mode:horizontal-tb!important; position:static!important}
+html body .board .big_list>li.wg-card .wg-card-title a{color:inherit!important}
+html body .board .big_list>li.wg-card .wg-card-desc{position:static!important; opacity:1!important; visibility:visible!important; margin:0!important; padding:10px 0 18px!important; font:400 15px/1.5 var(--f-book)!important; color:var(--muted)!important; text-align:left!important}
+html body .board .big_list>li.wg-card .wg-card-bar{position:static!important; display:flex!important; align-items:center; gap:12px; min-width:0!important; max-width:none!important; margin:auto 0 0!important; padding:12px 20px 14px!important; opacity:1!important; visibility:visible!important; border:0!important; border-top:1px solid var(--line2)!important; background:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important}
+html body .board .big_list>li.wg-card .wg-ava{width:28px!important; height:28px!important; flex:0 0 28px!important; border-radius:50%!important; clip-path:none!important; border:1px solid var(--line3)!important; box-shadow:none!important}
+html body .board .big_list>li.wg-card .wg-last-title, html body .board .big_list>li.wg-card .wg-last-title a{font:700 13px/1.2 var(--f-text)!important; letter-spacing:0!important; text-transform:none!important; color:var(--text-strong)!important}
+html body .board .big_list>li.wg-card :is(.wg-last-when, .wg-last-who, .wg-last-empty){font:500 9.5px/1.3 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:uppercase!important; font-style:normal!important; color:var(--faint)!important}
+html body .board .big_list>li.wg-card .wg-last-who a{color:var(--blood-text)!important}
+html body .board .big_list>li.wg-card .wg-count{position:absolute!important; inset:14px 14px auto auto!important; display:block!important; padding:5px 7px!important; border:1px solid rgba(255,255,255,.25)!important; border-radius:0!important; background:rgba(0,0,0,.55)!important; font:700 9.5px/1 var(--f-sc)!important; letter-spacing:.06em; text-transform:uppercase; color:#f6f2ea!important; z-index:3}
+html body .board .big_list>li.wg-card .ws-card-seal, html body .board .big_list>li.wg-card .ws-enter{display:none!important}
+html body .wg-card.on .wg-card-title a::after{color:var(--blood-text)!important}
+
+/* le terre: un mosaico, la prima grande */
+html body .board>li.ws-realm .big_list{grid-template-columns:repeat(4, minmax(0, 1fr)); grid-auto-rows:220px; height:auto!important; border:0!important}
+html body .board>li.ws-realm .big_list>li.wg-card{display:block!important; flex:none!important; height:auto!important; cursor:pointer}
+html body .board>li.ws-realm .big_list>li.wg-card:first-child{grid-column:span 2; grid-row:span 2}
+html body .board>li.ws-realm .big_list>li.wg-card::before{position:absolute!important; inset:0!important; aspect-ratio:auto!important; height:100%!important}
+html body .board>li.ws-realm .big_list>li.wg-card .wg-card-top{position:absolute!important; left:0; right:0; bottom:0; z-index:2; padding:0 18px 16px!important; background:linear-gradient(0deg, rgba(8,8,8,.95), rgba(8,8,8,.55) 60%, transparent)!important}
+html body .board>li.ws-realm .big_list>li.wg-card .wg-card-title{color:#f6f2ea!important; font-size:22px!important}
+html body .board>li.ws-realm .big_list>li.wg-card:first-child .wg-card-title{font-size:54px!important; text-shadow:4px 4px 0 var(--blood)!important}
+html body .board>li.ws-realm .big_list>li.wg-card .wg-card-desc{display:none!important}
+html body .board>li.ws-realm .big_list>li.wg-card:first-child .wg-card-desc{display:block!important; max-width:520px; padding:10px 0 0!important; font:italic 400 17px/1.45 var(--f-book)!important; color:#ded9d0!important}
+html body .board>li.ws-realm .big_list>li.wg-card .ws-places{display:block; margin-top:8px; font:700 9.5px/1.4 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:#e9705f!important}
+html body .board>li.ws-realm .big_list>li.wg-card:not(:first-child) .ws-places{display:none}
+html body .board>li.ws-realm .big_list>li.wg-card .wg-card-bar{display:none!important}
+html body .board>li.ws-realm .big_list>li.wg-card::after{background:var(--vc, var(--blood))!important; color:#0b0b0b!important}
+html body .board>li.ws-realm .big_list>li.wg-card .wg-count{display:block!important}
+html body .board>li.ws-realm.ws-half .big_list, html body .board>li.ws-realm .big_list:not(:has(>li:nth-child(4))){grid-template-columns:repeat(2, minmax(0, 1fr)); grid-auto-rows:260px}
+html body .board>li.ws-realm .big_list:not(:has(>li:nth-child(4)))>li.wg-card:first-child{grid-column:auto; grid-row:auto}
+html body .board>li.ws-realm .big_list:not(:has(>li:nth-child(4)))>li.wg-card:first-child .wg-card-title{font-size:30px!important}
+
+/* ---------- registro e alleanze ---------- */
+html body .al-registry, html body .al-partners{margin-top:110px!important; padding:0!important; background:none!important; border:0!important; box-shadow:none!important}
+html body .al-registry .al-sec-head, html body .al-partners .al-pt-head{text-align:left!important; padding-bottom:16px!important; border-bottom:1px solid var(--line2)!important; margin-bottom:22px!important}
+html body .al-h2, html body .al-partners .al-pt-head h3{font:900 40px/1 var(--f-head)!important; letter-spacing:0!important; text-transform:uppercase!important; color:var(--text-strong)!important; text-shadow:3px 3px 0 var(--blood)!important; background:none!important; -webkit-text-fill-color:currentColor!important}
+html body .al-sec-head::after{content:none!important}
+html body .al-registry .al-reg-col{background:var(--panel)!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html body .al-box-h{font:700 10px/1 var(--f-sc)!important; letter-spacing:.14em!important; text-transform:uppercase!important; color:var(--blood-text)!important}
+html body .al-box-h::after{background:var(--line2)!important}
+html body .al3-seen-c, html body .al-pop .al3-stat{border:0!important; border-top:1px solid var(--line2)!important; border-radius:0!important; background:none!important; box-shadow:none!important; font:700 10px/1.3 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:uppercase!important; color:var(--muted)!important; text-align:left!important}
+html body .al3-seen-c b, html body .al-pop .al3-stat b{font:900 22px/1 var(--f-head)!important; color:var(--text-strong)!important; margin-right:6px}
+html body .al3-nw{background:var(--panel2)!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important; animation:none!important}
+html body .al3-nw::before, html body .al3-nw::after, html body .al3-nw .al-crest, html body .al3-nw-k svg{display:none!important}
+html body .al3-nw-id b{font:900 22px/1.05 var(--f-head)!important; text-transform:uppercase!important; color:var(--text-strong)!important; background:none!important; -webkit-text-fill-color:currentColor!important}
+html body .al-pop-k{width:8px!important; height:8px!important; min-width:0!important; border-radius:0!important; font-size:0!important; background:var(--vc, var(--blood))!important; box-shadow:none!important; border:0!important; color:transparent!important}
+html body .al-pop-row{grid-template-columns:10px 1fr 90px 22px!important}
+html body .al-pop-name{font:600 14px/1.2 var(--f-text)!important; text-align:left!important; color:var(--soft)!important}
+html body .al-pop-bar{height:3px!important; border-radius:0!important; background:var(--line2)!important; box-shadow:none!important}
+html body .al-pop-bar i{border-radius:0!important}
+html body .al-pt, html body .al-pt-empty{border:1px dashed var(--line3)!important; border-radius:0!important; background:none!important; font:700 9.5px/1 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--faint)!important}
+
+/* ---------- le fasce delle pagine interne: immagine a sinistra del titolo ---------- */
+html body .ws-band{position:relative; z-index:1; display:grid!important; grid-template-columns:minmax(0, 1fr); align-items:end; min-height:clamp(300px, 44vh, 440px)!important; margin:0 0 34px!important; overflow:hidden; background:#0b0b0b!important; box-shadow:none!important; width:auto!important}
+html body .ws-band-bg{position:absolute!important; inset:0 0 0 38%!important; z-index:-2; background-position:center 40%!important; background-size:cover!important; filter:grayscale(1) contrast(1.15) brightness(.62)!important; animation:none!important}
+html body .ws-band-veil{position:absolute!important; inset:0!important; z-index:-1; background:linear-gradient(90deg, #0b0b0b 38%, rgba(11,11,11,.55) 62%, rgba(11,11,11,.15))!important}
+html body .ws-band-veil::before, html body .ws-band-veil::after, html body .ws-band-frame{display:none!important}
+html body .ws-band-in{width:min(var(--ws-in), calc(100% - 64px))!important; margin:0 auto!important; padding:96px 0 40px!important}
+html body .ws-band ul.nav, html body .ws-band ul.nav a, html body .ws-band ul.nav li{font:700 10px/1.5 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important; text-align:left!important}
+html body .ws-band ul.nav li:last-child, html body .ws-band ul.nav li:last-child a{color:var(--blood-text)!important}
+html body .ws-band ul.nav img{display:none!important}
+html body .ws-band .wg-sec-head{display:grid!important; grid-template-columns:minmax(0, 1fr) auto; align-items:end; gap:24px; text-align:left!important; background:none!important; border:0!important; padding:0!important; margin:14px 0 0!important}
+html body .ws-band .wg-sec-text h2, html body .ws-band .mtitle, html body .ws-band-title b, html body .ws-band table.av-thead .mtitle{margin:0!important; padding:0!important; font:900 clamp(46px, 6vw, 88px)/.92 var(--f-head)!important; letter-spacing:-.01em!important; text-transform:uppercase!important; text-align:left!important; color:#f6f2ea!important; background:none!important; -webkit-text-fill-color:currentColor!important; filter:none!important; text-shadow:4px 4px 0 var(--blood)!important}
+html body .ws-band .wg-sec-text p, html body .ws-band table.av-thead .mtitle h2.mdesc{display:block!important; margin:16px 0 0!important; max-width:640px; font:italic 400 19px/1.45 var(--f-book)!important; letter-spacing:0!important; text-transform:none!important; text-align:left!important; color:#ded9d0!important; -webkit-text-fill-color:currentColor!important; text-shadow:none!important}
+html body .ws-band .ws-places{display:block; margin-top:10px; font:700 10px/1.5 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:#e9705f!important}
+html body .ws-band .ws-places i{font-size:7px; color:rgba(233,112,95,.6)}
+html body .ws-band .wg-sec-meta, html body .ws-band .wg-sec-meta em{font:italic 400 15px/1.4 var(--f-book)!important; color:#a9a39a!important}
+html body .ws-band .wg-sec-link, html body .ws-band .wg-sec-acts a{border:1px solid rgba(246,242,234,.3)!important; border-radius:0!important; background:none!important; box-shadow:none!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:#f6f2ea!important}
+html body .ws-band .al-crest{display:none!important}
+html body .ws-band table.av-thead, html body .ws-band table.av-thead td{background:none!important; border:0!important; box-shadow:none!important; text-align:left!important; padding:0!important}
+html body .ws-band table.av-thead{width:100%!important; margin:18px 0 0!important}
+html body .ws-band table.av-thead .mback_left, html body .ws-band table.av-thead .mback_right{display:none!important}
+html body .ws-band table.av-thead .mtitle::before, html body .ws-band table.av-thead .mtitle::after, html body .ws-band table.av-thead .mback_center::before, html body .ws-band table.av-thead .mback_center::after{content:none!important; display:none!important}
+html body .ws-band table.av-thead .mtitle h2.mdesc::before, html body .ws-band table.av-thead .mtitle h2.mdesc::after{content:none!important}
+html body .ws-band-title span{font:700 10px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important}
+
+/* ---------- elenco delle discussioni ---------- */
+html body#forum .forum .bb, html body#forum .forum ol.big_list>li, html body#forum .forum table.mback{border-radius:0!important; box-shadow:none!important}
+html body#forum .forum h3.web a{font:900 21px/1.1 var(--f-head)!important; letter-spacing:0!important; text-transform:uppercase!important; color:var(--text-strong)!important}
+html body#forum .forum h4.desc{font:italic 400 15px/1.4 var(--f-book)!important; color:var(--muted)!important}
+html body#forum .forum :is(.xx, .zz, .yy, .when, .who, small){font-family:var(--f-sc)!important; letter-spacing:.04em}
+html body .navsub{border-color:var(--line2)!important}
+html body select, html body input[type=text], html body textarea{border-radius:0!important}
+
+/* ---------- le cantonate e gli ornamenti del motore: via ---------- */
+.ws-cx-index::before, .ws-reg::before, .ws-rg::before, .ws-hs-head::before{content:none!important}
+html body .al-crest:not(.al-crest-sm){box-shadow:none!important}
+
+/* ---------- la barra destra: punti ---------- */
+html body .al-rail{top:50%!important; bottom:auto!important; transform:translateY(-50%)!important; padding:6px 4px!important; gap:2px!important; background:none!important; border:0!important; box-shadow:none!important; border-radius:0!important}
+html body .al-rail .al-rail-btn{width:26px!important; height:26px!important; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; color:var(--faint)!important}
+html body .al-rail .al-rail-btn span{font:700 0/1 var(--f-sc)!important}
+html body .al-rail .al-rail-jump span::before{content:''; display:block; width:7px; height:7px; margin:auto; border-radius:50%; background:currentColor}
+html body .al-rail .al-rail-jump.is-on{color:var(--blood)!important; box-shadow:none!important}
+html body .al-rail .al-rail-jump.is-on span::before{width:11px; height:11px; box-shadow:0 0 0 3px rgba(var(--blood-rgb),.3)}
+html body .al-rail .al-rail-cast{margin-bottom:8px!important; border:1px solid var(--line3)!important; color:var(--soft)!important; border-radius:50%!important}
+html body .al-rail .al-rail-btn::before{border:1px solid var(--line3)!important; border-radius:0!important; background:var(--panel)!important; color:var(--soft)!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.06em!important}
+
+/* ---------- il pannello del personaggio, a sinistra dopo la barra ---------- */
+html body .al-side-tab{left:16px!important; top:auto!important; bottom:120px!important; z-index:45!important; width:44px!important; height:44px!important; min-height:0!important; padding:0!important; display:grid!important; place-items:center; border-radius:0!important; background:none!important; border:1px solid var(--line3)!important; box-shadow:none!important; writing-mode:horizontal-tb!important; transform:none!important}
+html body .al-side-tab .al-tab-l{display:none!important}
+html body .al-side-tab:hover{border-color:var(--blood)!important}
+html body .al-tab-k{font:900 18px/1 var(--f-head)!important; color:var(--blood-text)!important; text-shadow:none!important}
+html body .al-tab-l{font:700 9px/1 var(--f-sc)!important; letter-spacing:.1em!important; color:var(--muted)!important}
+html body .al-side{left:var(--side); background:var(--panel)!important; border-right:1px solid var(--line2)!important; box-shadow:20px 0 50px rgba(0,0,0,.5)!important}
+html body .al-side-head{font:700 10.5px/1 var(--f-sc)!important; letter-spacing:.12em!important; color:var(--blood-text)!important}
+html body .al-me-pic{border-radius:0!important; clip-path:none!important; box-shadow:none!important; border:1px solid var(--line3)!important}
+html body .al-me-pic::before, html body .al-me-pic::after, html body .al-me-pic .al-crest{display:none!important}
+html body .al-me-name b{font:900 22px/1.05 var(--f-head)!important; text-transform:uppercase!important; letter-spacing:0!important}
+html body .al-me-sh{font:700 10px/1 var(--f-sc)!important; letter-spacing:.12em!important; color:var(--blood-text)!important}
+
+/* ---------- i messaggi: ritratto grande a sinistra, la scheda sotto ---------- */
+html body#topic .topic li.post{margin:0 0 26px!important; border:1px solid var(--line2)!important; border-radius:0!important; background:var(--panel)!important; box-shadow:none!important; overflow:visible}
+html body#topic .topic li.post::before, html body#topic .topic li.post::after{content:none!important}
+html body#topic .topic li.post>table{background:none!important; border:0!important; box-shadow:none!important}
+html body#topic li.post td.left.al-has-pc, html body#topic li.post td.left.al3-has-ac{width:360px!important; min-width:360px!important; max-width:360px!important; box-sizing:border-box!important; padding:30px 28px 30px!important; vertical-align:top!important; background:var(--panel2)!important; border:0!important; border-right:1px solid var(--line2)!important}
+html body#topic li.post td.right{padding:40px 52px 36px!important; vertical-align:top!important}
+html body#topic .al-pc{position:sticky; top:84px; display:block!important; text-align:left!important}
+html body#topic .al-pc-pic{position:relative!important; width:100%!important; max-width:none!important; height:auto!important; aspect-ratio:2 / 3!important; margin:0 0 18px!important; padding:0!important; border:1px solid var(--line3)!important; border-radius:0!important; background:var(--panel3)!important; box-shadow:none!important; clip-path:none!important; overflow:hidden!important}
+html body#topic .al-pc-pic img{position:absolute!important; inset:0!important; width:100%!important; height:100%!important; max-height:none!important; object-fit:cover; object-position:50% 18%; clip-path:none!important; border:0!important; filter:none!important}
+html body#topic .al-pc-pic::before, html body#topic .al-pc-pic::after, html body#topic .al-pc-pic .al-crest{display:none!important; content:none!important}
+html body#topic .al-pc-name{display:block!important; margin:0 0 6px!important}
+html body#topic .al-pc-name a, html body#topic .al-pc-name>span{display:block!important; padding:0!important; background:none!important; -webkit-text-fill-color:currentColor!important; filter:none!important; font:900 30px/1 var(--f-head)!important; letter-spacing:0!important; text-transform:uppercase!important; color:var(--text-strong)!important; text-shadow:3px 3px 0 var(--blood)!important; clip-path:none!important}
+html body#topic .al-pc-name small{display:block; margin-top:10px; font:700 9.5px/1.4 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body#topic .al-pc-acc{justify-content:flex-start!important; margin-top:18px!important; padding-top:14px!important; border-top:1px solid var(--line2)!important; font:400 13px/1.3 var(--f-text)!important}
+html body#topic .al-pc-acc img{width:22px!important; height:22px!important; border-radius:50%!important}
+html body#topic .al-pc-acc b{color:var(--blood-text)!important}
+html body#topic .al-pc-acc em{flex:none!important; margin-left:auto!important; padding:4px 6px!important; border:1px solid var(--line3)!important; border-radius:0!important; background:none!important; font:700 8.5px/1 var(--f-sc)!important; font-style:normal!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body#topic .al-pc-acc{display:flex!important; flex-wrap:nowrap!important; align-items:center!important; gap:8px!important}
+html body#topic .al-pc-bars:empty{display:none}
+html body#topic .post .color, html body#topic .post .color p, html body#topic .post .color div, html body#topic .al3-game .av-narr{font:400 18px/1.8 var(--f-book)!important; color:var(--text)!important}
+html body#topic .al3-game .av-narr::first-letter{float:left; margin:8px 12px 0 0!important; padding:0!important; font:900 3.6em/.78 var(--f-head)!important; color:var(--blood)!important; background:none!important; border:0!important; box-shadow:none!important; text-shadow:none!important}
+html body#topic .av-say{font-style:italic; color:var(--text-strong)}
+html body#topic .al3-pbar{padding:0 0 14px!important; margin:0 0 22px!important; border:0!important; border-bottom:1px solid var(--line2)!important; background:none!important}
+html body#topic .al3-pbar *{font-family:var(--f-sc)!important; font-size:10px!important; letter-spacing:.06em!important; text-transform:uppercase!important}
+html body#topic .av-rib, html body#topic .av-rib-b{border-color:var(--line2)!important; background:none!important; box-shadow:none!important}
+html body#topic .av-rib i, html body#topic .av-rib-b i{background:var(--line2)!important}
+html body#topic .av-rib-n{border:0!important; background:var(--blood)!important; color:#fff!important; font:700 10px/1 var(--f-sc)!important; box-shadow:none!important; border-radius:0!important}
+html body#topic .av-rib *{font-family:var(--f-sc)!important; letter-spacing:.06em!important}
+html body .al3-sum{background:var(--panel)!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html body .al3-sum h3{font:900 28px/1 var(--f-head)!important; text-transform:uppercase!important; letter-spacing:0!important; text-shadow:2px 2px 0 var(--blood)}
+html body .al3-sum-facts>div{background:none!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html body .al3-sum-facts span{font:700 9px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body .al3-sum-facts svg{color:var(--blood-text)!important}
+html body .al3-sum-p{background:var(--panel2)!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html body .al3-sum-pic, html body .al3-sum-pic img{border-radius:0!important; clip-path:none!important; box-shadow:none!important}
+html body a.wg-back{border:1px solid var(--line2)!important; border-radius:0!important; background:none!important; box-shadow:none!important}
+
+/* ---------- la scheda nel post: attributi, azioni, Tensione, Bilancia ---------- */
+.ws-fd{margin:16px 0 0; text-align:left}
+.ws-fd-top{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 10px; padding:0 0 12px; border-bottom:1px solid var(--line2)}
+.ws-fd-top b{font:700 10.5px/1 var(--f-sc); letter-spacing:.1em; text-transform:uppercase; color:var(--blood-text)}
+.ws-fd-top span{font:700 9.5px/1 var(--f-sc); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.ws-fd-attrs{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0; margin:12px 0 0; border:1px solid var(--line2)}
+.ws-fd-attr{padding:10px 9px 8px; min-width:0}
+.ws-fd-attr+.ws-fd-attr{border-left:1px solid var(--line2)}
+.ws-fd-ah{display:flex; align-items:baseline; justify-content:space-between; margin:0 0 8px; padding:0 0 7px; border-bottom:1px solid var(--line2)}
+.ws-fd-ah b{flex:none; font:900 15px/1 var(--f-head); text-transform:uppercase; color:var(--text-strong)}
+.ws-fd-ah em{margin-left:auto; padding-left:6px; font:700 12px/1 var(--f-sc); font-style:normal; color:var(--blood-text)}
+.ws-fd-act{display:flex; flex-direction:column; gap:3px; margin:0 0 6px}
+.ws-fd-act span{overflow:hidden; font:600 9px/1.1 var(--f-sc); letter-spacing:.02em; text-transform:uppercase; color:var(--soft); white-space:nowrap; text-overflow:ellipsis}
+.ws-fd-act.is-zero span{color:var(--faint)}
+.ws-pips{display:flex; gap:3px}
+.ws-pips i{width:9px; height:9px; border:1px solid var(--line3); background:none}
+.ws-pips i.on{border-color:var(--blood); background:var(--blood)}
+.ws-fd-row{display:flex; align-items:center; gap:10px; margin:12px 0 0}
+.ws-fd-k{font:700 9.5px/1 var(--f-sc); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.ws-fd-row em{margin-left:auto; font:700 10px/1 var(--f-sc); font-style:normal; color:var(--soft)}
+.ws-pips.is-stress{gap:2px}
+.ws-pips.is-stress i{width:12px; height:8px}
+.ws-bal{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:8px; margin:12px 0 0}
+.ws-bal-a, .ws-bal-b{font:700 9px/1 var(--f-sc); letter-spacing:.04em; text-transform:uppercase; color:var(--faint)}
+.ws-bal-a.is-on, .ws-bal-b.is-on{color:var(--text-strong)}
+.ws-bal-s{position:relative; display:flex; justify-content:space-between; align-items:center; height:12px}
+.ws-bal-s::before{content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--line3)}
+.ws-bal-s i{position:relative; width:5px; height:5px; border-radius:50%; background:var(--line3)}
+.ws-bal-s i.mid{width:1px; height:12px; border-radius:0; background:var(--muted)}
+.ws-bal-s i.on{width:11px; height:11px; border-radius:0; background:var(--blood); transform:rotate(45deg)}
+.ws-bal.is-big .ws-bal-a, .ws-bal.is-big .ws-bal-b{font-size:10.5px}
+.ws-fd-gifts{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0}
+.ws-fd-gifts span{padding:5px 8px; border:1px solid var(--blood); font:700 9.5px/1 var(--f-sc); letter-spacing:.06em; text-transform:uppercase; color:var(--blood-text)}
+.ws-fd-dl{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px 20px; margin:16px 0 0}
+.ws-fd-dl div{padding-top:8px; border-top:1px solid var(--line2)}
+.ws-fd-dl dt{font:700 9.5px/1 var(--f-sc); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.ws-fd-dl dd{margin:5px 0 0; font:400 15px/1.4 var(--f-book); color:var(--text-strong)}
+.ws-fd.is-full .ws-fd-act span{font-size:10.5px}
+.ws-fd.is-full .ws-fd-ah b{font-size:20px}
+
+/* ---------- manuale, casate, regioni (v12): titoli in Playfair ---------- */
+.ws-cx-hero h1, .ws-hs-id h1{font:900 clamp(40px, 5vw, 72px)/.95 var(--f-head)!important; text-transform:uppercase!important; letter-spacing:-.01em!important; text-shadow:4px 4px 0 var(--blood)!important}
+.ws-cx-part h2{font:900 26px/1.05 var(--f-head)!important; text-transform:uppercase!important}
+.ws-cx-part h2 i{color:var(--blood-text)!important}
+.ws-cx-index-h h2, .ws-reg-h h2{font:900 34px/1 var(--f-head)!important; text-transform:uppercase!important; text-shadow:3px 3px 0 var(--blood)}
+.ws-cx-ch b{font:900 17px/1.05 var(--f-head)!important; text-transform:uppercase!important}
+.ws-cx-card > b{font:700 18px/1.2 var(--f-head)!important}
+.ws-cx-initial{font:900 140px/1 var(--f-head)!important; color:transparent!important; -webkit-text-stroke:1.5px rgba(194,58,43,.6)}
+.ws-cx-part > p.is-lead::first-letter, .ws-hs-story p.is-lead::first-letter, .ws-rg-pane p.is-lead::first-letter{font:900 64px/.78 var(--f-head)!important; color:var(--blood)!important}
+.ws-hcard-t b{font:900 19px/1.05 var(--f-head)!important; text-transform:uppercase}
+.ws-rg-nav .ws-cx-k{font:900 18px/1 var(--f-head)!important; letter-spacing:0!important; text-transform:uppercase!important}
+.ws-rg-nav .ws-cx-k::before{background:var(--rc)!important}
+.ws-rg-stats b{font:900 34px/1 var(--f-head)!important}
+.ws-cx-k::before{border-radius:0!important; background:var(--blood)!important}
+.ws-hr i b{background:var(--blood)!important}
+
+/* ---------- piccoli schermi ---------- */
+@media screen and (max-width: 860px){
+ html body.wg-has-rail{padding-left:0!important}
+ html:root body .wg-topbar.wg-topbar.wg-topbar{left:0!important; padding:0 12px!important}
+ html body nav.wg-rail, html body nav.wg-rail:hover{width:auto!important; height:58px; top:auto!important; padding:0 8px!important; border-right:0!important; border-top:1px solid var(--line2)!important}
+ html body .al-side{left:0!important}
+ html body .al-side-tab{left:auto!important; right:12px!important; bottom:74px!important; background:var(--panel)!important}
+ html body .wg-topbar a.al-brand, html body .wg-topbar li.wg-nav{display:none!important}
+ html body .wg-topbar .menuwrap{height:58px!important; align-items:center!important; overflow:hidden}
+ html body .wg-topbar .menuwrap>ul{height:58px!important; align-items:center!important; flex-wrap:nowrap!important}
+ html body .wg-topbar .menuwrap>ul>li{height:auto!important}
+ html body .wg-topbar .menuwrap .left>li.av-m-account:first-child .avatar, html body .wg-topbar .menuwrap .left>li.av-m-account:first-child:hover .avatar, html body .wg-topbar .menuwrap .left>li.av-m-account:first-child .avatar img{width:30px!important; height:30px!important; min-width:0!important; margin:0!important; top:auto!important; transform:none!important}
+ html body .wg-topbar li.av-m-account .nick{font:700 10px/1 var(--f-sc)!important; letter-spacing:.08em!important}
+ html body .board .mback_center{grid-template-columns:auto minmax(0, 1fr)}
+ html body .board .mback_center::before{font-size:72px!important}
+ html body .board .mtitle{font-size:32px!important}
+ html body .ws-ch-meta{display:none}
+ html body .board>li.ws-realm .big_list{grid-template-columns:1fr 1fr; grid-auto-rows:170px}
+ html body .board>li.ws-realm .big_list>li.wg-card:first-child{grid-column:1 / -1; grid-row:span 2}
+ html body .board>li.ws-realm .big_list>li.wg-card:first-child .wg-card-title{font-size:36px!important}
+ html body#topic li.post td.left.al-has-pc, html body#topic li.post td.left.al3-has-ac{width:auto!important; padding:20px!important; border-right:0!important; border-bottom:1px solid var(--line2)!important}
+ html body#topic li.post td.right{padding:24px 20px!important}
+ html body#topic .al-pc-pic{max-width:260px!important}
+ html body .ws-band-bg{inset:0!important}
+ html body .ws-band-veil{background:linear-gradient(0deg, #0b0b0b 20%, rgba(11,11,11,.45))!important}
+ html body .ws-band-in{width:calc(100% - 40px)!important; padding-top:90px!important}
+}
+
+/* ---------- la scheda del personaggio (pagina della scheda) ---------- */
+html body .al3-sheet{border:1px solid var(--line2)!important; border-radius:0!important; background:var(--panel)!important; box-shadow:none!important; overflow:hidden}
+html body .al3-sheet::before, html body .al3-sheet::after{content:none!important}
+html body .al3-sh-hero{display:grid!important; grid-template-columns:300px minmax(0, 1fr)!important; gap:36px!important; padding:36px!important; background:var(--panel2)!important; border:0!important; border-bottom:1px solid var(--line2)!important; box-shadow:none!important}
+html body .al3-sh-hero::before, html body .al3-sh-hero::after{content:none!important}
+html body .al3-sh-hero figure.av-pic{width:100%!important; height:auto!important; aspect-ratio:2/3; margin:0!important; border:1px solid var(--line3)!important; border-radius:0!important; box-shadow:none!important; clip-path:none!important; transform:none!important; overflow:hidden}
+html body .al3-sh-hero figure.av-pic img{width:100%!important; height:100%!important; object-fit:cover; object-position:50% 18%; border-radius:0!important}
+html body .al3-sh-hero figure.av-pic .al-crest, html body .al3-sh-hero figure.av-pic::before, html body .al3-sh-hero figure.av-pic::after{display:none!important}
+html body .al3-sh-id h2{margin:12px 0 0!important; font:900 clamp(38px, 4.4vw, 64px)/.92 var(--f-head)!important; letter-spacing:-.01em!important; text-transform:uppercase!important; color:var(--text-strong)!important; text-shadow:4px 4px 0 var(--blood)!important; background:none!important; -webkit-text-fill-color:currentColor!important}
+html body .al3-sh-id h2::first-letter{color:inherit!important; font:inherit!important; float:none!important; margin:0!important}
+html body .al3-sh-sub{margin:16px 0 0!important; font:700 10.5px/1.4 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--blood-text)!important}
+html body .al3-sh-id blockquote{margin:20px 0 0!important; padding:4px 0 4px 18px!important; border:0!important; border-left:2px solid var(--blood)!important; border-radius:0!important; background:none!important; font:italic 400 19px/1.45 var(--f-book)!important; color:var(--soft)!important}
+html body .al3-ids{display:grid!important; grid-template-columns:repeat(3, minmax(0, 1fr))!important; gap:0!important; margin:24px 0 0!important; border-top:1px solid var(--line2)!important; border-left:1px solid var(--line2)!important}
+html body .al3-idt{display:block!important; padding:12px 14px!important; border:0!important; border-right:1px solid var(--line2)!important; border-bottom:1px solid var(--line2)!important; border-radius:0!important; background:none!important; box-shadow:none!important}
+html body .al3-idt svg{display:none!important}
+html body .al3-idt span{display:block!important; margin:0 0 6px!important; font:700 9px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body .al3-idt b{font:600 15px/1.3 var(--f-text)!important; color:var(--text-strong)!important}
+html body a.al3-idt:hover{background:var(--panel3)!important}
+html body .al3-traits{display:grid!important; grid-template-columns:1fr 1fr!important; gap:20px!important; margin:20px 0 0!important}
+html body .al3-traits span{display:flex!important; align-items:center; gap:8px; font:700 9px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body .al3-traits span svg{display:none!important}
+html body .al3-traits span::before{content:''; width:6px; height:6px; background:var(--blood)}
+html body .al3-traits p{margin:8px 0 0!important; font:400 17px/1.45 var(--f-book)!important; color:var(--text-strong)!important}
+html body .al3-sh-tabs{padding:0 36px!important; border-bottom:1px solid var(--line2)!important}
+html body .al3-tabbar{gap:0!important; border-bottom:1px solid var(--line2)!important; background:none!important}
+html body .al3-tab{padding:22px 16px 14px!important; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; font:700 10.5px/1 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body .al3-tab svg{display:none!important}
+html body .al3-tab[aria-selected=true]{color:var(--text-strong)!important; box-shadow:inset 0 -2px 0 var(--blood)!important}
+html body .al3-pane{padding:24px 0 30px!important}
+html body .al3-pane p{font:400 17px/1.75 var(--f-book)!important; color:var(--text)!important}
+html body .al3-sh-sec{margin:0!important; padding:30px 36px!important; border:0!important; border-top:1px solid var(--line2)!important; background:none!important; box-shadow:none!important}
+html body .al3-sh-sec:first-of-type{border-top:0!important}
+html body .al3-sh-sec .al-box-h{display:flex!important; align-items:center; gap:10px; margin:0 0 20px!important; font:900 26px/1 var(--f-head)!important; letter-spacing:0!important; text-transform:uppercase!important; color:var(--text-strong)!important; text-shadow:2px 2px 0 var(--blood)}
+html body .al3-sh-sec .al-box-h svg{display:none!important}
+html body .al3-sh-sec .al-box-h::after{content:''; flex:1; height:1px; background:var(--line2)}
+html body .al3-sh-sec .av-ft p{font:400 17px/1.7 var(--f-book)!important; color:var(--text)!important}
+html body .al3-sh-sec .av-ft h4{font:700 10px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--blood-text)!important}
+html body .al3-note{font:italic 400 14px/1.5 var(--f-book)!important; color:var(--muted)!important}
+html body .ws-sys .ws-fd.is-full .ws-fd-attrs{margin-top:16px}
+html body .ws-sys .ws-fd.is-full .ws-fd-attr{padding:16px 16px 12px}
+html body .ws-sys .ws-fd.is-full .ws-fd-act{flex-direction:row; align-items:center; justify-content:space-between; margin:0 0 9px}
+html body .ws-sys .ws-pips i{width:11px; height:11px}
+html body .ws-sys .ws-pips.is-stress i{width:16px; height:10px}
+html body .ws-sys .ws-fd-top b{font-size:12px}
+html body .ws-sys .ws-fd-top span{font-size:11px}
+html body .av-conns{gap:12px!important}
+html body .av-conns>*{border:1px solid var(--line2)!important; border-radius:0!important; background:var(--panel2)!important; box-shadow:none!important}
+html body .av-conns svg{color:var(--blood-text)!important}
+html body .av-conns b, html body .av-conns strong{font:900 19px/1.15 var(--f-head)!important; text-transform:uppercase!important; letter-spacing:0!important; color:var(--text-strong)!important}
+html body .av-conns p, html body .av-conns span{font-family:var(--f-book)!important}
+html body .al3-sh-foot{padding:16px 36px!important; border-top:1px solid var(--line2)!important; background:var(--panel2)!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html body .al3-sh-foot svg{display:none!important}
+html body .al3-sh-foot b{color:var(--blood-text)!important}
+@media screen and (max-width: 860px){
+ html body .al3-sh-hero{grid-template-columns:1fr!important; padding:20px!important; gap:20px!important}
+ html body .al3-sh-hero figure.av-pic{max-width:260px}
+ html body .al3-ids{grid-template-columns:1fr 1fr!important}
+ html body .al3-sh-tabs, html body .al3-sh-sec{padding-left:20px!important; padding-right:20px!important}
+ html body .ws-sys .ws-fd-attrs{grid-template-columns:1fr}
+ html body .ws-sys .ws-fd-attr+.ws-fd-attr{border-left:0; border-top:1px solid var(--line2)}
+}
+html body .ws-fd, html body .ws-fd *{text-align:left}
+html body .ws-fd .ws-fd-attr>*, html body .ws-fd .ws-fd-dl>div{margin-left:0!important; margin-right:0!important; max-width:none!important}
+html body .ws-fd .ws-fd-dl>div{display:block!important}
+html body .ws-fd .ws-fd-dl dt, html body .ws-fd .ws-fd-dl dd{display:block!important; float:none!important; width:auto!important; text-align:left!important}
+html body .ws-fd .ws-fd-dl dt::after{content:none!important}
+html body .ws-band .wg-sec-text h2::before, html body .ws-band .wg-sec-text h2::after{content:none!important; display:none!important}
+html body .ws-band .wg-sec-text h2::first-letter{color:inherit!important; font:inherit!important; float:none!important; margin:0!important}
+html body .ws-band .wg-sec-text h2{font-size:clamp(46px, 5.4vw, 80px)!important}
+html body .navsub :is(input[type=submit], button[type=submit]), html body form :is(input.forminput[type=submit]){transform:none!important; clip-path:none!important; border:1px solid var(--blood)!important; border-radius:0!important; background:var(--blood)!important; box-shadow:none!important; font:700 10px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:#fff!important}
+html body .navsub:has(select){border-left:1px solid var(--line2)!important}

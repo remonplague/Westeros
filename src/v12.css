@@ -229,3 +229,9 @@ html.wg-light .ws-cx-code{background:var(--panel2)}
  .ws-cx-foot{grid-template-columns:1fr}
  .ws-cx-go.is-next{text-align:left}
 }
+.ws-hs-tri{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:16px}
+.ws-hs-tri>div{padding:10px 12px; border:1px solid var(--line2)}
+.ws-hs-tri small{display:block; font:500 9.5px/1 var(--f-sc); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.ws-hs-tri b{display:block; margin-top:6px; font:500 20px/1 var(--f-display); color:var(--text-strong); text-transform:capitalize}
+.ws-hs-tri b i{font-style:normal; font-size:13px; color:var(--faint)}
+.ws-hs-tri .is-hot b{color:var(--red)}
