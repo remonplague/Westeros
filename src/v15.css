@@ -1,0 +1,283 @@
+/* =====================================================================
+   CRONACHE v15 - "Cenere": il sito si spoglia
+   Grigio cenere e ferro, immagini in bianco e nero, un solo accento (ottone spento).
+   Tre caratteri: Cormorant Garamond per i titoli, Alegreya per il testo, IBM Plex Mono per le etichette.
+   Via cantonate, stemmi sui capitoli, losanghe, pozze di luce, nebbia, braci, uccelli e oro in rilievo.
+   I filetti prendono il colore di --acc-rgb, che qui diventa un grigio caldo: l'ottone resta solo dove serve.
+   ===================================================================== */
+
+/* ---------- identita' ---------- */
+:root, html body{
+ --page:#151413; --frame:#151413; --panel:#1b1a18; --panel2:#201f1c; --panel3:#272522; --tile:#2d2b28; --head:#151413;
+ --line:#252321; --line2:#2e2c29; --line3:#45413c;
+ --text:#d5d0c7; --text-strong:#f2eee7; --soft:#e1dcd3; --muted:#958f86; --dim:#878178; --faint:#66615b;
+ --brass:#b59b69; --brass-text:#c9b285; --brass-rgb:181,155,105;
+ --gold:var(--brass); --gold-text:var(--brass-text); --gold-hi:#dcc79d; --gold-lo:#7a6744;
+ --acc:var(--brass); --acc-rgb:150,143,132; --on-acc:#151413;
+ --wax:#8f7a52; --wax2:#b59b69; --red:#a2453a; --rose:#b65d4b; --lapis:#5f6f80; --lapis2:#7c8a9a;
+ --ink:#151413; --ink-rgb2:21,20,19; --veil:rgba(21,20,19,.94);
+ --photo:grayscale(1) contrast(1.05) brightness(.62);
+ --f-goth:'Cormorant Garamond', Georgia, serif; --f-title:var(--f-goth); --f-heavy:var(--f-goth); --f-card:var(--f-goth);
+ --f-glyph:var(--f-goth); --f-fell:var(--f-goth); --f-black:var(--f-goth);
+ --f-display:'Cormorant Garamond', Georgia, serif; --f-quote:var(--f-display);
+ --f-book:'Alegreya', Georgia, serif; --f-text:'Alegreya Sans', 'Segoe UI', Arial, sans-serif; --f-thin:var(--f-text);
+ --f-sc:'IBM Plex Mono', ui-monospace, 'Courier New', monospace; --f-mono:var(--f-sc);
+ --glow:none; --halo:0 0 0 1px rgba(var(--acc-rgb),.3);
+ --grain:none; --hatch:none; --bg-pat:none;
+ --hero-title:#f2eee7; --hero-sub:#d5d0c7;
+ --t-loz-d:none; --t-loz-l:none;
+}
+html.wg-light, html.wg-light body{
+ --page:#edeae4; --frame:#edeae4; --panel:#f6f4f0; --panel2:#f1eee9; --panel3:#e6e2db; --tile:#ddd8d0; --head:#edeae4;
+ --line:#dedad3; --line2:#d2cdc4; --line3:#a9a297;
+ --text:#2c2925; --text-strong:#151310; --soft:#24211d; --muted:#6d675e; --dim:#746e65; --faint:#8a847a;
+ --brass:#8a6c39; --brass-text:#7a5e2e; --brass-rgb:138,108,57;
+ --gold:var(--brass); --gold-text:var(--brass-text); --gold-hi:#6f5428; --gold-lo:#a98c5a;
+ --acc-rgb:120,113,103; --on-acc:#f6f4f0;
+ --wax:#8a6c39; --wax2:#8a6c39;
+ --ink:#edeae4; --ink-rgb2:237,234,228; --veil:rgba(237,234,228,.92);
+ --photo:grayscale(1) contrast(1.02) brightness(.95);
+}
+
+/* ---------- la pagina: piatta, niente trame, niente luci ---------- */
+html, html body, html.wg-light, html.wg-light body{background:var(--page)!important}
+html body::before, html body::after, html.wg-light body::before, html.wg-light body::after{background:none!important; box-shadow:none!important}
+.ws-grain{display:none!important}
+html body{font:400 15px/1.65 var(--f-text); color:var(--text)}
+::selection{background:rgba(var(--brass-rgb),.35); color:#fff}
+html.wg-light ::selection{color:#000}
+
+/* ---------- ornamenti: via tutti ---------- */
+.ws-hero-fog, .ws-hero-birds, canvas.ws-embers, .ws-hero-frame, .ws-band-frame, .ws-ix-frame, .ws-arc, .ws-ch-fold{display:none!important}
+.ws-panel::before, .ws-lands::before, .board>li.ws-realm .mainbg::before, .topic li.post::before,
+.ws-cx-index::before, .ws-reg::before, .ws-rg::before, .ws-hs-head::before,
+.topic li.post+li.post::after, .topic li.post~li.post::after,
+.topic .al3-ac-pic::after, .topic .al3-ac-pic::before, html body#topic .al-pc-pic::after, html body#topic .al-pc-pic::before,
+.ws-band-veil::after, .ws-band-veil::before, .al-sec-head::after, #topic .topic .av-thead .mback_center::before,
+.board>li.skin_tbl::before, .board>li.skin_tbl::after, .board .mback_center::before,
+.ws-band table.av-thead .mtitle::after{content:none!important; display:none!important; background:none!important; -webkit-mask:none!important; mask:none!important}
+html body .container .board>li.skin_tbl::before, html body .container .board>li.skin_tbl::after{content:none!important}
+
+/* immagini: bianco e nero ovunque */
+.ws-hero-bg i, .ws-band-bg, .ws-ix-img i, .ws-cx-hero, .ws-cx-card::before,
+html:root body#board .container .board>li.skin_tbl .big_list>li.wg-card.has-img::before, html:root body#forum .container .board>li.skin_tbl .big_list>li.wg-card.has-img::before{filter:grayscale(1) contrast(1.05) brightness(.55)!important}
+html:root body#board .container .board>li.skin_tbl .big_list>li.wg-card.has-img:hover::before, html:root body#forum .container .board>li.skin_tbl .big_list>li.wg-card.has-img:hover::before{filter:grayscale(1) contrast(1.05) brightness(.72)!important}
+html:root body#board .container .board>li.skin_tbl:not(.ws-realm) .big_list>li.wg-card::after, html:root body#forum .container .board>li.skin_tbl:not(.ws-realm) .big_list>li.wg-card::after{box-shadow:none!important; background:linear-gradient(180deg, rgba(14,13,12,.15), rgba(14,13,12,.1) 30%, rgba(14,13,12,.85) 68%, rgba(14,13,12,.96))!important}
+
+/* ---------- titoli: niente oro in rilievo, niente ombre ---------- */
+html:root body .board .mtitle, html:root body .board .mtitle a, html:root body .wg-card-title, html:root body .wg-card-title a,
+html:root body .ws-band .wg-sec-text h2, html:root body .ws-band-title b, html:root body .al-h2,
+html:root body .header a>span:not(.wg-tagline){background:none!important; -webkit-text-fill-color:currentColor!important; filter:none!important; text-shadow:none!important}
+
+/* ---------- barra in alto: piatta, un filo sotto, la scritta al posto del medaglione ---------- */
+html:root body .wg-topbar{height:60px!important; background:rgba(21,20,19,.97)!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; box-shadow:0 1px 0 var(--line2)!important}
+html:root.ws-banded:not(.ws-scrolled) body .wg-topbar{background:linear-gradient(180deg, rgba(10,10,9,.7), rgba(10,10,9,0))!important; box-shadow:none!important}
+html:root body .wg-topbar::before, html:root body .wg-topbar::after{content:none!important; display:none!important}
+html.wg-light:root body .wg-topbar{background:rgba(237,234,228,.97)!important; box-shadow:0 1px 0 var(--line2)!important}
+html.wg-light:root.ws-banded:not(.ws-scrolled) body .wg-topbar{background:linear-gradient(180deg, rgba(10,10,9,.55), rgba(10,10,9,0))!important}
+html:root body .wg-topbar a.al-brand{top:50%!important; transform:translate(-50%, -50%)!important}
+html:root body .wg-topbar .al-brand-plate{display:none!important}
+html:root body .wg-topbar a.al-brand .al-brand-name{position:static!important; width:auto; height:auto; overflow:visible; clip:auto; display:block; font:500 20px/1 var(--f-display)!important; letter-spacing:.01em!important; text-transform:none!important; color:var(--text-strong)!important; white-space:nowrap}
+html:root body .wg-topbar a.al-brand .al-brand-name em{font-style:italic!important; letter-spacing:0!important; text-transform:none!important; color:var(--brass-text)!important}
+html.wg-light:root.ws-scrolled body .wg-topbar a.al-brand .al-brand-name, html.wg-light:root:not(.ws-banded) body .wg-topbar a.al-brand .al-brand-name{color:var(--text-strong)!important}
+html:root body .wg-topbar li.wg-nav>a, html:root body .wg-topbar li.al-tt-li>a{padding:10px 12px!important; font:500 11px/1 var(--f-sc)!important; letter-spacing:.14em!important; text-transform:uppercase!important; color:var(--soft)!important; text-shadow:none!important}
+html:root body .wg-topbar li.wg-nav>a:hover, html:root body .wg-topbar li.al-tt-li>a:hover{color:var(--brass-text)!important}
+html:root body .wg-topbar li.wg-nav>a::after, html:root body .wg-topbar li.al-tt-li>a::after, html:root body .wg-topbar li.wg-nav+li.wg-nav::before, html:root body .wg-topbar li.al-tt-li::before{content:none!important; display:none!important}
+html.wg-light:root.ws-banded:not(.ws-scrolled) body .wg-topbar :is(li.wg-nav, li.al-tt-li)>a, html.wg-light:root.ws-banded:not(.ws-scrolled) body .wg-topbar a.al-brand .al-brand-name{color:#f2eee7!important}
+html:root body .wg-topbar ul.left>li:first-child .avatar{border:1px solid var(--line3)!important; box-shadow:none!important}
+html:root body .wg-topbar ul ul, html:root body .wg-topbar .menu>ul{background:var(--panel)!important; border:1px solid var(--line2)!important; box-shadow:0 18px 40px rgba(0,0,0,.5)!important}
+
+/* ---------- etichette e pulsanti ---------- */
+html:root body .al-kick{background:none!important; clip-path:none!important; padding:0!important; font:500 10.5px/1 var(--f-sc)!important; letter-spacing:.14em!important; text-transform:uppercase!important; color:var(--brass-text)!important}
+
+/* ---------- homepage: capitoli ---------- */
+html:root body#board .board>li.skin_tbl{margin:72px 0 0!important}
+html:root body#board .board>li.skin_tbl:first-child{margin-top:64px!important}
+html:root body#board .board>li.skin_tbl>table.mback{margin:0 0 22px!important}
+html:root body#board .board .mback_center{display:flex!important; flex-direction:row!important; align-items:flex-end!important; gap:18px; padding:0 0 14px!important; background:none!important; border-bottom:1px solid var(--line2)!important; overflow:visible!important}
+html:root body#board .board .mback_center::after{content:none!important; display:none!important}
+html:root body#board .board .mtitle{flex:1; min-width:0; margin:0!important; padding:0!important; font:500 30px/1.05 var(--f-display)!important; letter-spacing:.01em!important; text-transform:none!important; color:var(--text-strong)!important}
+html:root body#board .board .mtitle::before{content:counter(wsch, upper-roman)!important; display:inline-block!important; margin:0 14px 0 0!important; font:500 11px/1 var(--f-sc)!important; letter-spacing:.1em!important; vertical-align:middle; color:var(--brass-text)!important; -webkit-text-fill-color:var(--brass-text)!important}
+html:root body#board .board .mtitle::after{display:block!important; margin:8px 0 0!important; font:500 10.5px/1.3 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--muted)!important; -webkit-text-fill-color:var(--muted)!important}
+html:root body#board .board .mtitle a{color:inherit!important; -webkit-text-fill-color:currentColor!important}
+.ws-ch-meta{margin:0 0 2px!important; font:400 10.5px/1 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase; color:var(--faint)!important; white-space:nowrap}
+.ws-ch-meta b{font-weight:500!important; color:var(--soft)!important}
+.ws-ch-meta .ws-ch-new{font-style:normal; color:var(--brass-text)!important}
+
+/* ---------- homepage: i quadri delle sezioni ---------- */
+html:root body#board .board>li:not(.ws-realm) .big_list{gap:14px!important}
+html:root body#board .board>li:not(.ws-realm) .big_list>li.wg-card{border:1px solid var(--line2)!important; background:var(--panel)!important; box-shadow:none!important; transition:border-color .3s!important}
+html:root body#board .board>li:not(.ws-realm) .big_list>li.wg-card:hover{border-color:var(--line3)!important}
+html:root body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-title{font:500 22px/1.1 var(--f-display)!important; letter-spacing:.01em!important; text-transform:none!important}
+html:root body#board .board>li:not(.ws-realm) .big_list>li.wg-card .wg-card-desc{font:italic 400 15px/1.45 var(--f-display)!important}
+html:root body#board .board .big_list>li.wg-card .wg-card-bar{border-top:1px solid var(--line2)!important}
+html:root body#board .board .big_list>li.wg-card .wg-last-title{font:500 15px/1.25 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
+html:root body#board .board .big_list>li.wg-card :is(.wg-last-when, .wg-last-who){font:400 9.5px/1.3 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:uppercase!important; color:var(--faint)!important}
+html:root body#board .board .big_list>li.wg-card .wg-last-who a{color:var(--brass-text)!important}
+html:root body#board .board .big_list>li.wg-card .wg-ava{box-shadow:none!important; border:1px solid var(--line3)!important}
+html:root body .wg-card.on .wg-card-title a::after{color:var(--brass)!important}
+
+/* ---------- homepage: il nastro delle regioni, piu' quieto ---------- */
+html:root body .board>li.ws-realm .big_list{border:1px solid var(--line2)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card{border-left:1px solid var(--line2)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card::after{box-shadow:inset 0 2px 0 color-mix(in srgb, var(--acc, var(--brass)) 70%, transparent)!important; background:linear-gradient(180deg, rgba(12,12,11,.35), transparent 30%, transparent 45%, rgba(12,12,11,.92))!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.has-img::before{filter:grayscale(1) contrast(1.05) brightness(.4)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card:not(.is-open):hover::before{filter:grayscale(1) contrast(1.05) brightness(.55)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open::before{filter:grayscale(1) contrast(1.05) brightness(.62)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card .wg-card-title{font:500 15px/1 var(--f-display)!important; letter-spacing:.06em!important; text-transform:none!important; color:var(--soft)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-title{font:500 40px/1.05 var(--f-display)!important; letter-spacing:0!important; color:var(--text-strong)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-desc{font:italic 400 17px/1.5 var(--f-display)!important; color:var(--soft)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card .ws-card-seal .al-crest{background:none!important; box-shadow:none!important; border:0!important; width:8px!important; height:8px!important; border-radius:50%!important; background:var(--acc, var(--brass))!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card .ws-card-seal .al-crest *{display:none!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card .ws-card-seal{top:24px!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-bar{background:rgba(12,12,11,.7)!important; border:1px solid var(--line2)!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card .ws-enter, html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .ws-places{font:500 10.5px/1.4 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--brass-text)!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.on:not(.is-open) .wg-card-title::after{color:var(--brass)!important}
+
+/* ---------- registro dei regni, alleanze ---------- */
+html:root body .al-registry, html:root body .al-partners{background:none!important; border:0!important; box-shadow:none!important}
+html:root body .al-registry{border-top:1px solid var(--line2)!important}
+html:root body :is(.al-registry, .al-partners) .al-h2{font:500 26px/1.1 var(--f-display)!important; letter-spacing:.01em!important; text-transform:none!important; color:var(--text-strong)!important}
+html:root body .al-registry .al-sec-head{margin-bottom:22px!important; text-align:left!important}
+html:root body .al-registry .al-reg-col, html:root body .al-registry .al-reg-col.al3-rc{background:var(--panel)!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html:root body .al-box-h{font:500 10px/1 var(--f-sc)!important; letter-spacing:.14em!important; text-transform:uppercase!important; color:var(--brass-text)!important}
+html:root body .al-box-h::after{background:var(--line2)!important; opacity:1!important}
+html:root body .al3-seen-av, html:root body .al3-nw-pic, html:root body .al-registry .wg-ava{box-shadow:none!important; border:1px solid var(--line3)!important; filter:none!important}
+html:root body .al3-seen-u b{font:500 16px/1.2 var(--f-display)!important; letter-spacing:0!important}
+html:root body .al3-seen-u small, html:root body .al-registry small{font:400 9.5px/1.3 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:uppercase; color:var(--faint)!important}
+html:root body .al3-seen-c, html:root body .al-pop .al3-stat{border:0!important; border-top:1px solid var(--line2)!important; border-radius:0!important; background:none!important; box-shadow:none!important; padding:12px 0 0!important; font:400 10px/1.3 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--muted)!important; text-align:left!important}
+html:root body .al3-seen-c b, html:root body .al-pop .al3-stat b{font:500 20px/1 var(--f-display)!important; color:var(--text-strong)!important; margin-right:6px}
+html:root body .al3-nw-k{font:400 10px/1 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html:root body .al3-nw-k svg{display:none!important}
+html:root body .al3-nw{background:var(--panel2)!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important; animation:none!important}
+html:root body .al3-nw::before, html:root body .al3-nw::after{content:none!important}
+html:root body .al3-nw-id b, html:root body .al3-nw-id strong{font:500 24px/1.05 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important; color:var(--text-strong)!important; background:none!important; -webkit-text-fill-color:currentColor!important}
+html:root body .al3-nw-id :is(i, em, small, span){font:400 9.5px/1.4 var(--f-sc)!important; letter-spacing:.06em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html:root body .al3-nw .al-crest{display:none!important}
+html:root body .al-pop-row{grid-template-columns:10px 1fr 90px 22px!important; gap:12px!important}
+html:root body .al-pop-k{width:8px!important; height:8px!important; min-width:0!important; border-radius:50%!important; font-size:0!important; background:var(--vc, var(--brass))!important; box-shadow:none!important; border:0!important; color:transparent!important}
+html:root body .al-pop-name{font:500 16px/1.2 var(--f-display)!important; letter-spacing:0!important; text-align:left!important; color:var(--soft)!important}
+html:root body .al-pop-bar{height:2px!important; border-radius:0!important; background:var(--line2)!important; box-shadow:none!important}
+html:root body .al-pop-bar i{border-radius:0!important; box-shadow:none!important}
+html:root body .al-pop-row>b{font:400 11px/1 var(--f-sc)!important; color:var(--muted)!important}
+html:root body .al-registry .al-groups :is(b, strong, h4){font:500 16px/1.2 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
+html:root body .al-registry .al-groups :is(em, .al-n, i){font:400 10px/1 var(--f-sc)!important; border-radius:0!important; background:none!important; border:1px solid var(--line2)!important}
+html:root body .al-partners .al-kick{margin-right:14px}
+html:root body .al-pt-empty, html:root body .al-pt{border:1px dashed var(--line2)!important; background:none!important; font:400 9.5px/1 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--faint)!important}
+html:root body .al-partners a.al-kick, html:root body .al-partners .al-sec-head>a{font:500 10px/1 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--brass-text)!important}
+
+/* ---------- la barra laterale destra: lettere, niente sigilli ---------- */
+html:root body .al-rail{padding:8px 4px!important; background:transparent!important; border:0!important; box-shadow:none!important; gap:0!important}
+html.wg-light:root body .al-rail{background:transparent!important; box-shadow:none!important}
+html:root body .al-rail .al-rail-btn{width:30px!important; height:30px!important; border:0!important; border-radius:0!important; color:var(--faint)!important}
+html:root body .al-rail .al-rail-btn span{font:500 10.5px/1 var(--f-sc)!important; letter-spacing:0!important}
+html:root body .al-rail .al-rail-btn:hover{color:var(--text-strong)!important; border:0!important}
+html:root body .al-rail .al-rail-jump.is-on, html.wg-light:root body .al-rail .al-rail-jump.is-on{color:var(--brass-text)!important; border:0!important; box-shadow:inset 2px 0 0 var(--brass)!important}
+html:root body .al-rail .al-rail-cast{margin-bottom:10px!important; border:1px solid var(--line3)!important; border-radius:50%!important; background:transparent!important; color:var(--soft)!important}
+html:root body .al-rail .al-rail-cast:hover{border-color:var(--brass)!important; color:var(--brass-text)!important}
+html:root body .al-rail .al-rail-btn::before{border:1px solid var(--line2)!important; background:var(--panel)!important; color:var(--soft)!important; font:400 10px/1 var(--f-sc)!important; letter-spacing:.08em!important}
+html:root body .al-rail .al-rail-up{border:0!important}
+
+/* ---------- la linguetta e il pannello di sinistra ---------- */
+html:root body .al-side-tab{border-radius:0!important; background:var(--panel)!important; border:1px solid var(--line2)!important; border-left:0!important; box-shadow:none!important}
+html:root body .al-tab-k{font:500 17px/1 var(--f-display)!important; color:var(--brass-text)!important}
+html:root body .al-tab-l{font:400 9.5px/1 var(--f-sc)!important; letter-spacing:.12em!important; color:var(--muted)!important}
+html:root body .al-side, html:root body .al-cast{background:var(--panel)!important; box-shadow:none!important}
+html:root body .al-side-head, html:root body .al-cast .al-side-head{font:500 10.5px/1 var(--f-sc)!important; letter-spacing:.14em!important; color:var(--brass-text)!important}
+html:root body .al-me-sh{font:400 10px/1 var(--f-sc)!important; letter-spacing:.1em!important; color:var(--brass-text)!important}
+html:root body .al-me-name b, html:root body .al-me-name{font-family:var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
+html:root body .al-me-pic{box-shadow:none!important; border:1px solid var(--line3)!important; border-radius:0!important; clip-path:none!important}
+html:root body .al-me-pic::before, html:root body .al-me-pic::after{content:none!important}
+html:root body .al-me-pic .al-crest{display:none!important}
+html:root body .al-ci{border-radius:0!important; background:var(--panel2)!important; box-shadow:none!important}
+html:root body .al-partners .al-pt-head h3{font:500 26px/1.1 var(--f-display)!important; letter-spacing:.01em!important; text-transform:none!important; color:var(--text-strong)!important}
+
+/* ---------- fasce delle sezioni e dei topic ---------- */
+html:root body .ws-band{background:#0e0d0c!important}
+html:root body .ws-band-veil{background:linear-gradient(90deg, rgba(14,13,12,.86), rgba(14,13,12,.4) 60%, rgba(14,13,12,.15)), linear-gradient(0deg, rgba(14,13,12,.85), transparent 60%)!important}
+html:root body .ws-band .wg-sec-text h2, html:root body .ws-band .mtitle, html:root body .ws-band-title b{font:500 clamp(40px, 5vw, 64px)/1 var(--f-display)!important; letter-spacing:-.005em!important; text-transform:none!important; color:#f2eee7!important; padding:0!important}
+html:root body .ws-band .wg-sec-text p, html:root body .ws-band .wg-sec-text>p{font:italic 400 19px/1.45 var(--f-display)!important; color:#d5d0c7!important}
+html:root body .ws-band ul.nav, html:root body .ws-band ul.nav a, html:root body .ws-band-title span{font:500 10px/1.4 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:#a8a196!important}
+html:root body .ws-band ul.nav a:hover{color:#f2eee7!important}
+html:root body .ws-band ul.nav img{display:none!important}
+html:root body .ws-places, html:root body .ws-band .ws-places{font:500 10px/1.5 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:#cdb98f!important}
+html:root body .ws-places i{font-size:7px!important; vertical-align:2px; color:rgba(205,185,143,.5)!important}
+html:root body .ws-band .wg-sec-meta em, html:root body .ws-band .wg-sec-meta{font:italic 400 16px/1.4 var(--f-display)!important; color:#a8a196!important}
+html:root body .ws-band .wg-sec-link, html:root body .ws-band .wg-sec-acts a{border:1px solid rgba(242,238,231,.28)!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; font:500 10px/1 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:#f2eee7!important}
+html:root body .ws-band .wg-sec-link:hover{border-color:#f2eee7!important}
+html:root body .ws-band .al-crest, html:root body .ws-band .ws-seal{background:transparent!important; box-shadow:none!important; border:1px solid rgba(242,238,231,.3)!important; color:#f2eee7!important; filter:none!important}
+html:root body .ws-band .al-crest::before, html:root body .ws-band .al-crest::after{content:none!important}
+html:root body .al-crest svg{filter:none!important}
+
+/* ---------- sigilli delle regioni ovunque: solo il segno, niente ceralacca ---------- */
+html:root body .al-crest:not(.al-crest-sm){background:transparent!important; box-shadow:none!important; border:1px solid var(--line3)!important; color:var(--soft)!important}
+html:root body .al-crest::before, html:root body .al-crest::after{content:none!important}
+
+/* ---------- pulsanti del forum: un filo, niente oro in rilievo ---------- */
+html:root body .wg-btn{border:1px solid var(--line3)!important; border-radius:0!important; box-shadow:none!important; background:transparent!important}
+html:root body .wg-btn span{background:transparent!important; font:500 10.5px/1 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:var(--soft)!important}
+html:root body .wg-btn .wg-bico{background:transparent!important; color:var(--brass-text)!important}
+html:root body .wg-btn:hover{border-color:var(--brass)!important}
+html:root body .wg-btn:hover span{background:rgba(var(--brass-rgb),.1)!important; color:var(--text-strong)!important}
+html:root body .wg-btn:hover .wg-bico{background:rgba(var(--brass-rgb),.12)!important; filter:none!important}
+html:root body .ws-band ul.nav li{font:500 10px/1.4 var(--f-sc)!important; letter-spacing:.12em!important; text-transform:uppercase!important; color:#cdb98f!important}
+
+/* ---------- messaggi: ritratto rettangolare, nome in chiaro, niente sigilli ---------- */
+html:root body#topic li.post td.left.al-has-pc, html:root body#topic li.post td.left.al3-has-ac{background:none!important; border-right:1px solid var(--line2)!important}
+html:root body#topic .topic li.post, html:root body#topic .topic li.post>table{background:var(--panel)!important; border-color:var(--line2)!important; box-shadow:none!important}
+html:root body#topic .al-pc-pic img{clip-path:none!important; border:1px solid var(--line3)!important; filter:none}
+html:root body#topic .al-pc-pic::before, html:root body#topic .al-pc-pic::after{content:none!important; display:none!important}
+html:root body#topic .al-pc-pic .al-crest{display:none!important}
+html:root body#topic .al-pc-name a{background:none!important; -webkit-text-fill-color:currentColor!important; color:var(--text-strong)!important; filter:none!important; font:500 24px/1.1 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
+html:root body#topic .al-pc-name small{font:500 9.5px/1.4 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--brass-text)!important}
+html:root body#topic .al-pc .ws-derived.is-compact{border-top:1px solid var(--line2)!important}
+html:root body#topic .al-pc .ws-derived.is-compact>span+span, html:root body#topic .al-pc .ws-derived.is-compact>span:nth-child(5){border-color:var(--line2)!important}
+html:root body#topic .al-pc .ws-derived.is-compact b{font:500 20px/1 var(--f-display)!important}
+html:root body#topic .al-pc .ws-derived.is-compact small{font:400 8.5px/1 var(--f-sc)!important; letter-spacing:.04em!important; text-transform:uppercase!important}
+html:root body#topic .al-pc .ws-derived.is-compact>span:nth-child(5) b{color:var(--brass-text)!important}
+html:root body#topic .al-pc-acc{border-top:1px solid var(--line2)!important}
+html:root body#topic .al-pc-acc b{color:var(--brass-text)!important}
+html:root body#topic .al-pc-acc em{font:400 9px/1 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important}
+html:root body#topic .al3-game .av-narr::first-letter, html:root body .ws-illum::first-letter{float:left; margin:8px 12px 0 0!important; padding:0!important; font:500 3.4em/.78 var(--f-display)!important; color:var(--brass-text)!important; background:none!important; box-shadow:none!important; border:0!important; text-shadow:none!important}
+html:root body#topic .al3-pbar, html:root body#topic .al3-pbar a, html:root body#topic .al3-pbar .lt{font:400 10px/1 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html:root body#topic .al3-pbar{background:none!important; border-bottom:1px solid var(--line2)!important}
+html:root body#topic .al3-pbar .lt::before, html:root body#topic .al3-pbar-l::before{color:var(--brass)!important}
+html:root body#topic .av-rib, html:root body#topic .av-rib-b{border-color:var(--line2)!important; background:none!important; box-shadow:none!important}
+html:root body#topic .av-rib::before, html:root body#topic .av-rib::after, html:root body#topic .av-rib-b::before, html:root body#topic .av-rib-b::after{background:var(--line2)!important; box-shadow:none!important}
+html:root body#topic .av-rib-n{border:1px solid var(--line3)!important; background:none!important; color:var(--soft)!important; font:400 10px/1 var(--f-sc)!important; box-shadow:none!important}
+html:root body#topic .av-rib *{font-family:var(--f-sc)!important; letter-spacing:.08em!important}
+html:root body#topic .av-rib svg, html:root body#topic .av-rib-b svg{color:var(--brass)!important; fill:currentColor}
+
+/* il riepilogo della giocata */
+html:root body .al3-sum{background:var(--panel)!important; border:1px solid var(--line2)!important; box-shadow:none!important; border-radius:0!important}
+html:root body .al3-sum h3{font:500 24px/1.1 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
+html:root body .al3-sum-facts>div{background:none!important; border:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html:root body .al3-sum-facts span{font:400 9px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html:root body .al3-sum-facts b{font:500 16px/1.2 var(--f-display)!important; letter-spacing:0!important}
+html:root body .al3-sum-facts svg{color:var(--brass)!important}
+html:root body .al3-sum-p{background:var(--panel2)!important; border:1px solid var(--line2)!important; border-left:1px solid var(--line2)!important; border-radius:0!important; box-shadow:none!important}
+html:root body .al3-sum-id a b{font:500 19px/1.1 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important; color:var(--text-strong)!important}
+html:root body .al3-sum-id :is(small, span, em){font:400 9px/1.4 var(--f-sc)!important; letter-spacing:.08em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html:root body .al3-sum-pic, html:root body .al3-sum-pic img{border-radius:0!important; clip-path:none!important; box-shadow:none!important}
+html:root body#topic .av-rib i, html:root body#topic .av-rib-b i, html:root body#topic .av-rib ~ i{background:var(--line2)!important}
+html:root body#topic .al3-pbar *{font-family:var(--f-sc)!important; font-size:10px!important; letter-spacing:.08em!important; text-transform:uppercase!important}
+html:root body#topic .al3-pbar .al3-pcount, html:root body#topic .al3-pbar a{color:var(--muted)!important}
+html:root body a.wg-back{border:1px solid var(--line2)!important; border-radius:0!important; background:none!important; box-shadow:none!important}
+html:root body a.wg-back :is(small, span, em){font:400 9px/1 var(--f-sc)!important; letter-spacing:.1em!important; text-transform:uppercase!important; color:var(--muted)!important}
+html:root body a.wg-back b, html:root body a.wg-back strong{font:500 17px/1.1 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important; color:var(--text-strong)!important}
+html:root body a.wg-back i, html:root body a.wg-back svg{background:none!important; color:var(--brass)!important; border-radius:0!important}
+
+/* ---------- tema chiaro: dove c'e' un'immagine il testo resta chiaro ---------- */
+html:root body .board>li.ws-realm .big_list>li.wg-card .wg-card-title, html:root body .board>li.ws-realm .big_list>li.wg-card .wg-card-title a{color:#e9e4dc!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-title, html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-title a{color:#f2eee7!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-desc{color:#d5d0c7!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card .ws-enter, html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .ws-places{color:#cdb98f!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-bar, html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-bar *{color:#d5d0c7!important}
+html:root body .board>li.ws-realm .big_list>li.wg-card.is-open .wg-card-bar{border-color:rgba(242,238,231,.2)!important}
+html:root body .board>li.ws-realm .mainbg, html.wg-light:root body .board>li.ws-realm .mainbg{background:none!important; box-shadow:none!important; padding-left:0!important; padding-right:0!important}
+html:root body#board .container .board>li.skin_tbl:not(.ws-realm) .big_list>li.wg-card :is(.wg-card-title, .wg-card-title a){color:#f2eee7!important}
+html:root body#board .container .board>li.skin_tbl:not(.ws-realm) .big_list>li.wg-card :is(.wg-card-desc, .wg-last-title, .wg-last-title a, .wg-last-empty){color:#d5d0c7!important}
+html.wg-light:root.ws-banded:not(.ws-scrolled) body .wg-topbar :is(ul.left>li>a, ul.right>li.menu>a, .al-theme>*){color:#f2eee7!important}
+html.wg-light:root.ws-banded:not(.ws-scrolled) body .wg-topbar form.wg-fn-trigger input{filter:none!important}
+html.wg-light:root.ws-banded:not(.ws-scrolled) body .wg-topbar :is(ul.left, ul.right)>li>a :is(svg, .wg-ico){color:#f2eee7!important; stroke:currentColor}
+html:root body .board>li.ws-realm .big_list{box-shadow:none!important; padding:0!important}

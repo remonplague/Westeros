@@ -44,7 +44,7 @@
   function photo(id, w) {
     if (!id) return "";
     if (/^https?:/.test(id)) return id;
-    return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1600) + "&q=60&auto=format&fit=crop&sepia=35&sat=-15";
+    return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1600) + "&q=60&auto=format&fit=crop&sat=-100";
   }
   function roman(n) {
     return ROMAN[n - 1] || String(n);
@@ -855,7 +855,7 @@
           '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
           ch +
           "</g>"
-        : '<text x="50" y="66" text-anchor="middle" font-size="44" font-family="Cinzel,serif" fill="' + c[2] + '">' + esc((h.nome || "?").charAt(0)) + "</text>") +
+        : '<text x="50" y="66" text-anchor="middle" font-size="44" font-family="Cormorant Garamond,Georgia,serif" fill="' + c[2] + '">' + esc((h.nome || "?").charAt(0)) + "</text>") +
       '<rect width="100" height="106" fill="url(#' +
       id +
       'g)"/></g><path d="' +
