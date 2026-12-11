@@ -1,34 +1,25 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v14/ws-home.css">
-<!-- CRONACHE DEI SETTE REGNI - HOMEPAGE (v10 "Il tavolo"): testata con le terre (passandoci sopra cambia la scena), poi ultime e tagboard affiancate, poi le sezioni. Chi e' online, i numeri e le terre si riempiono da soli. -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v15/ws-home.css">
+<!-- CRONACHE DEI SETTE REGNI - HOMEPAGE (v15 "Cenere"): testata quieta, striscia con stagione/evento/chi c'e'/numeri/voce di corridoio, poi ultime e focolare affiancati, poi le sezioni. Chi e' online e i numeri si riempiono da soli. -->
 <!-- DA CAMBIARE A MANO:
-     - l'immagine della testata: l'indirizzo dentro background-image qui sotto (ora e' una foto Unsplash segnaposto). Se la nuova immagine ha gia' il titolo disegnato, scrivere data-title="no" nella prima riga della sezione.
-     - la stagione (data-season: estate, autunno, inverno, primavera) e la sua frase;
-     - l'evento: titolo, link e data in data-ws-count (formato 2026-12-20T21:00);
-     - i corvi e i sussurri, nelle loro schede. -->
+     - l'immagine della testata: l'indirizzo dentro background-image qui sotto (ora e' una concept art di Game of Thrones dello studio Karakter, come segnaposto). Se la nuova immagine ha gia' il titolo disegnato, scrivere data-title="no" nella prima riga della sezione.
+     - la stagione e la sua frase; l'evento: titolo, link e data in data-ws-count (formato 2026-12-20T21:00);
+     - la voce di corridoio nella striscia; i corvi e i sussurri, nelle loro schede. -->
 <section class="ws-hero" data-season="estate" data-title="si" aria-label="Cronache dei Sette Regni">
-<div class="ws-hero-bg" aria-hidden="true"><i class="on" style="background-image:url('https://images.unsplash.com/photo-1781507884769-f72b38466f33?w=2400&q=62&auto=format&fit=crop&sepia=30&sat=-10'); background-position:50% 40%; filter:brightness(.82) saturate(.95) contrast(1.05)"></i><i></i></div>
-<div class="ws-hero-fog" aria-hidden="true"><i></i><i></i></div>
-<canvas class="ws-embers" aria-hidden="true"></canvas>
-<div class="ws-hero-birds" aria-hidden="true"></div>
-<div class="ws-hero-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="ws-hero-bg" aria-hidden="true"><i class="on" style="background-image:url('https://karakter.de/wp-content/uploads/2019/11/KAR-GoT2-throneroom-1-2048x1040.jpg'); background-position:50% 45%"></i></div>
 <div class="ws-hero-in">
-<div class="ws-hero-left">
-<div class="ws-hero-id">
-<span class="ws-hero-kick">gioco di ruolo &middot; play by forum</span>
-<h1 class="ws-hero-title"><span>Cronache</span> dei Sette Regni</h1>
+<span class="ws-hero-kick">Gioco di ruolo &middot; play by forum</span>
+<h1 class="ws-hero-title"><span>Cronache dei</span>Sette Regni</h1>
 <p class="ws-hero-sub">Le casate contano alleanze e debiti. Le storie, qui, le scrivete voi.</p>
 <div class="ws-cta"><a class="ws-btn ws-btn-main" href="#ws-board">Entra nel regno</a><a class="ws-btn" href="/?f=65112848">Il manuale</a><a class="ws-btn" href="/?f=65112853">Scrivi la scheda</a></div>
 </div>
-<div class="ws-hero-cap" aria-live="polite"></div>
-</div>
-<nav class="ws-lands" data-ws-lands aria-label="Le terre"><span class="ws-lands-h">Le terre</span><em class="ws-lands-wait">Si aprono le mappe&hellip;</em></nav>
-</div>
-<div class="ws-hero-bar">
-<div class="ws-hb ws-hb-season"><span>Nel regno</span><b>Estate</b><em>La Cittadella non ha ancora mandato i corvi bianchi</em></div>
-<a class="ws-hb ws-hb-event" href="/?f=65123239"><span>Evento</span><b>Il torneo della Mano</b><time data-ws-count="2026-12-20T21:00">&nbsp;</time></a>
-<div class="ws-hb ws-hb-online"><span>A corte ora</span><div class="ws-faces" data-ws-online><em>&hellip;</em></div></div>
-<div class="ws-hb ws-hb-stats" data-ws-stats><div><b>&ndash;</b><small>giocatori</small></div><div><b>&ndash;</b><small>personaggi</small></div><div><b>&ndash;</b><small>messaggi</small></div></div>
-</div>
+</section>
+
+<section class="ws-strip" aria-label="Il regno, oggi">
+<div class="ws-st ws-st-season"><span>Nel regno</span><b>Estate</b><em>La Cittadella non ha ancora mandato i corvi bianchi.</em></div>
+<a class="ws-st ws-st-event" href="/?f=65123239"><span>Evento</span><b>Il torneo della Mano</b><time data-ws-count="2026-12-20T21:00">&nbsp;</time></a>
+<div class="ws-st ws-st-online"><span>A corte ora</span><div class="ws-faces" data-ws-online><em>&hellip;</em></div></div>
+<div class="ws-st ws-st-stats" data-ws-stats><div><b>&ndash;</b><small>giocatori</small></div><div><b>&ndash;</b><small>personaggi</small></div><div><b>&ndash;</b><small>discussioni</small></div><div><b>&ndash;</b><small>messaggi</small></div></div>
+<div class="ws-st ws-st-quote"><span>Si dice</span><q>Qualcuno giura di aver visto un corvo bianco sopra Capo Tempesta, fuori stagione.</q></div>
 </section>
 
 <section class="ws-live" aria-label="Il regno, adesso">
