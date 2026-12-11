@@ -1,5 +1,5 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v16/ws-home.css">
-<!-- CRONACHE DEI SETTE REGNI - HOMEPAGE (v16 "Il Concilio"): testata divisa (titolo a sinistra, immagine e indice a destra), striscia del regno, poi ultime e focolare, poi i capitoli. Chi e' online e i numeri si riempiono da soli. -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Westeros@v17/ws-home.css">
+<!-- CRONACHE DEI SETTE REGNI - HOMEPAGE (v17): testata a tutto schermo (titolo a sinistra, immagine a destra, "scorri" in basso), striscia del regno, poi i capitoli. La tagboard e' la Corveria (il corvo nella barra a sinistra). Chi e' online e i numeri si riempiono da soli. -->
 <!-- DA CAMBIARE A MANO:
      - l'immagine della testata: l'indirizzo dentro background-image qui sotto (ora e' una concept art di Game of Thrones dello studio Karakter, come segnaposto). Se la nuova immagine ha gia' il titolo disegnato, scrivere data-title="no" nella prima riga della sezione.
      - la riga nel riquadro sotto il titolo; la stagione e la sua frase; l'evento: titolo, link e data in data-ws-count (formato 2026-12-20T21:00);
@@ -12,12 +12,7 @@
 <p class="ws-hero-tag"><b>L&rsquo;epoca &egrave; ancora da scegliere.</b> Le casate contano alleanze e debiti. Le storie, qui, le scrivete voi.</p>
 <div class="ws-cta"><a class="ws-btn ws-btn-main" href="#ws-board">Entra nel regno</a><a class="ws-btn" href="/?f=65112848">Il manuale</a><a class="ws-btn" href="/?f=65112853">Scrivi la scheda</a></div>
 </div>
-<ol class="ws-hero-idx">
-<li><a href="/?f=65112848"><i>01</i>Il manuale</a></li>
-<li><a href="/?f=65112852"><i>02</i>Le schede</a></li>
-<li><a href="/?f=65112854"><i>03</i>Le casate</a></li>
-<li><a href="/?f=65123238"><i>04</i>I corvi</a></li>
-</ol>
+<button type="button" class="ws-scroll" aria-label="Scendi al forum"><span>Scorri</span><i></i></button>
 </section>
 
 <section class="ws-strip" aria-label="Il regno, oggi">
@@ -28,33 +23,6 @@
 <div class="ws-st ws-st-quote"><span>Si dice</span><q>Qualcuno giura di aver visto un corvo bianco sopra Capo Tempesta, fuori stagione.</q></div>
 </section>
 
-<section class="ws-live" aria-label="Il regno, adesso">
-<div class="ws-panel ws-tabs" data-key="home">
-<div class="ws-tabs-nav" role="tablist">
-<button type="button" role="tab" data-tab="gdr">Nelle terre</button>
-<button type="button" role="tab" data-tab="forum">Fuori dal gioco</button>
-<button type="button" role="tab" data-tab="corvi">Corvi</button>
-<button type="button" role="tab" data-tab="sussurri">Sussurri</button>
-</div>
-<div class="ws-tab" data-tab="gdr" role="tabpanel"><div class="wg-recent-list" data-ws-recent="gdr"><p class="wg-recent-empty">Sto consultando gli archivi&hellip;</p></div></div>
-<div class="ws-tab" data-tab="forum" role="tabpanel"><div class="wg-recent-list" data-ws-recent="forum"><p class="wg-recent-empty">Sto consultando gli archivi&hellip;</p></div></div>
-<div class="ws-tab" data-tab="corvi" role="tabpanel">
-<a class="ws-u" href="/?f=65112850"><time>6 dic</time><b>Le porte si aprono</b><span>Le sezioni di gioco sono pronte. L&rsquo;epoca &egrave; ancora da scegliere.</span></a>
-<a class="ws-u" href="/?f=65112853"><time>6 dic</time><b>La Cittadella accetta schede</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda con le abilit&agrave; del manuale.</span></a>
-<a class="ws-u" href="/?f=65112854"><time>6 dic</time><b>Il registro delle casate</b><span>Le casate dei giocatori: stemma, motto, terre e risorse.</span></a>
-</div>
-<div class="ws-tab" data-tab="sussurri" role="tabpanel">
-<ul class="ws-whisper-list">
-<li>Si dice che un lord delle Terre dei Fiumi abbia venduto la figlia per tre navi e un debito.</li>
-<li>A Vecchia Citt&agrave; un maestro ha bruciato una lettera prima di leggerla. Poi ha chiesto vino.</li>
-<li>Qualcuno giura di aver visto un corvo bianco sopra Capo Tempesta, fuori stagione.</li>
-<li>Nelle taverne di Lannisport si scommette su chi sar&agrave; il prossimo a cadere in disgrazia.</li>
-</ul>
-</div>
-</div>
-<div class="ws-panel ws-tag">
-<div class="ws-panel-h"><b>Il focolare</b><small>due parole accanto al fuoco</small></div>
-<div class="ws-tag-box"><p class="wg-recent-empty">La tagboard non &egrave; attiva.</p></div>
-</div>
-</section>
+<!-- La Corveria: la tagboard non sta in pagina, si apre dal corvo nella barra a sinistra (questo riquadro resta nascosto e serve alla finestra) -->
+<div class="ws-corvi-src" aria-hidden="true"><div class="ws-tag-box"><p class="wg-recent-empty">La tagboard non &egrave; attiva.</p></div></div>
 <!-- /CRONACHE DEI SETTE REGNI - HOMEPAGE -->
