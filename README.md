@@ -145,3 +145,22 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   Game of Thrones dello studio Karakter (karakter.de, come su W.A.N.D.S.) in testata e in molte sezioni,
   le altre foto Unsplash in bianco e nero. Lo strato e' src/v15.css (ultimo); manuale, casate e regioni
   sono stati semplificati direttamente in src/v12.css; la homepage in src/home.css.
+- **v16 "Il Concilio"**: sistema e grafica nuovi da capo.
+  - *Sistema*: un Forged in the Dark fatto in casa (licenza CC BY 3.0, nota nel capitolo I). Tre attributi,
+    Piuma (mente), Ferro (armi) e Gemma (corte), con quattro azioni ciascuno (0-4 punti); Tensione, cicatrici,
+    ferite, rango 0-4, monete e forziere; otto archetipi con due principi e la Bilancia (-3..+3), il Bivio
+    e l'ora della verita'; i doni del sangue (cavalcadraghi, sogni di drago, metamorfi...) fuori dagli
+    attributi, ognuno con il suo fardello; le casate con cinque pilastri (Terre, Oro, Spade, Voce, Popolo),
+    Presa, Tesoro, Inimicizie e il consiglio del mese; la guerra con schiere e orologi. Testi in
+    content/manuale (capitoli I-XII), content/casate e content/schede; codice in src/realms.js (scheda nei
+    post e nella pagina della scheda), src/v12.js (casate) e src/build_js.py (campi).
+  - *Grafica*: niente piu' strati vecchi (layer, v4, v6, v10, v13, v15 non entrano nel CSS): il sito e' il
+    motore piu' src/v12.css e src/v16.css. Nero piatto, foto in bianco e nero, un solo accento rosso sangue;
+    Playfair Display nerissimo e maiuscolo con l'ombra rossa spostata per i titoli, IBM Plex Mono per le
+    etichette, Source Serif 4 per il testo, Source Sans 3 per l'interfaccia. Barra laterale a icone a
+    sinistra (si apre passandoci sopra; sui telefoni scende in basso), barra in alto sottile. Homepage:
+    testata divisa (titolo a sinistra, immagine e indice numerato a destra), striscia del regno, ultime e
+    focolare, capitoli con il numerale romano gigante e quadri numerati; le terre sono un mosaico con il Nord
+    in grande. Nei messaggi il ritratto e' grande a sinistra (2:3) con sotto la scheda: archetipo, rango,
+    attributi e azioni a punti, Tensione, Bilancia e doni.
+  - Quali strati entrano nel CSS si decide in src/build_css.py (o con la variabile WS_LAYERS).

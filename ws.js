@@ -48,6 +48,7 @@ var WG_CONFIG = {
     IX: "1661968534218-46ae1a3f024b",
     X: "1581953399164-98ae0d8c5d68",
     XI: "1590966237968-8ef11924362d",
+    XII: "1722182877533-7378b60bf1e8",
   },
   /* il Registro delle casate: la sezione in cui ogni casata ha la sua discussione ("Casata ...") */
   housesSection: "65112854",
@@ -215,28 +216,20 @@ var WG_CONFIG = {
   ];
   var NUKE = { k: "errante", name: "Errante", land: "Senza una terra", kanji: "◆", c: "#B49866" };
   var NONE = { k: "none", name: "", land: "", kanji: "◆", c: "#C39A52" };
-  /* sistema di gioco: le 19 abilita' di A Song of Ice and Fire Roleplaying (grado da 1 a 7, 2 di base) */
-  var STATS = [
-    ["agilita", "Agilità"],
-    ["animali", "Animali"],
-    ["atletica", "Atletica"],
-    ["percezione", "Percezione"],
-    ["astuzia", "Astuzia"],
-    ["inganno", "Inganno"],
-    ["resistenza", "Resistenza"],
-    ["combattimento", "Combattimento"],
-    ["guarigione", "Guarigione"],
-    ["lingue", "Lingue"],
-    ["conoscenza", "Conoscenza"],
-    ["tiro", "Tiro"],
-    ["persuasione", "Persuasione"],
-    ["status", "Status"],
-    ["furtivita", "Furtività"],
-    ["sopravvivenza", "Sopravvivenza"],
-    ["ladrocinio", "Ladrocinio"],
-    ["guerra", "Arte della guerra"],
-    ["volonta", "Volontà"],
+  /* sistema di gioco: Forged in the Dark adattato a Westeros. Tre attributi, quattro azioni ciascuno (0-4 punti).
+     Il nome del primo attributo si cambia qui sotto (ATTRS[0].name) e nel Manuale. */
+  var ATTRS = [
+    { k: "piuma", name: "Piuma", acts: [["osservare", "Osservare"], ["studiare", "Studiare"], ["cacciare", "Cacciare"], ["tramare", "Tramare"]] },
+    { k: "ferro", name: "Ferro", acts: [["combattere", "Combattere"], ["tirare", "Tirare"], ["cavalcare", "Cavalcare"], ["muoversi", "Muoversi"]] },
+    { k: "gemma", name: "Gemma", acts: [["persuadere", "Persuadere"], ["ingannare", "Ingannare"], ["comandare", "Comandare"], ["frequentare", "Frequentare"]] },
   ];
+  var STATS = [];
+  ATTRS.forEach(function (A) {
+    A.acts.forEach(function (x) {
+      STATS.push(x);
+    });
+  });
+  var RANKS = ["Popolano", "Cavaliere", "Nobile minore", "Grande casata", "Sangue reale"];
   var CONDS = [];
   function fold(s) {
     return String(s || "")
@@ -312,18 +305,22 @@ var WG_CONFIG = {
   function sgn(n) {
     return isNaN(n) ? "-" : n > 0 ? "+" + n : String(n);
   }
-  /* grado di un'abilita': il primo numero del campo; 2 se manca (il grado base del manuale) */
+  function h(x) {
+    return String(x == null ? "" : x).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+  /* punti in un'azione: da 0 a 4 */
   function rank(c, k) {
     var n = snum((c || {})[k]);
-    return isNaN(n) ? 2 : Math.max(1, Math.min(7, n));
+    return isNaN(n) ? 0 : Math.max(0, Math.min(4, n));
   }
-  /* specialita' scritte tra parentesi: "Agilita': 4 (Schivare 1B, Rapidita' 2B)" */
-  function specs(c, k) {
-    var m = String((c || {})[k] || "").match(/\(([^)]*)\)/);
-    return m ? m[1].trim() : "";
+  function specs() {
+    return "";
   }
   function hasSystem(c) {
     c = c || {};
+    if (c.archetipo) return true;
     for (var i = 0; i < STATS.length; i++) if (!isNaN(snum(c[STATS[i][0]]))) return true;
     return false;
   }
@@ -338,83 +335,191 @@ var WG_CONFIG = {
       return rank(c, s[0]);
     });
   }
-  /* statistiche derivate (manuale, cap. 3) */
+  /* valore di un attributo: quante delle sue azioni hanno almeno un punto */
+  function attrVal(c, A) {
+    return A.acts.filter(function (x) {
+      return rank(c, x[0]) > 0;
+    }).length;
+  }
+  function principles(c) {
+    var p = String((c || {}).principi || "")
+      .split(/\s*[\/·|,]\s*|\s+e\s+/)
+      .map(function (x) {
+        return x.trim();
+      })
+      .filter(Boolean);
+    return p.length >= 2 ? [p[0], p[1]] : null;
+  }
+  /* la Bilancia: da -3 (primo principio) a +3 (secondo); "1 Dovere", "2 verso Libertà", "-1", "0" */
+  function balVal(c) {
+    var raw = String((c || {}).bilancia || "").trim();
+    if (!raw) return NaN;
+    var n = snum(raw);
+    if (isNaN(n)) return 0;
+    var P = principles(c),
+      f = fold(raw);
+    if (P && n > 0) {
+      if (f.indexOf(fold(P[0])) > -1) return -Math.min(3, n);
+      if (f.indexOf(fold(P[1])) > -1) return Math.min(3, n);
+    }
+    return Math.max(-3, Math.min(3, n));
+  }
+  function balance(c, big) {
+    var P = principles(c);
+    if (!P) return "";
+    var v = balVal(c);
+    if (isNaN(v)) v = 0;
+    var cells = "";
+    for (var i = -3; i <= 3; i++) cells += "<i" + (i === v ? ' class="on"' : i === 0 ? ' class="mid"' : "") + "></i>";
+    return (
+      '<div class="ws-bal' +
+      (big ? " is-big" : "") +
+      '" title="La Bilancia: ' +
+      h(v === 0 ? "in equilibrio" : Math.abs(v) + " verso " + (v < 0 ? P[0] : P[1])) +
+      '"><span class="ws-bal-a' +
+      (v < 0 ? " is-on" : "") +
+      '">' +
+      h(P[0]) +
+      '</span><span class="ws-bal-s">' +
+      cells +
+      '</span><span class="ws-bal-b' +
+      (v > 0 ? " is-on" : "") +
+      '">' +
+      h(P[1]) +
+      "</span></div>"
+    );
+  }
+  function pips(n, max, cls) {
+    var o = "";
+    for (var i = 1; i <= max; i++) o += "<i" + (i <= n ? ' class="on"' : "") + "></i>";
+    return '<span class="' + (cls || "ws-pips") + '">' + o + "</span>";
+  }
+  function listOf(v) {
+    var t = String(v || "").trim();
+    if (!t || /^(nessun[oa]?|-|—)$/i.test(t)) return [];
+    return t
+      .split(/\s*[;,]\s*(?![^()]*\))/)
+      .map(function (x) {
+        return x.trim();
+      })
+      .filter(Boolean);
+  }
   function derived(c) {
-    var arm = snum((c || {}).armatura);
+    c = c || {};
     return {
-      salute: 3 * rank(c, "resistenza"),
-      compostezza: 3 * rank(c, "volonta"),
-      difesa: rank(c, "agilita") + rank(c, "atletica") + rank(c, "percezione") - (isNaN(arm) ? 0 : Math.abs(arm)),
-      intrigo: rank(c, "percezione") + rank(c, "astuzia") + rank(c, "status"),
-      destino: snum((c || {}).destino),
+      tensione: Math.max(0, Math.min(9, snum(c.tensione) || 0)),
+      rango: snum(c.rango),
+      monete: snum(c.monete),
+      forziere: snum(c.forziere),
+      esperienza: snum(c.esperienza),
     };
   }
   function radar() {
     return "";
   }
-  /* le quattro statistiche derivate (e il Destino) accanto ai post e nel pannello */
-  function statTiles(c, compact) {
-    if (!hasSystem(c)) return "";
-    var D = derived(c),
-      T = [
-        ["Salute", D.salute, "3 × Resistenza"],
-        ["Compostezza", D.compostezza, "3 × Volontà"],
-        ["Difesa", D.difesa, "Agilità + Atletica + Percezione"],
-        ["Intrigo", D.intrigo, "Percezione + Astuzia + Status"],
-      ];
-    if (!isNaN(D.destino)) T.push(["Destino", D.destino, "Punti destino"]);
-    return (
-      '<div class="ws-derived' +
-      (compact ? " is-compact" : "") +
-      '">' +
-      T.map(function (t) {
-        return '<span title="' + t[2] + '"><b>' + t[1] + "</b><small>" + t[0] + "</small></span>";
-      }).join("") +
-      "</div>"
-    );
+  function rankName(r) {
+    return isNaN(r) ? "" : RANKS[Math.max(0, Math.min(4, r))] || "";
   }
-  /* tutte le abilita': gradi da 1 a 7 come tacche, specialita' sotto */
-  function abilities(c) {
-    if (!hasSystem(c)) return "";
+  /* le tre colonne degli attributi, con le azioni a punti */
+  function attrsHtml(c) {
     return (
-      '<div class="ws-abil">' +
-      STATS.map(function (s) {
-        var r = rank(c, s[0]),
-          sp = specs(c, s[0]),
-          pips = "";
-        for (var i = 1; i <= 7; i++) pips += "<i" + (i <= r ? ' class="on"' : "") + "></i>";
+      '<div class="ws-fd-attrs">' +
+      ATTRS.map(function (A) {
+        var v = attrVal(c, A);
         return (
-          '<div class="ws-ab' +
-          (r >= 4 ? " is-high" : r <= 1 ? " is-low" : "") +
-          '"><span class="ws-ab-n">' +
-          s[1] +
-          '</span><span class="ws-ab-p" aria-label="grado ' +
-          r +
-          '">' +
-          pips +
-          "</span><b>" +
-          r +
-          "</b>" +
-          (sp ? '<small class="ws-ab-s">' + sp.replace(/[<>&"]/g, "") + "</small>" : "") +
+          '<div class="ws-fd-attr is-' +
+          A.k +
+          '"><div class="ws-fd-ah"><b>' +
+          h(A.name) +
+          "</b><em>" +
+          v +
+          "</em></div>" +
+          A.acts
+            .map(function (x) {
+              var r = rank(c, x[0]);
+              return '<div class="ws-fd-act' + (r ? "" : " is-zero") + '"><span>' + h(x[1]) + "</span>" + pips(r, 4) + "</div>";
+            })
+            .join("") +
           "</div>"
         );
       }).join("") +
       "</div>"
     );
   }
+  /* il riquadro sotto il ritratto, nei messaggi e nel pannello */
+  function statTiles(c, compact) {
+    if (!hasSystem(c)) return "";
+    var D = derived(c),
+      dn = listOf(c.doni),
+      top = [c.archetipo ? "<b>" + h(c.archetipo) + "</b>" : "", !isNaN(D.rango) ? "<span>Rango " + D.rango + (rankName(D.rango) ? " · " + h(rankName(D.rango)) : "") + "</span>" : ""]
+        .filter(Boolean)
+        .join("");
+    return (
+      '<div class="ws-fd' +
+      (compact ? " is-compact" : "") +
+      '">' +
+      (top ? '<div class="ws-fd-top">' + top + "</div>" : "") +
+      attrsHtml(c) +
+      '<div class="ws-fd-row"><span class="ws-fd-k">Tensione</span>' +
+      pips(D.tensione, 9, "ws-pips is-stress") +
+      "<em>" +
+      D.tensione +
+      "/9</em></div>" +
+      balance(c) +
+      (dn.length
+        ? '<div class="ws-fd-gifts">' +
+          dn
+            .map(function (g) {
+              return "<span>" + h(g) + "</span>";
+            })
+            .join("") +
+          "</div>"
+        : "") +
+      "</div>"
+    );
+  }
+  /* la scheda completa: le stesse cose, piu' doti, ferite, cicatrici, ricchezza */
+  function abilities(c) {
+    if (!hasSystem(c)) return "";
+    var D = derived(c),
+      rows = [
+        ["Doti", listOf(c.doti).join(" · ")],
+        ["Doni del sangue", listOf(c.doni).join(" · ")],
+        ["Ferite", listOf(c.ferite).join(" · ") || "nessuna"],
+        ["Cicatrici", listOf(c.cicatrici).join(" · ") || "nessuna"],
+        ["Armatura", c.armatura || ""],
+        ["Conforto", c.conforto || ""],
+        ["Ricchezza", [!isNaN(D.monete) ? D.monete + " monete" : "", !isNaN(D.forziere) ? "Forziere " + D.forziere : ""].filter(Boolean).join(" · ")],
+        ["Esperienza", !isNaN(D.esperienza) ? String(D.esperienza) : ""],
+      ].filter(function (r) {
+        return r[1];
+      });
+    var top = [c.archetipo ? "<b>" + h(c.archetipo) + "</b>" : "", !isNaN(D.rango) ? "<span>Rango " + D.rango + (rankName(D.rango) ? " · " + h(rankName(D.rango)) : "") + "</span>" : ""]
+      .filter(Boolean)
+      .join("");
+    return (
+      '<div class="ws-fd is-full">' +
+      (top ? '<div class="ws-fd-top">' + top + "</div>" : "") +
+      attrsHtml(c) +
+      '<div class="ws-fd-row"><span class="ws-fd-k">Tensione</span>' +
+      pips(D.tensione, 9, "ws-pips is-stress") +
+      "<em>" +
+      D.tensione +
+      "/9</em></div>" +
+      balance(c, true) +
+      '<dl class="ws-fd-dl">' +
+      rows
+        .map(function (r) {
+          return "<div><dt>" + h(r[0]) + "</dt><dd>" + h(r[1]) + "</dd></div>";
+        })
+        .join("") +
+      "</dl></div>"
+    );
+  }
   function fatigue() {
     return "";
   }
   function conds() {
-    return "";
-  }
-  function principles() {
-    return null;
-  }
-  function balVal() {
-    return NaN;
-  }
-  function balance() {
     return "";
   }
   function growth() {
@@ -1804,7 +1909,7 @@ var WG_CONFIG = {
       };
       /* abilita': nei campi in alto oppure nella parte "Abilita'" (righe "Agilita': 3 (Schivare 1B)") */
       var AB = {},
-        abSec = secOf(S, /^abilit/);
+        abSec = secOf(S, /^abilit|^azioni/);
       (AL.STATS || []).forEach(function (st) {
         var v = F[st[0]] || F[fold(st[1])];
         if (v) AB[st[0]] = v;
@@ -1819,8 +1924,13 @@ var WG_CONFIG = {
             })[0];
           if (hit) AB[hit[0]] = m[2].trim();
         });
-      AB.destino = pick(F, "destino", "punti destino");
-      AB.armatura = pick(F, "armatura");
+      ["archetipo", "principi", "bilancia", "rango", "monete", "forziere", "tensione", "cicatrici", "ferite", "armatura", "conforto", "doti", "doni", "esperienza"].forEach(function (k) {
+        var v = pick(F, k);
+        if (v) AB[k] = v;
+      });
+      if (!AB.doni) AB.doni = pick(F, "doni del sangue", "dono");
+      if (!AB.esperienza) AB.esperienza = pick(F, "xp");
+      if (!AB.tensione) AB.tensione = pick(F, "stress");
       var v = villageOf(c) || NONE,
         name = pick(F, "nome") || "Senza nome",
         pic = urls(pick(F, "ritratto"))[0] || "",
@@ -1918,10 +2028,22 @@ var WG_CONFIG = {
         h +=
           '<section class="al3-sh-sec ws-sys"><h3 class="al-box-h">' +
           ico("spark") +
-          "Abilit\u00e0 e statistiche</h3>" +
-          AL.statTiles(AB) +
+          "Il personaggio in gioco</h3>" +
           AL.abilities(AB) +
-          '<p class="al3-note">Gradi da 1 a 7 (2 \u00e8 il grado di base). Specialit\u00e0 tra parentesi.</p></section>';
+          '<p class="al3-note">Azioni da 0 a 4. Il valore di un attributo \u00e8 il numero delle sue azioni con almeno un punto (capitolo IV del manuale).</p></section>';
+      /* le parti in piu' della scheda (il drago, i sogni, un giuramento...) */
+      S.forEach(function (x) {
+        var t = fold(x.title || "");
+        if (!t || /^(aspetto|carattere|storia|abilit|azioni|legami|connession|relazioni|benefici|qualita|pregi|svantaggi|difetti|inconvenienti|moodboard|immagini|galleria)/.test(t)) return;
+        if (!sheetLines(x).length) return;
+        h +=
+          '<section class="al3-sh-sec ws-extra"><h3 class="al-box-h">' +
+          ico("spark") +
+          esc(x.title) +
+          '</h3><div class="av-ft">' +
+          richBody(x.body, false) +
+          "</div></section>";
+      });
       if ((dn && sheetLines(dn).length) || (sv && sheetLines(sv).length))
         h +=
           '<section class="al3-sh-sec ws-qual"><h3 class="al-box-h">' +
@@ -5076,7 +5198,7 @@ var WG_CONFIG = {
       })
       .join("");
   }
-  /* campi della scheda di Westeros (nome interno, etichetta) */
+  /* campi della scheda di Westeros (nome interno, etichetta) - sistema Forged in the Dark */
   var FIELDS = [
     ["villaggio", "Regione"],
     ["regno", "Titolo"],
@@ -5094,39 +5216,42 @@ var WG_CONFIG = {
     ["scheda", "Scheda"],
     ["nome", "Nome"],
     ["ritratto", "Ritratto"],
-    ["destino", "Destino"],
+    ["archetipo", "Archetipo"],
+    ["principi", "Principi"],
+    ["bilancia", "Bilancia"],
+    ["rango", "Rango"],
+    ["monete", "Monete"],
+    ["forziere", "Forziere"],
+    ["tensione", "Tensione"],
+    ["cicatrici", "Cicatrici"],
+    ["ferite", "Ferite"],
     ["armatura", "Armatura"],
-    ["agilita", "Agilit\u00e0"],
-    ["animali", "Animali"],
-    ["atletica", "Atletica"],
-    ["percezione", "Percezione"],
-    ["astuzia", "Astuzia"],
-    ["inganno", "Inganno"],
-    ["resistenza", "Resistenza"],
-    ["combattimento", "Combattimento"],
-    ["guarigione", "Guarigione"],
-    ["lingue", "Lingue"],
-    ["conoscenza", "Conoscenza"],
-    ["tiro", "Tiro"],
-    ["persuasione", "Persuasione"],
-    ["status", "Status"],
-    ["furtivita", "Furtivit\u00e0"],
-    ["sopravvivenza", "Sopravvivenza"],
-    ["ladrocinio", "Ladrocinio"],
-    ["guerra", "Arte della guerra"],
-    ["volonta", "Volont\u00e0"],
+    ["conforto", "Conforto"],
+    ["doti", "Doti"],
+    ["doni", "Doni"],
+    ["esperienza", "Esperienza"],
+    ["osservare", "Osservare"],
+    ["studiare", "Studiare"],
+    ["cacciare", "Cacciare"],
+    ["tramare", "Tramare"],
+    ["combattere", "Combattere"],
+    ["tirare", "Tirare"],
+    ["cavalcare", "Cavalcare"],
+    ["muoversi", "Muoversi"],
+    ["persuadere", "Persuadere"],
+    ["ingannare", "Ingannare"],
+    ["comandare", "Comandare"],
+    ["frequentare", "Frequentare"],
   ];
   var ALIASES = {
     regione: "villaggio",
     terra: "villaggio",
     provenienza: "villaggio",
     titolo: "regno",
-    rango: "regno",
     "citta natale": "natale",
     origine: "natale",
     famiglia: "casata",
     lignaggio: "casata",
-    archetipo: "ruolo",
     professione: "ruolo",
     religione: "stile",
     "dei": "stile",
@@ -5137,35 +5262,18 @@ var WG_CONFIG = {
     "nome completo": "nome",
     moodboard: "galleria",
     immagini: "galleria",
-    "punti destino": "destino",
-    "punti destino": "destino",
-    "addestrare animali": "animali",
-    "gestione animali": "animali",
-    consapevolezza: "percezione",
-    "arte della guerra": "guerra",
-    linguaggio: "lingue",
-    lingua: "lingue",
-    mira: "tiro",
-    furto: "ladrocinio",
-    agility: "agilita",
-    "animal handling": "animali",
-    athletics: "atletica",
-    awareness: "percezione",
-    cunning: "astuzia",
-    deception: "inganno",
-    endurance: "resistenza",
-    fighting: "combattimento",
-    healing: "guarigione",
-    language: "lingue",
-    knowledge: "conoscenza",
-    marksmanship: "tiro",
-    persuasion: "persuasione",
-    stealth: "furtivita",
-    survival: "sopravvivenza",
-    thievery: "ladrocinio",
-    warfare: "guerra",
-    will: "volonta",
+    vizio: "conforto",
+    stress: "tensione",
+    trauma: "cicatrici",
+    traumi: "cicatrici",
+    xp: "esperienza",
+    denaro: "monete",
+    dono: "doni",
+    "doni del sangue": "doni",
+    dote: "doti",
+    principio: "principi",
   };
+
   var KEYMAP = {};
   FIELDS.forEach(function (f) {
     KEYMAP[norm(f[1])] = f[0];
@@ -10064,15 +10172,15 @@ window.WS_REGIONS = {
   }
 
   /* ---------- le casate ---------- */
+  /* i cinque pilastri della casata (capitolo X), da 0 a 4 */
   var RES = [
-    ["difesa", "Difesa"],
-    ["influenza", "Influenza"],
     ["terre", "Terre"],
-    ["legge", "Legge"],
-    ["popolazione", "Popolazione"],
-    ["potere", "Potere"],
-    ["ricchezza", "Ricchezza"],
+    ["oro", "Oro"],
+    ["spade", "Spade"],
+    ["voce", "Voce"],
+    ["popolo", "Popolo"],
   ];
+  var RMAX = 4;
   var HKEYS = {
     casata: "nome",
     regione: "regione",
@@ -10087,13 +10195,14 @@ window.WS_REGIONS = {
     partizione: "partizione",
     possedimenti: "possedimenti",
     membri: "membri",
-    difesa: "difesa",
-    influenza: "influenza",
     terre: "terre",
-    legge: "legge",
-    popolazione: "popolazione",
-    potere: "potere",
-    ricchezza: "ricchezza",
+    oro: "oro",
+    spade: "spade",
+    voce: "voce",
+    popolo: "popolo",
+    presa: "presa",
+    tesoro: "tesoro",
+    inimicizie: "inimicizie",
   };
   function parseHouse(blocks) {
     var o = { storia: [] },
@@ -10263,15 +10372,9 @@ window.WS_REGIONS = {
       '" fill="none" stroke="#d9bd7c" stroke-width="3"/><path d="M12 9h76v41c0 22-17 36-38 45-21-9-38-23-38-45z" fill="none" stroke="#d9bd7c" stroke-opacity=".4" stroke-width="1"/></svg>'
     );
   }
-  function maxStatus(inf) {
-    if (inf == null) return null;
-    if (inf <= 0) return 0;
-    if (inf <= 10) return 2;
-    if (inf <= 20) return 3;
-    if (inf <= 40) return 4;
-    if (inf <= 50) return 5;
-    if (inf <= 60) return 6;
-    return 7;
+  function hnum(v) {
+    var n = parseInt(String(v == null ? "" : v).replace(/[^0-9-]/g, ""), 10);
+    return isNaN(n) ? null : n;
   }
   function bars(h, mini) {
     return (
@@ -10289,7 +10392,7 @@ window.WS_REGIONS = {
           '"><span>' +
           (mini ? r[1].slice(0, 3) : r[1]) +
           "</span><i><b style=\"width:" +
-          Math.max(2, Math.min(100, (v / 70) * 100)) +
+          Math.max(2, Math.min(100, (v / (mini === "sum" ? RMAX * 3 : RMAX)) * 100)) +
           '%"></b></i><em>' +
           v +
           "</em></div>"
@@ -10327,7 +10430,7 @@ window.WS_REGIONS = {
   }
   function registryHtml(list) {
     if (!list.length)
-      return '<p class="ws-reg-empty">Il Registro è ancora vuoto. Le casate si aprono nella sezione Casate con il modello del capitolo XI del Manuale.</p>';
+      return '<p class="ws-reg-empty">Il Registro è ancora vuoto. Le casate si aprono nella sezione Casate con il modello del capitolo XII del Manuale.</p>';
     list = list.slice().sort(sortHouses);
     var groups = {},
       order = [];
@@ -10436,7 +10539,8 @@ window.WS_REGIONS = {
     var f = realmOf(h),
       reg = REG[f],
       col = realmColor(f),
-      ms = maxStatus(h.influenza);
+      tes = hnum(h.tesoro),
+      nem = hnum(h.inimicizie);
     var hold = String(h.possedimenti || "")
       .split(/\s*;\s*/)
       .filter(Boolean)
@@ -10447,7 +10551,7 @@ window.WS_REGIONS = {
           esc(p[0]) +
           "</b>" +
           (p[1] ? "<small>" + esc(p[1]) + "</small>" : "") +
-          (p[2] ? "<em>" + esc(p[2]) + "</em>" : "") +
+          (p[2] && /\d/.test(p[2]) ? "" : p[2] ? "<em>" + esc(p[2]) + "</em>" : "") +
           "</div>"
         );
       })
@@ -10493,9 +10597,14 @@ window.WS_REGIONS = {
       (h.motto ? "<q>" + esc(h.motto) + "</q>" : "") +
       '<dl class="ws-hs-facts">' +
       facts +
-      '</dl></div></header><div class="ws-hs-grid"><section class="ws-hs-box"><h3>Le risorse</h3>' +
+      '</dl></div></header><div class="ws-hs-grid"><section class="ws-hs-box"><h3>I pilastri</h3>' +
       bars(h, false) +
-      (ms != null ? '<p class="ws-hs-note">Con questa Influenza, lo Status massimo dei membri della casata è <b>' + ms + "</b>.</p>" : "") +
+      '<div class="ws-hs-tri">' +
+      '<div><small>Presa</small><b>' + esc(h.presa || "salda") + "</b></div>" +
+      (tes != null ? "<div><small>Tesoro</small><b>" + tes + "<i>/12</i></b></div>" : "") +
+      (nem != null ? '<div class="' + (nem >= 7 ? "is-hot" : "") + '"><small>Inimicizie</small><b>' + nem + "<i>/9</i></b></div>" : "") +
+      "</div>" +
+      '<p class="ws-hs-note">Ogni mese il consiglio della casata fa una mossa: entrate, mantenimento e un\u2019azione (capitolo X del Manuale).</p>' +
       '</section><section class="ws-hs-box"><h3>I possedimenti</h3>' +
       (hold ? '<div class="ws-hs-holds">' + hold + "</div>" : '<p class="ws-hs-note">Nessun possedimento registrato.</p>') +
       (mem ? '<h3 class="is-sub">I membri</h3><ul class="ws-hs-mem">' + mem + "</ul>" : "") +
@@ -10626,11 +10735,11 @@ window.WS_REGIONS = {
           nh +
           "</b><small>casate</small></div></div>" +
           (sum && nh
-            ? '<h4 class="ws-rg-h4">Le risorse della regione <small>somma delle casate registrate</small></h4>' +
+            ? '<h4 class="ws-rg-h4">I pilastri della regione <small>somma delle casate registrate</small></h4>' +
               '<div class="ws-hres is-sum">' +
               RES.map(function (r) {
                 var v = sum[r[0]],
-                  mx = 70 * Math.max(1, nh);
+                  mx = RMAX * Math.max(1, nh);
                 return (
                   '<div class="ws-hr"><span>' +
                   r[1] +
