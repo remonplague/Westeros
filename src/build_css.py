@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Costruisce ws.css: base del motore + strato funzionale + identita' e finiture di Westeros."""
 import re, sys, pathlib, os
-LAYERS = os.environ.get("WS_LAYERS", "orn.css,v12.css,v16.css").split(",")
+LAYERS = os.environ.get("WS_LAYERS", "orn.css,v12.css,v16.css,v17.css").split(",")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 tc = (ROOT.parent / "remonplague/tre-cieli/tc.css").read_text().split("\n")

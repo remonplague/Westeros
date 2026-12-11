@@ -24,7 +24,7 @@ def rep(a, b, n=1):
 a = s.index("  /* i tre mondi: il personaggio appartiene")
 b = s.index("  function growth() {\n    return \"\";\n  }\n", a) + len("  function growth() {\n    return \"\";\n  }\n")
 s = s[:a] + realms + s[b:]
-rep("    statTiles: statTiles,\n", "    statTiles: statTiles,\n    abilities: abilities,\n    derived: derived,\n    hasSystem: hasSystem,\n    rank: rank,\n    RI: RI,\n")
+rep("    statTiles: statTiles,\n", "    statTiles: statTiles,\n    abilities: abilities,\n    sheetSys: sheetSys,\n    derived: derived,\n    hasSystem: hasSystem,\n    rank: rank,\n    RI: RI,\n")
 
 # 3) id delle sezioni: Tre Cieli -> Westeros
 IDS = {
@@ -281,12 +281,31 @@ rep("esc(tcGroup(u).toLowerCase()) +", "esc(wsGroup(u) === \"Amministrazione\" ?
 s = s.replace("tcGroup(", "wsGroup(").replace("tcPhoto(", "wsPhoto(")
 s = s.replace("/* ===== TRE CIELI - ", "/* ===== WESTEROS - ")
 s = s.replace("TRE CIELI", "WESTEROS")
-s = s.rstrip("\n") + "\n" + extra + "\n" + (ROOT / "src/v6.js").read_text() + "\n" + (ROOT / "src/v10.js").read_text() + "\n" + (ROOT / "src/regions.js").read_text() + "\n" + (ROOT / "src/v12.js").read_text()
+s = s.rstrip("\n") + "\n" + extra + "\n" + (ROOT / "src/v6.js").read_text() + "\n" + (ROOT / "src/v10.js").read_text() + "\n" + (ROOT / "src/regions.js").read_text() + "\n" + (ROOT / "src/v12.js").read_text() + "\n" + (ROOT / "src/v17.js").read_text()
 
 for bad in ["Tre Cieli", "tre cieli", "Ataraxia", "Midgard", "Iphraxia", "Prythian", "Erilea", "acotar", "Tre-Cieli", "tcGroup", "tcPhoto"]:
     if bad in s:
         idx = s.index(bad)
         sys.exit("resta %r: ...%s..." % (bad, s[max(0, idx - 80):idx + 60]))
 
+# v17: le icone medievali della configurazione vincono su quelle del motore, con un tratto piu' sottile
+rep('      (ICONS[name] || (C.icons || {})[name] || ICONS.home) +', '      ((C.icons || {})[name] || ICONS[name] || ICONS.home) +')
+rep('''      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +''', '''      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +''')
+# v17: nella pagina della scheda il sistema sta subito sotto la testata, come cruscotto
+rep('''      if (AL.hasSystem && AL.hasSystem(AB))
+        h +=
+          '<section class="al3-sh-sec ws-sys"><h3 class="al-box-h">' +
+          ico("spark") +
+          "Il personaggio in gioco</h3>" +
+          AL.abilities(AB) +
+          '<p class="al3-note">Azioni da 0 a 4. Il valore di un attributo \\u00e8 il numero delle sue azioni con almeno un punto (capitolo IV del manuale).</p></section>';''', "")
+rep('''      var T = [
+        ["aspetto", "Aspetto", "eye"],''', '''      if (AL.hasSystem && AL.hasSystem(AB))
+        h +=
+          '<section class="ws-sys2"><header class="ws-sys2-h"><span class="ws-k">Il personaggio in gioco</span><h3>Sistema</h3><p>Azioni da 0 a 4: il valore di un attributo \\u00e8 il numero delle sue azioni con almeno un punto (capitolo IV del manuale).</p></header>' +
+          AL.sheetSys(AB) +
+          "</section>";
+      var T = [
+        ["aspetto", "Aspetto", "eye"],''')
 (ROOT / "ws.js").write_text(s)
 print("ws.js", len(s))

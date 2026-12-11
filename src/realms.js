@@ -328,6 +328,75 @@
       "</dl></div>"
     );
   }
+  /* la pagina della scheda: il cruscotto del personaggio in gioco */
+  var ATTR_SUB = { piuma: "mente e astuzia", ferro: "armi e corpo", gemma: "corte e parola" };
+  function sheetSys(c) {
+    if (!hasSystem(c)) return "";
+    var D = derived(c),
+      P = principles(c),
+      bv = balVal(c),
+      rk = !isNaN(D.rango) ? Math.max(0, Math.min(4, D.rango)) : NaN,
+      sc = listOf(c.cicatrici),
+      fe = listOf(c.ferite),
+      dn = listOf(c.doni),
+      dt = listOf(c.doti),
+      xp = !isNaN(D.esperienza) ? D.esperienza : 0,
+      k = function (t) {
+        return '<span class="ws-k">' + h(t) + "</span>";
+      };
+    if (isNaN(bv)) bv = 0;
+    var top =
+      '<div class="ws-sy-top">' +
+      '<div class="ws-sy-cell ws-sy-arch">' + k("Archetipo") + "<b>" + h(c.archetipo || "—") + "</b>" + (P ? "<small>" + h(P[0]) + " &middot; " + h(P[1]) + "</small>" : "") + "</div>" +
+      '<div class="ws-sy-cell ws-sy-rank">' + k("Rango") + "<b>" + (isNaN(rk) ? "—" : rk) + "</b><small>" + h(rankName(rk) || "") + "</small>" + (isNaN(rk) ? "" : pips(rk, 4, "ws-pips is-rank")) + "</div>" +
+      '<div class="ws-sy-cell ws-sy-bal">' + k("La Bilancia") + balance(c, true) + "<small>" + (P ? (bv === 0 ? "in equilibrio" : Math.abs(bv) + " verso " + h(bv < 0 ? P[0] : P[1])) : "") + "</small></div>" +
+      "</div>";
+    var attrs =
+      '<div class="ws-sy-attrs">' +
+      ATTRS.map(function (A) {
+        var v = attrVal(c, A);
+        return (
+          '<div class="ws-sy-a is-' + A.k + '"><header><div><b>' + h(A.name) + "</b><span>" + h(ATTR_SUB[A.k] || "") + "</span></div><em>" + v + "</em></header>" +
+          A.acts
+            .map(function (x) {
+              var r = rank(c, x[0]);
+              return '<div class="ws-sy-act' + (r ? "" : " is-zero") + '"><span>' + h(x[1]) + "</span>" + pips(r, 4) + "</div>";
+            })
+            .join("") +
+          "</div>"
+        );
+      }).join("") +
+      "</div>";
+    var scars = "";
+    for (var i = 0; i < 4; i++) scars += "<i" + (sc[i] ? ' class="on" title="' + h(sc[i]) + '"' : "") + "></i>";
+    var state =
+      '<div class="ws-sy-state">' +
+      '<div class="ws-sy-cell ws-sy-ten">' + k("Tensione") + pips(D.tensione, 9, "ws-pips is-stress") + "<em>" + D.tensione + "<small>/9</small></em></div>" +
+      '<div class="ws-sy-cell">' + k("Cicatrici") + '<span class="ws-sy-scars">' + scars + "</span><b>" + h(sc.join(" · ") || "nessuna") + "</b></div>" +
+      '<div class="ws-sy-cell">' + k("Ferite") + "<b>" + h(fe.join(" · ") || "nessuna") + "</b></div>" +
+      '<div class="ws-sy-cell">' + k("Armatura") + "<b>" + h(c.armatura || "nessuna") + "</b></div>" +
+      "</div>";
+    var gifts = dn.length || dt.length
+      ? '<div class="ws-sy-gifts">' +
+        dn.map(function (g) {
+          return '<div class="ws-sy-gift is-blood">' + k("Dono del sangue") + "<b>" + h(g) + "</b></div>";
+        }).join("") +
+        dt.map(function (g) {
+          return '<div class="ws-sy-gift">' + k("Dote") + "<b>" + h(g) + "</b></div>";
+        }).join("") +
+        "</div>"
+      : "";
+    var coins = isNaN(D.monete) ? "" : pips(Math.max(0, Math.min(4, D.monete)), 4, "ws-pips is-coin");
+    var chest = isNaN(D.forziere) ? 0 : Math.max(0, Math.min(40, D.forziere));
+    var res =
+      '<div class="ws-sy-res">' +
+      '<div class="ws-sy-cell">' + k("Monete") + coins + "<em>" + (isNaN(D.monete) ? "—" : D.monete) + "<small>/4</small></em></div>" +
+      '<div class="ws-sy-cell">' + k("Forziere") + '<span class="ws-sy-bar"><i style="width:' + (chest / 40) * 100 + '%"></i></span><em>' + chest + "<small>/40</small></em></div>" +
+      '<div class="ws-sy-cell">' + k("Esperienza") + '<span class="ws-sy-bar is-xp"><i style="width:' + Math.min(100, (xp % 5) * 20) + '%"></i></span><em>' + xp + "<small> px</small></em></div>" +
+      (c.conforto ? '<div class="ws-sy-cell is-wide">' + k("Conforto") + "<b>" + h(c.conforto) + "</b></div>" : "") +
+      "</div>";
+    return '<div class="ws-sy">' + top + attrs + state + gifts + res + "</div>";
+  }
   function fatigue() {
     return "";
   }
