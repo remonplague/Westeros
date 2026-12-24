@@ -726,7 +726,7 @@ function shell(){
   corveria();
   var sp=el('button','angolo spk',li('flame')+'<span>Le fiamme</span>'); sp.type='button'; sp.setAttribute('aria-pressed','false'); ROOT.appendChild(sp); sp.onclick=function(){ var x=H.classList.toggle('specchio'); sp.setAttribute('aria-pressed',x); chime(x?'carillon':'nota'); if(x){ toast('Guardi nelle fiamme. Vedi quello che vuoi vedere, non quello che c’è.'); tally('specchio',7,'compact') } };
   loadChars().then(novizio); novizio();
-  addEventListener('scroll',function(){ n.classList.toggle('scr',scrollY>40); n.classList.toggle('clear',!!$('#ct-home')&&scrollY<innerHeight*.6) },{passive:true}); n.classList.toggle('clear',isHome()&&!/^#[a-z]/.test(location.hash));
+  addEventListener('scroll',function(){ n.classList.toggle('giu',scrollY>40); n.classList.toggle('clear',!!$('#ct-home')&&scrollY<innerHeight*.6) },{passive:true}); n.classList.toggle('clear',isHome()&&!/^#[a-z]/.test(location.hash));
   $('#rsu').onclick=function(){ scrollTo({top:0,behavior:'smooth'}) }; $('#rgiu').onclick=function(){ scrollTo({top:d.documentElement.scrollHeight,behavior:'smooth'}) };
   theme(); $('#sbtn').onclick=openSearch; $('#bbtn').onclick=openBell; $('#me').onclick=openMe; if($('#tbtn')) $('#tbtn').onclick=openBell; $('#cvb').onclick=function(){ corvi() };
   dk.addEventListener('click',function(e){ var b=e.target.closest('[data-d]'); if(!b) return; var k=b.getAttribute('data-d'); if(k==='corvi') corvi(); else if(k==='tocca') openBell(); else if(k==='menu') openMenu() });
