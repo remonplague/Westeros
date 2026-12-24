@@ -1,9 +1,10 @@
 /* Cronache dei Sette Regni · quale skin caricare.
    Senza niente: la skin v17 (quella di sempre). Con NUOVA:1 dentro window.CT2 nel riquadro in cima: la skin nuova per tutti.
-   Per provarla in una sola scheda del browser: aprire il forum con ?cdsrdev (resta in quella scheda); con ?cdsrdev=0 si torna alla v17. */
+   Per provarla in una sola scheda del browser: aprire il forum con ?cdsrdev (resta in quella scheda); con ?cdsrdev=0 si torna alla v17.
+   Con ?cdsrdev=<commit> la scheda carica i file del motore di quel commit (per le prove dello staff). */
 (function(){
   var d=document, s=d.currentScript, B=(s&&s.src||'').replace(/scelta\.js.*$/,''), C=window.CT2||{}, dev=false;
-  try{ var q=location.search+location.hash; if(/cdsrdev=0/.test(q)) sessionStorage.removeItem('cdsr-dev'); else if(/cdsrdev/.test(q)) sessionStorage.setItem('cdsr-dev','1'); dev=sessionStorage.getItem('cdsr-dev')==='1' }catch(e){}
+  try{ var q=location.search+location.hash, m=q.match(/cdsrdev=([0-9a-f]{7,40})/); if(/cdsrdev=0(?![0-9a-f])/.test(q)) sessionStorage.removeItem('cdsr-dev'); else if(m) sessionStorage.setItem('cdsr-dev',m[1]); else if(/cdsrdev/.test(q)) sessionStorage.setItem('cdsr-dev','1'); var v=sessionStorage.getItem('cdsr-dev')||''; dev=!!v; if(/^[0-9a-f]{7,40}$/.test(v)) B='https://cdn.jsdelivr.net/gh/remonplague/Westeros@'+v+'/motore/' }catch(e){}
   if(C.NUOVA) dev=true;
   if(dev&&B){
     d.write('<script type="text/javascript" src="'+B+'cdsr-boot.js"><\/script>'+
