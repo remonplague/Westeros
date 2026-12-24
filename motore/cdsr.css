@@ -1047,9 +1047,17 @@ html.ct2.rientri #ct .ptext p + p{text-indent:1.6em; margin-top:-.9em}
 #ct .fxc-petali .cfx i:nth-child(6){--n:5; animation-delay:-2.6s}
 #ct .fxc-petali .cfx i:nth-child(7){--n:6; animation-delay:-.3s}
 @keyframes petalo{to{top:110%; transform:translateX(70px) rotate(420deg)}}
+#ct .tavola{display:grid; gap:12px; margin:1.2em 0}
 #ct .t2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 #ct .t3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 #ct .t4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#ct .tavola > *{position:relative; padding:16px 18px; border-radius:0; line-height:1.45}
+#ct .tavola b{display:block; margin-top:8px; font:800 12.2px/1.15 var(--f-d)}
+#ct .tavola small{display:block; margin-top:4px; font:500 14px/1.45 var(--f-b)}
+#ct .tavola p{margin:9px 0 0!important; font:500 14px/1.45 var(--f-b)!important}
+#ct .tavola p b{margin:0; font-size:17px}
+#ct .tavola .res{display:inline-block; padding:8px 14px; border-radius:0; font:800 11.5px/1.15 var(--f-d); color:#1a1816}
+#ct .tavola .px{display:block; margin-top:8px}
 #ct .tco a{padding-left:74px}
 #ct .tco .gly{position:absolute; left:18px; top:18px; width:42px; height:42px; color:var(--ink-k2,var(--k2))}
 #ct .tals details, #ct .talp details{margin-bottom:8px; padding:12px 16px; border-radius:0; background:color-mix(in srgb,var(--c) 14%,transparent); box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent)}
@@ -1146,6 +1154,7 @@ html.ct2.rientri #ct .ptext p + p{text-indent:1.6em; margin-top:-.9em}
 #ct .page-r .tcmd code{color:#766f68}
 #ct .page-r .tco .gly{color:color-mix(in srgb,var(--k2) 75%,#1a1816)}
 #ct .page-r .voc{background:color-mix(in srgb,var(--c) 30%,#ffffff)}
+#ct .page-r .tavola .px{color:#766f68}
 #ct .note{margin:18px 0; padding:12px 18px; border-radius:0; background:var(--butter); color:#1a1816}
 #ct .note b{font-weight:900}
 #ct .album:has(> .scard:only-child){grid-template-columns:270px; justify-content:center}
@@ -1335,7 +1344,9 @@ html.ct2.rientri #ct .ptext p + p{text-indent:1.6em; margin-top:-.9em}
 #ct .st4c{width:190px; margin:18px auto 0}
 #ct .st4c .scard{width:100%}
 #ct .bgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:24px; max-width:1220px; margin:0 auto}
+#ct .bst{height:390px; perspective:1200px; cursor:pointer; outline:0}
 #ct .bin{position:relative; height:100%; transform-style:preserve-3d; transition:transform .8s var(--soft)}
+#ct .bst.on .bin, #ct .bst:focus-visible .bin{transform:rotateY(180deg)}
 #ct .bfr, #ct .bbk{position:absolute; inset:0; padding:22px; border-radius:0; backface-visibility:hidden; background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 40%),var(--card); box-shadow:inset 0 0 0 1.5px rgba(229,219,196,.35)}
 #ct .bfr{display:grid; grid-template-rows:auto 1fr auto; text-align:center}
 #ct .bfr .px{color:var(--mint-t,var(--mint))}
@@ -2816,6 +2827,7 @@ html.ct2.tel-mio #ct .sf-b{box-shadow:inset 0 0 0 1.5px var(--gus)}
 #ct .corti3 li{position:relative; padding:16px 20px 16px 54px!important; border-radius:0; font:500 18px/1.6 var(--f-b); color:var(--strong); background:rgba(255,255,255,.04); box-shadow:inset 0 0 0 1px var(--line)}
 #ct .corti3 li::before{content:''!important; position:absolute; left:20px; top:21px; width:18px; height:18px; background:var(--iri); clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 #ct .corti3 li::marker{content:''!important}
+ #ct .tavola .res::before{margin-right:7px; font-weight:400}
 #ct .res.ko::before{content:'✕'}
 #ct .res.mid::before{content:'◐'}
 #ct .res.ok::before{content:'●'}
@@ -4024,3 +4036,46 @@ html.ct2.perla #ct .post .side{background:radial-gradient(130% 55% at 50% 0%,col
 #ct .ptext q{quotes:none; font-style:italic; font-weight:400; color:var(--strong); background:none}
 #ct .ptext q::before{content:'«'} #ct .ptext q::after{content:'»'}
 #ct .gio h3{margin:44px 0 16px; font:900 26px/1 var(--fh); text-transform:uppercase; letter-spacing:.01em; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+/* ===== titoli delle pagine del motore senza classe ===== */
+#ct :where(.page h3:not([class])){margin:36px 0 14px; font:900 22px/1.1 var(--fh); text-transform:uppercase; letter-spacing:.01em; color:var(--strong)}
+#ct :where(.page h2:not([class])){font:900 28px/1.05 var(--fh); text-transform:uppercase; color:var(--strong)}
+/* ===== gli archetipi: niente caramelle, ritratti in ombra ===== */
+#ct .voca{border-radius:0; background:var(--panel); border:1px solid var(--line2); box-shadow:none}
+#ct .voca .art{border-radius:0; background:radial-gradient(90% 80% at 50% 0%, color-mix(in srgb,var(--c) 40%,transparent), transparent 70%), linear-gradient(180deg,#1a1a1a,#0e0e0e)}
+#ct .voca .art .ini{font:900 76px/1 var(--fh); color:var(--strong); text-shadow:4px 4px 0 var(--c)}
+#ct .voca .vtag{border-radius:0; background:#0b0b0b; color:var(--c); border:1px solid var(--c)}
+/* ===== le fazioni: fascicoli, non bigliettini ===== */
+#ct .faz{border-radius:0; background:var(--panel); color:var(--soft); border:1px solid var(--line2); border-top:3px solid var(--c); box-shadow:0 20px 40px -30px #000; transform:rotate(var(--r)) }
+#ct .faz b{color:var(--strong); font:900 18px/1.15 var(--fh); text-transform:uppercase}
+#ct .faz p{color:var(--soft)} #ct .faz .fz2{color:var(--mute); font-style:italic}
+#ct .faz .px{color:var(--c)}
+#ct .faz .fpin{background:var(--c); border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,.6)}
+/* ===== il calendario e le altre pagine del motore ===== */
+#ct .cal-h h3, #ct .cal-h h2{margin:0; font:900 30px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+#ct .cd em, #ct .cal2 em{border-radius:0; background:var(--a); color:#fff; font:700 10px/1.2 var(--fu)}
+#ct .cd.oggi{box-shadow:inset 0 0 0 1px var(--a2)}
+#ct .muro{background:#2a2119; border-color:#4a3a28}
+/* ===== i test: domande e risposte ===== */
+#ct .qq, #ct .quiz{max-width:760px; margin:0 auto}
+#ct .qq h3{margin:18px 0 20px; font:900 30px/1.1 var(--fh); text-transform:none; text-align:center; color:var(--strong)}
+#ct .qq .qa{display:grid; gap:10px}
+#ct .qq .qa button, #ct .qo{display:grid; grid-template-columns:34px 1fr; align-items:center; gap:12px; width:100%; padding:14px 18px; border:1px solid var(--line2); border-radius:0; background:var(--panel); box-shadow:none; text-align:left; font:400 17px/1.35 var(--fb); color:var(--soft); transform:none; transition:border-color .2s, background .2s, color .2s}
+#ct .qo{grid-template-columns:1fr}
+#ct .qq .qa button:hover, #ct .qo:hover{border-color:var(--a); background:var(--panel2); color:var(--strong); transform:none}
+#ct .qq .qa button i{display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--line3); font:900 13px/1 var(--fh); font-style:normal; color:var(--a2)}
+#ct .qo.on{background:var(--a); border-color:var(--a); color:#fff}
+#ct .qres{display:grid; justify-items:center; gap:10px; text-align:center}
+#ct .qres h2{margin:0; font:900 clamp(36px,5vw,60px)/.95 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--k,var(--a))}
+#ct .qres p{margin:0; font:italic 400 17px/1.5 var(--fb); color:var(--soft)}
+#ct .big-shield svg, #ct .shield.big-shield svg{width:120px; height:auto}
+/* ===== il prologo ===== */
+#ct .pns .pnt{font:italic 400 20px/1.55 var(--fb); text-transform:none; letter-spacing:0; color:var(--soft); max-width:58ch}
+#ct .pns h2{font:900 clamp(30px,4vw,48px)/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+#ct .lcd.pnl{display:inline-block; padding:7px 12px; border:1px solid var(--line3); border-radius:0; background:none; box-shadow:none; font:700 11px/1 var(--fm); letter-spacing:.14em; text-transform:uppercase; color:var(--a2); text-shadow:none}
+#ct .pns .qa .qo{grid-template-columns:1fr}
+/* titolo e sottotitolo dei capitoli sempre nella colonna centrale (anche da telefono) */
+#ct .ch-h > h2, #ct .ch-h > p{grid-column:2}
+@media(max-width:700px){#ct .sy-top{grid-template-columns:1fr} #ct .dock a.on{background:var(--a); color:#fff}}
+#ct .dock a.on, #ct .dock a[aria-current]{background:var(--a); color:#fff; border-radius:0}
+#ct .dock{border-radius:0; background:rgba(11,11,11,.92); border:1px solid var(--line2)}
+#ct .spn{background:var(--a); color:#fff; border-radius:0}
