@@ -3976,7 +3976,7 @@ html.ct2.perla #ct .wm-in .carta{filter:grayscale(.4) brightness(1) contrast(1)}
 #ct .angolo, #ct .sf-b{height:40px; padding:0 14px; border:1px solid var(--line3); background:rgba(11,11,11,.86); box-shadow:none; font:700 10px/1 var(--fm); letter-spacing:.12em; text-transform:uppercase; color:var(--soft); white-space:nowrap}
 #ct .angolo:hover, #ct .sf-b:hover, #ct .angolo[aria-pressed=true]{border-color:var(--a); box-shadow:none; color:var(--strong)}
 #ct .angolo.spk{right:auto; left:calc(var(--side) + 18px)}
-#ct .sfera{right:18px; bottom:18px} #ct .sfera .sf-b{position:static}
+#ct .sfera{right:44px; bottom:18px} #ct .sfera .sf-b{position:static}
 /* niente contenitore di scorrimento intorno alla skin: la colonna della Strada e le altre parti «sticky» restano ferme */
 html.ct2 #ct{overflow-x:clip!important; overflow-y:visible!important}
 /* ===== il Manuale: l'indice come nel prototipo ===== */
@@ -4148,3 +4148,27 @@ html.perla #ct .colpo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4), 0 24px 46
 #ct .lett::after{content:""; position:absolute; right:26px; bottom:-14px; width:42px; height:42px; border-radius:50%; background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--a) 85%, #fff 12%), color-mix(in srgb, var(--a) 70%, #000) 75%); box-shadow:0 3px 0 rgba(0,0,0,.25), inset 0 0 0 4px rgba(0,0,0,.12)}
 #ct .lett .fir{display:block; margin-top:18px; padding-right:56px; text-align:right; font:400 26px/1 var(--fx); font-style:normal; color:#3a2c1e}
 #ct .lett a{color:#5b1a12}
+
+/* Chiedi al maestro: il pannello si apre sopra il bottone, lontano dai pallini di destra, nello stile della skin */
+#ct .sf-p{right:0; bottom:54px; width:min(380px,calc(100vw - 40px)); padding:16px; background:var(--panel); border:1px solid var(--line3); box-shadow:0 40px 80px -30px #000, inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--line2)}
+#ct .sf-p::before{content:""; position:absolute; left:-4px; top:-4px; width:8px; height:8px; background:var(--a); transform:rotate(45deg)}
+#ct .sf-t{padding:2px 2px 12px; border-bottom:1px solid var(--line2); margin-bottom:8px}
+#ct .sf-t b{font:900 16px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+#ct .sf-t .px{color:var(--a2)}
+#ct .sf-l .inl{color:var(--a2)}
+#ct .sf-c button{background:none; border:1px solid var(--line3); box-shadow:none; font:600 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--soft)}
+#ct .sf-c button:hover{border-color:var(--a); color:var(--strong)}
+#ct .sf-p form input{background:var(--page); border:1px solid var(--line3); box-shadow:none; font:italic 400 15px/1 var(--fb); color:var(--txt)}
+#ct .sf-p form input:focus{border-color:var(--a)}
+#ct .sf-p form button{width:42px; height:42px; border-radius:0; background:var(--a); color:#fff; display:grid; place-items:center}
+#ct .sf-p form button:hover{filter:brightness(1.1)}
+#ct .sfera.on .sf-b{border-color:var(--a); color:var(--strong)}
+/* sul telefono: la barra in basso è quella del prototipo (le icone del menu); il dock del motore sparisce e i bottoni d'angolo salgono sopra la barra */
+@media(max-width:860px){
+  #ct .dock{display:none!important}
+  #ct .sfera{right:12px; bottom:calc(58px + 12px + env(safe-area-inset-bottom,0px))}
+  #ct .angolo.spk{left:12px; bottom:calc(58px + 12px + env(safe-area-inset-bottom,0px))}
+  #ct .sf-b{padding:0 12px}
+  #ct .sf-p{position:fixed; left:10px; right:10px; bottom:calc(58px + 64px); width:auto}
+  #ct .post .ptext{text-align:left; hyphens:manual}
+}
