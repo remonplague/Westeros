@@ -1468,8 +1468,10 @@ function trailer(fine){ ls('trailer',Date.now()); $$('.trl',ROOT).forEach(functi
     if(s>24&&!o.classList.contains('fin')){ o.classList.add('fin'); tx.classList.remove('on') }
     raf=requestAnimationFrame(fr) };
   if(RM){ o.classList.add('fin') } else raf=requestAnimationFrame(fr);
-  var chiudi=function(dove){ end=true; cancelAnimationFrame(raf); music(false); removeEventListener('resize',size); o.classList.add('via'); setTimeout(function(){ o.remove(); lock(false); if(dove) go(dove); else if(fine) fine() },RM?0:600) };
+  var chiudi=function(dove){ if(end) return; end=true; cancelAnimationFrame(raf); music(false); removeEventListener('resize',size); removeEventListener('hashchange',via); removeEventListener('popstate',via); o.classList.add('via'); setTimeout(function(){ o.remove(); lock(false); if(dove) go(dove); else if(fine) fine() },RM?0:600) };
   o.addEventListener('click',function(e){ var b=e.target.closest('[data-tr]'); if(!b) return; var k=b.getAttribute('data-tr'); if(k==='suono'){ snd=!snd; b.setAttribute('aria-pressed',snd); b.innerHTML=li(snd?'bell':'mute')+' Suono'; music(snd); return } if(k==='salta'){ t0=performance.now()-24500; return } chiudi(k==='porte'?'/#porte':null) });
+  /* se chi guarda cambia pagina mentre scorrono i titoli, i titoli si chiudono */
+  var via=function(){ chiudi() }; addEventListener('hashchange',via); addEventListener('popstate',via);
   o.addEventListener('keydown',function(e){ if(e.key==='Escape') chiudi() }); setTimeout(function(){ var b=$('[data-tr="salta"]',o); if(b) b.focus({preventScroll:true}) },60) }
 
 ROUTES.trailer=function(){ history.replaceState(null,'','/'); route(); trailer() };
