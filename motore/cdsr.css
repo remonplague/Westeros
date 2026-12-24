@@ -3784,12 +3784,12 @@ html.ct2:not(.ct-nude) body>.footer img{filter:grayscale(.4)}
 #ct .fold-b > div{overflow:hidden; min-height:0}
 #ct .fold.open .fold-b > div{padding-bottom:30px}
 /* i crediti, grandi, come una pagina di colophon */
-#ct .fold.big{margin:22px 0; padding:0 30px; background:var(--panel); border:1px solid var(--line2)}
-#ct .fold.big + .fold{border-top:0}
-#ct .fold.big .fold-h{flex-wrap:wrap; padding:34px 0 20px}
-#ct .fold.big .fold-h .k{width:100%; order:-1}
-#ct .fold.big .fold-h h3{font-size:clamp(40px,7.2vw,108px); line-height:.88; letter-spacing:-.015em; text-shadow:4px 4px 0 var(--a)}
-#ct .fold.big:not(.open) .fold-h h3{font-size:clamp(26px,3vw,38px); text-shadow:2px 2px 0 var(--a)}
+#ct .fold.colofone{margin:22px 0; padding:0 30px; background:var(--panel); border:1px solid var(--line2)}
+#ct .fold.colofone + .fold{border-top:0}
+#ct .fold.colofone .fold-h{flex-wrap:wrap; padding:34px 0 20px}
+#ct .fold.colofone .fold-h .k{width:100%; order:-1}
+#ct .fold.colofone .fold-h h3{font-size:clamp(40px,7.2vw,108px); line-height:.88; letter-spacing:-.015em; text-shadow:4px 4px 0 var(--a)}
+#ct .fold.colofone:not(.open) .fold-h h3{font-size:clamp(26px,3vw,38px); text-shadow:2px 2px 0 var(--a)}
 #ct .crl{margin:0 0 30px; font:italic 400 18px/1.5 var(--fb); color:var(--soft)}
 #ct .credc{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border-top:1px solid var(--line2)}
 #ct .credc > div{padding:22px 22px 6px 0}
