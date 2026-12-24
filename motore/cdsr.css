@@ -28,12 +28,6 @@ html.ct2{scrollbar-gutter:stable}
 html.ct2::-webkit-scrollbar{width:12px}
 html.ct2::-webkit-scrollbar-track{background:var(--bg)}
 html.ct2::-webkit-scrollbar-thumb{border:3px solid var(--bg); border-radius:99px; background:var(--holo)}
-#ct #blobs{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
-#ct #blobs i{position:absolute; width:46vw; height:46vw; border-radius:50%; filter:blur(90px); opacity:.16; animation:blob 26s ease-in-out infinite alternate}
-#ct #blobs i:nth-child(1){left:-10vw; top:-12vw; background:#d9b5b0}
-#ct #blobs i:nth-child(2){right:-14vw; top:20vh; background:#e5dbc4; animation-delay:-8s}
-#ct #blobs i:nth-child(3){left:20vw; bottom:-20vw; background:#e8e1da; animation-delay:-15s}
-html.ct2.perla #ct #blobs i{opacity:.28}
 @keyframes blob{50%{transform:translate(6vw,4vw) scale(1.12)}100%{transform:translate(-4vw,8vw) scale(.92)}}
 #ct .spark{position:fixed; z-index:9990; pointer-events:none; font-size:12px; line-height:1; animation:spk 1s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--dx),36px) rotate(120deg) scale(.3); opacity:0}}
@@ -57,8 +51,6 @@ html.ct2.perla #ct .chrome-t{filter:drop-shadow(0 2px 0 #d9b5b0) drop-shadow(0 4
 #ct .cry{display:inline-block; width:12px; height:15px; background:var(--holo); clip-path:polygon(50% 0,100% 30%,80% 100%,20% 100%,0 30%)}
 #ct .cry.off{background:rgba(255,255,255,.14)}
 html.ct2.perla #ct .cry.off{background:rgba(39,28,26,.15)}
-#ct #nav{position:fixed; top:14px; left:50%; z-index:500; transform:translateX(-50%); width:min(1180px, calc(100vw - 28px)); display:flex; align-items:center; gap:10px; height:62px; padding:0 8px; border-radius:999px; background:rgba(15,12,12,.72); box-shadow:inset 0 0 0 1px rgba(228,187,181,.28), 0 20px 40px -20px rgba(0,0,0,.8); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3)}
-html.ct2.perla #ct #nav{background:rgba(255,255,255,.75)}
 #ct .links{flex:1; display:flex; justify-content:center; gap:2px}
 #ct .links a{position:relative; height:42px; display:grid; place-items:center; padding:0 15px; border-radius:999px; font:700 14px/1 var(--f-b); color:var(--text2); transition:color .25s, background .25s}
 #ct .links a:hover{color:var(--text); background:var(--glass)}
@@ -78,15 +70,6 @@ html.ct2.perla #ct #nav{background:rgba(255,255,255,.75)}
 #ct .drop a:hover, #ct .drop button:hover{background:var(--glass)}
 #ct .drop small{font:400 11.0px/1 var(--f-p); color:var(--pink-t,var(--pink))}
 #ct .drop hr{border:0; border-top:1px dashed var(--line); margin:6px 8px}
-#ct #phases{position:fixed; right:22px; top:50%; z-index:400; transform:translateY(-50%); display:grid; gap:10px; padding:12px 8px; border-radius:999px; background:rgba(15,12,12,.6); box-shadow:inset 0 0 0 1px var(--line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:opacity .4s}
-html.ct2.perla #ct #phases{background:rgba(255,255,255,.7)}
-#ct #phases.off{opacity:0; pointer-events:none}
-#ct #phases a{position:relative; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; transition:transform .3s cubic-bezier(.3,1.6,.5,1), background .3s}
-#ct #phases a svg{width:24px; height:24px}
-#ct #phases a:hover{transform:scale(1.18)}
-#ct #phases a.on{background:linear-gradient(180deg,#f8e6e3,#e4bbb5)}
-#ct #phases a span{position:absolute; right:48px; top:50%; transform:translate(10px,-50%) scale(.9); white-space:nowrap; padding:8px 14px; border-radius:999px; font:800 11.5px/1.15 var(--f-d); color:#311814; background:var(--butter); box-shadow:0 8px 18px -8px rgba(0,0,0,.6); opacity:0; pointer-events:none; transition:.3s cubic-bezier(.3,1.6,.5,1)}
-#ct #phases a:hover span{opacity:1; transform:translate(0,-50%)}
 #ct .floor{position:absolute; left:-20%; right:-20%; bottom:-6%; height:46%; z-index:-1; transform:perspective(500px) rotateX(62deg); transform-origin:50% 100%; background:repeating-linear-gradient(90deg, rgba(232,225,218,.35) 0 1px, transparent 1px 70px), repeating-linear-gradient(0deg, rgba(232,225,218,.35) 0 1px, transparent 1px 70px); -webkit-mask:linear-gradient(0deg,#000000 10%,transparent 85%); mask:linear-gradient(0deg,#000000 10%,transparent 85%); animation:floor 6s linear infinite}
 @keyframes floor{to{background-position:0 70px, 0 70px}}
 #ct .shard{position:absolute; z-index:0; width:var(--s); height:calc(var(--s)*1.35); background:var(--holo); background-size:200% 200%; clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%); opacity:.85; animation:float 7s ease-in-out infinite, shine 5s linear infinite; filter:drop-shadow(0 0 18px rgba(228,187,181,.5)); transition:transform .3s ease-out}
@@ -507,10 +490,8 @@ html.ct2.perla #ct .ptext q{color:color-mix(in srgb, var(--sc) 45%, #1a1816)}
 #ct .post{grid-template-columns:1fr}
 #ct .hs-after{grid-template-columns:1fr; justify-items:center; text-align:center}
 #ct .post .side{position:relative; top:0; grid-template-columns:150px 1fr; align-items:center}
-#ct .page-r{border-radius:0 0 30px 30px}
-#ct #phases{display:none}}
-@media (max-width:640px){#ct #nav{height:56px}
- #ct .me > button b{display:none}
+#ct .page-r{border-radius:0 0 30px 30px}}
+@media (max-width:640px){ #ct .me > button b{display:none}
 #ct .me > button{padding:3px}
 #ct .dgrid{grid-template-columns:1fr}
 #ct .ppanel{padding:26px 22px}
@@ -552,9 +533,6 @@ html.ct2{ color-scheme:dark; --spring:cubic-bezier(.3,1.6,.5,1); --soft:cubic-be
 #ct .charms .charm{position:relative}
 #ct .charms .charm .seats{position:absolute; left:0; right:0; top:67px; z-index:2}
 #ct .diary b{hyphens:auto}
-#ct #nav{transition:height .35s var(--soft), box-shadow .35s, top .35s}
-#ct #nav.scr{top:8px; height:56px; box-shadow:inset 0 0 0 1px rgba(228,187,181,.4), 0 24px 44px -18px rgba(0,0,0,.95), 0 0 40px -12px rgba(232,225,218,.45)}
-#ct #nav::after{content:''; position:absolute; left:34px; right:34px; bottom:-1px; height:1.5px; border-radius:2px; background:linear-gradient(90deg,transparent,#e4bbb5,#f8e1c4,#e5dbc4,#e8e1da,transparent); background-size:200% 100%; opacity:.75; animation:shine 9s linear infinite}
 #ct .links .lk{position:relative}
 #ct .links .lk > a{position:relative; height:42px; display:grid; place-items:center; padding:0 15px; border-radius:999px; font:700 14px/1 var(--f-b); color:var(--text2); transition:color .25s, background .25s}
 #ct .links .lk:hover > a{color:var(--text); background:var(--glass)}
@@ -1662,7 +1640,7 @@ html.ct2.perla #ct .ffn a:hover{color:#766f68}
 #ct .ffn .codebuttons:hover{background:var(--pink)!important; color:#1a1816!important}
 #ct .ffn .nascosta{display:none}
 #ct .ffn .avatar img{border-radius:18px}
-#ct .ffn .footer_links, #ct .ffn #ffAdStart{display:none}
+#ct .ffn .footer_links{display:none}
 #ct .pfh{display:flex; align-items:center; gap:40px; max-width:1100px; margin:0 auto 40px}
 #ct .pfa{flex:none; width:210px; height:210px; border-radius:50%; padding:6px; background:var(--holo)}
 #ct .pfa img, #ct .pfa .ini{width:100%; height:100%; object-fit:cover; border-radius:50%; display:grid; place-items:center; font:800 64.0px/1.15 var(--f-d); background:var(--card)}
@@ -1689,10 +1667,6 @@ html.ct2.perla #ct .stato, html.ct2.perla #ct .qui .px, html.ct2.perla #ct .lcd2
 html.ct2.perla #ct .els, html.ct2.perla #ct .cast-t .px, html.ct2.perla #ct .cast-t .jp, html.ct2.perla #ct .estar{color:color-mix(in srgb,var(--k2) 70%,#1a1816)!important}
 html.ct2.perla #ct .st4g, html.ct2.perla #ct .skc button, html.ct2.perla #ct .skc .px, html.ct2.perla #ct .filters.f2 .gly{color:color-mix(in srgb,var(--k2,#c5b6a5) 72%,#1a1816)}
 html.ct2.perla #ct .lgx .p{color:#7e6a3b}
-html.ct2[data-luce="0"] #ct #blobs, html.ct2[data-luce="1"] #ct #blobs, html.ct2[data-luce="2"] #ct #blobs{filter:saturate(.25)}
-html.ct2[data-luce="3"] #ct #blobs, html.ct2[data-luce="4"] #ct #blobs{filter:saturate(.6)}
-html.ct2[data-luce="7"] #ct #blobs, html.ct2[data-luce="8"] #ct #blobs{filter:saturate(1.5) brightness(1.25)}
-html.ct2.tre33 #ct #blobs{filter:invert(1)}
 html.ct2.tre33 #ct .scard .art img{transform:scaleX(-1)}
 html.ct2.grande #ct .ptext{font-size:20px}
 html.ct2.grande #ct .panel p, html.ct2.grande #ct .page-r .body{font-size:18.5px}
@@ -1700,7 +1674,7 @@ html.ct2.leggibile{--f-b:Verdana,'Segoe UI',sans-serif; --f-d:Verdana,'Segoe UI'
 html.ct2.leggibile #ct .ptext{line-height:2; letter-spacing:.01em}
 html.ct2.calma #ct *, html.ct2.calma #ct *::before, html.ct2.calma #ct *::after{animation:none!important; transition:none!important}
 html.ct2.calma #ct .reveal{opacity:1; transform:none}
-@media print{#ct #nav, #ct .dock, #ct #phases, #ct .sfera, #ct #blobs, #ct footer, #ct .crumbs, #ct .s-act, #ct .henbtn, #ct .s-own, #ct .posts, #ct .write, #ct .list-h, #ct .totop, #ct .fhint{display:none!important}
+@media print{ #ct .dock, #ct .sfera, #ct footer, #ct .crumbs, #ct .s-act, #ct .henbtn, #ct .s-own, #ct .posts, #ct .write, #ct .list-h, #ct .totop, #ct .fhint{display:none!important}
 #ct .page{padding:0!important}
 #ct .chrome-t{color:#000000!important; background:none!important; filter:none!important}
 #ct .reveal{opacity:1!important; transform:none!important}}
@@ -1735,9 +1709,7 @@ html.ct2.calma #ct .reveal{opacity:1; transform:none}
 #ct .post .side .charmx{display:none}
 #ct .cr2{grid-column:2}
 #ct .scene{position:relative; top:0}}
-@media (max-width:760px){#ct #nav{top:8px; padding:0 6px; gap:4px}
-#ct #nav #theme, #ct #nav #kbtn{display:none}
-#ct .h-txt h1{font-size:clamp(64px,21vw,104px)}
+@media (max-width:760px){#ct .h-txt h1{font-size:clamp(64px,21vw,104px)}
 #ct .h-txt p{font-size:17px}
 #ct .cwrap{width:min(300px,74vw)}
 #ct .orb.o2{display:none}
@@ -1864,8 +1836,6 @@ html.ct2{--bg:#0b0b0a; --bg2:#0f0e0d; --bg3:#1b1a19; --card:#141617; --text:#e9e
   --pan:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 38%),#141617; --edge:inset 0 0 0 1px #302e2c, 0 30px 60px -44px #000000;
   --f-d:'Playfair Display',Georgia,'Segoe UI',sans-serif; --f-b:'Source Sans 3','Segoe UI',Arial,sans-serif; --f-j:'Source Serif 4',Georgia,'Times New Roman',serif; --f-p:'IBM Plex Mono','Courier New',monospace; --f-q:'Source Serif 4',Georgia,serif}
 #ct{color:var(--text); font-family:var(--f-b); font-weight:400; background:var(--bg)}
-#ct #blobs{opacity:1; background:radial-gradient(60vw 40vh at 8% 0,rgba(243,211,206,.075),transparent 70%), radial-gradient(60vw 40vh at 92% 0,rgba(236,221,188,.075),transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='286' height='286'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='44' cy='61' r='1' opacity='.55'/%3E%3Ccircle cx='203' cy='143' r='.8' opacity='.4'/%3E%3Ccircle cx='121' cy='238' r='.7' opacity='.35'/%3E%3Ccircle cx='258' cy='34' r='.7' opacity='.35'/%3E%3Cpath d='M105 82l.9 3.100 3.100.9-3.100.9-.9 3.100-.9-3.100-3.100-.9 3.100-.9zM247 208l.8 2.700 2.700.8-2.700.8-.8 2.700-.8-2.700-2.700-.8 2.700-.8z' opacity='.4'/%3E%3C/g%3E%3C/svg%3E")}
-#ct #blobs i{display:none}
 #ct ::selection{background:#e8e1da; color:#1a1816}
 #ct em{font-style:normal}
 #ct .chrome-t{font-family:var(--f-d); font-weight:900; letter-spacing:-.02em; background:none; -webkit-background-clip:border-box; background-clip:border-box; color:var(--strong); filter:none; padding-bottom:0; margin-bottom:0; text-shadow:none}
@@ -1899,10 +1869,6 @@ html.ct2{--bg:#0b0b0a; --bg2:#0f0e0d; --bg3:#1b1a19; --card:#141617; --text:#e9e
 #ct .ib:hover{color:#ffffff; background:rgba(243,211,206,.16); transform:none}
 #ct .cnt{color:#1a1816; background:#f3d3ce; box-shadow:0 0 12px rgba(243,211,206,.7); font:400 10px/16px var(--f-p); min-width:16px; height:16px; animation:none}
 #ct .sticker, #ct .tape2, #ct .stk, #ct .floor, #ct .skyline, #ct .orb, #ct .nastro, #ct .washi, #ct .fibb{display:none!important}
-#ct #nav{top:0; left:0; right:0; width:100%; max-width:none; transform:none; margin:0; height:84px; padding:0 22px; display:flex; align-items:center; gap:22px; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; transition:background .3s}
-#ct #nav::before{content:''; position:absolute; inset:0 0 -26px; z-index:-1; background:linear-gradient(180deg,rgba(10,9,8,.94),rgba(10,9,8,.7) 55%,rgba(10,9,8,0)); opacity:0; transition:opacity .35s; pointer-events:none}
-#ct #nav::after{content:none}
-#ct #nav.scr::before{opacity:1}
 #ct .links{flex:0 1 auto; margin:0 auto 0 6px; gap:0; justify-content:flex-start}
 #ct .links .lk > a{height:40px; padding:0 13px; font:500 14px/40px var(--f-b); letter-spacing:.01em; color:var(--soft); border-radius:99px; background:none; box-shadow:none; transform:none}
 #ct .links .lk > a::after{content:''; position:absolute; left:13px; right:13px; bottom:5px; height:1px; background:var(--iri); transform:scaleX(0); transform-origin:0 50%; transition:transform .35s cubic-bezier(.2,.7,.1,1)}
@@ -1928,7 +1894,6 @@ html.ct2{--bg:#0b0b0a; --bg2:#0f0e0d; --bg3:#1b1a19; --card:#141617; --text:#e9e
 #ct .tools{flex:none; display:flex; align-items:center; gap:2px; height:50px; margin:0; padding:5px; border-radius:999px; background:linear-gradient(120deg,rgba(255,255,255,.1),rgba(255,255,255,.025)),rgba(16,15,14,.6); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 10px 30px -18px rgba(0,0,0,.8); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
 #ct .tools .ib{width:40px; height:40px; background:none; box-shadow:none}
 #ct .tools .ib:hover{background:rgba(255,255,255,.09)}
-#ct .tools #theme{background:radial-gradient(circle at 40% 35%,#383430,#171614); box-shadow:inset 0 0 0 1px rgba(232,225,218,.35)}
 #ct .tess{flex:none; perspective:800px}
 #ct .ts, #ct .ts-v{position:relative; display:block; width:236px; height:62px; padding:0; border:0; border-radius:18px; background:none; color:inherit; text-align:left; cursor:pointer; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.2,.7,.1,1)}
 #ct .ts:hover{transform:rotateY(-8deg)}
@@ -1963,15 +1928,6 @@ html.ct2{--bg:#0b0b0a; --bg2:#0f0e0d; --bg3:#1b1a19; --card:#141617; --text:#e9e
 #ct .sf-p{right:0; bottom:58px; border-radius:26px; background:rgba(18,17,16,.96); box-shadow:inset 0 0 0 1px var(--line3),0 40px 80px -30px #000000}
 #ct .sf-t b{font:800 14px/1 var(--f-d)}
 #ct .totop{right:26px; bottom:74px; width:44px; height:44px; color:#edebe9; background:rgba(11,10,9,.78); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-#ct #phases{right:34px; top:50%; padding:0; gap:0; width:28px; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none}
-#ct #phases::before{content:''; position:absolute; left:50%; top:20px; bottom:20px; width:1px; background:rgba(255,255,255,.16)}
-#ct #phases a{position:relative; width:28px; height:40px; padding:0; border-radius:0; background:none; box-shadow:none}
-#ct #phases a svg{display:none}
-#ct #phases a::before{content:''; position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px; background:#aba9a6; clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%); transition:.3s}
-#ct #phases a:hover::before{background:#f3d3ce; transform:scale(1.3)}
-#ct #phases a.on{background:none; transform:none; box-shadow:none}
-#ct #phases a.on::before{background:linear-gradient(120deg,#f3d3ce,#ecddbc); transform:scale(1.9); filter:drop-shadow(0 0 8px #ecddbc)}
-#ct #phases a span{font:400 12px/1 var(--f-p); color:#ffffff; background:rgba(16,15,14,.92); box-shadow:inset 0 0 0 1px var(--line3); border-radius:99px; padding:9px 14px}
 #ct .h-sky{position:absolute; inset:-2%; z-index:-2; background:#050608 center 70%/cover no-repeat; filter:saturate(.8) brightness(.62) contrast(1.12); transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px))}
 #ct .skyc{opacity:.5; z-index:0}
 #ct .h-moon{position:absolute; right:7vw; top:clamp(96px,12vh,124px); z-index:1; width:min(27vw,394px); aspect-ratio:1; transform:translate(calc(var(--px,0)*-26px),calc(var(--py,0)*-18px)); transition:transform .5s ease-out}
@@ -2340,7 +2296,6 @@ html.ct2.specchio #ct .jelly:not(.ghost){background:linear-gradient(115deg,#e2cd
 #ct .cer .pill{color:var(--soft); background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1px var(--line3)}
 #ct .cer small{color:var(--text2)}
 #ct .tvk .ib{color:var(--soft); background:rgba(255,255,255,.07)}
-#ct #nav.scr{top:0; height:78px; box-shadow:none; background:none}
 #ct .scrolldown{width:220px; margin-left:-110px; animation:none}
 #ct .scene [class*="tocca"], #ct .scene .turno, #ct .scene > a:last-child, #ct .scene > span:last-child{rotate:none; transform:none; animation:none}
 #ct .pc-in img{font-size:0}
@@ -2361,11 +2316,9 @@ html.ct2.specchio #ct .jelly:not(.ghost){background:linear-gradient(115deg,#e2cd
 #ct .pc-a, #ct .pc-p{grid-column:1/-1}
 #ct .pc-g{width:30px; height:30px; right:7px; bottom:7px}
 #ct .pc-g svg{width:17px; height:17px}}
-@media (max-width:760px){#ct #nav{height:66px; padding:0 14px; gap:8px}
-#ct .spilla{display:none}
+@media (max-width:760px){#ct .spilla{display:none}
 #ct .tools{height:44px; padding:3px}
 #ct .tools .ib{width:38px; height:38px}
-#ct .tools #theme, #ct .tools #mbtn{display:none}
 #ct #onair, #ct .angolo{display:none}
 #ct .sfera{right:14px; bottom:92px}
 #ct .sf-b{height:46px; width:46px; padding:0; justify-content:center}
@@ -2433,7 +2386,6 @@ html.ct2.perla #ct .kz a:hover{color:var(--strong)}
 html.ct2.perla{--bg:#fdfdfc; --bg2:#f5f5f4; --bg3:#f2f1f0; --card:#ffffff; --text:#2e2c2a; --text2:#716f6d; --strong:#181716; --soft:#403f3d; --line:#e3e1df; --line1:#e9e8e7; --line3:#cfccc9; --glass:rgba(104,97,90,.05);
   --chrome:linear-gradient(180deg,#56524e 0%,#979490 34%,#292724 50%,#7c7975 64%,#363330 100%); --irit:linear-gradient(115deg,#ac685e 0%,#a89b8d 40%,#9c8859 75%,#857348 100%);
   --pan:linear-gradient(180deg,#ffffff,#f8f7f6); --edge:inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(104,97,90,.12),0 24px 50px -34px rgba(87,80,73,.45)}
-html.ct2.perla #ct #blobs{background:radial-gradient(60vw 45vh at 8% 0,rgba(243,211,206,.35),transparent 70%),radial-gradient(60vw 45vh at 92% 0,rgba(236,221,188,.35),transparent 70%)}
 html.ct2.perla #ct .chrome-t{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:var(--strong); filter:none}
 html.ct2.perla #ct .chrome-t em, html.ct2.perla #ct .em, html.ct2.perla #ct footer .big em, html.ct2.perla #ct .h-txt h1 .b{background:var(--irit); -webkit-background-clip:text; background-clip:text; color:transparent}
 html.ct2.perla #ct .cov h1.chrome-t, html.ct2.perla #ct .s-info h1.chrome-t, html.ct2.perla #ct .h-txt h1 .a, html.ct2.perla #ct footer .big b, html.ct2.perla #ct .mhead h3{background:var(--chrome); -webkit-background-clip:text; background-clip:text; color:transparent}
@@ -2446,7 +2398,6 @@ html.ct2.perla #ct .pill{color:var(--soft); background:rgba(255,255,255,.7); box
 html.ct2.perla #ct .pill.c, html.ct2.perla #ct .pill.hot{color:#1a1816}
 html.ct2.perla #ct .pill.c{background:color-mix(in srgb,var(--c) 85%,#ffffff); box-shadow:none}
 html.ct2.perla #ct .ib{color:var(--soft); background:#ffffff; box-shadow:inset 0 0 0 1px var(--line)}
-html.ct2.perla #ct #nav::before{background:linear-gradient(180deg,rgba(253,253,252,.97),rgba(253,253,252,.8) 55%,rgba(253,253,252,0))}
 html.ct2.perla #ct .links .lk > a{color:var(--soft)}
 html.ct2.perla #ct .links .lk:hover > a, html.ct2.perla #ct .links .lk.on > a{color:var(--strong)}
 html.ct2.perla #ct .links .lk > a::after{background:var(--irit)}
@@ -2454,7 +2405,6 @@ html.ct2.perla #ct .fan{background:rgba(255,255,255,.97); box-shadow:inset 0 0 0
 html.ct2.perla #ct .tools{background:linear-gradient(120deg,rgba(255,255,255,.95),rgba(255,255,255,.75)); box-shadow:inset 0 0 0 1px rgba(90,85,80,.14),0 12px 30px -18px rgba(72,68,63,.5)}
 html.ct2.perla #ct .tools .ib{background:none; box-shadow:none}
 html.ct2.perla #ct .tools .ib:hover{background:rgba(104,97,90,.08)}
-html.ct2.perla #ct .tools #theme{color:#ffffff}
 html.ct2.perla #ct .ts-f, html.ct2.perla #ct .ts-v{background:linear-gradient(120deg,#ffffff,#f5f4f2); box-shadow:inset 0 0 0 1px rgba(90,85,80,.14),0 10px 26px -14px rgba(72,68,63,.5)}
 html.ct2.perla #ct .ts-b{background:linear-gradient(120deg,#f7dfdb,#f1ede9 40%,#f5eedd 70%,#efeadd)}
 html.ct2.perla #ct .ts-c i{box-shadow:inset 0 0 0 1px rgba(104,97,90,.35)}
@@ -2467,10 +2417,6 @@ html.ct2.perla #ct .sp-c{border-color:rgba(72,68,63,.4)}
 html.ct2.perla #ct #onair, html.ct2.perla #ct .angolo, html.ct2.perla #ct .sf-b, html.ct2.perla #ct .totop{color:#403f3d; background:rgba(255,255,255,.9); box-shadow:inset 0 0 0 1px rgba(90,85,80,.18),0 10px 24px -14px rgba(72,68,63,.5)}
 html.ct2.perla #ct #onair b{color:#181716}
 html.ct2.perla #ct #onair > b{color:#796a45}
-html.ct2.perla #ct #phases::before{background:rgba(72,68,63,.22)}
-html.ct2.perla #ct #phases a::before{background:#97938e}
-html.ct2.perla #ct #phases a.on::before{background:linear-gradient(120deg,#ac685e,#9c8859); filter:none}
-html.ct2.perla #ct #phases a span{color:var(--strong); background:#ffffff; box-shadow:inset 0 0 0 1px var(--line)}
 html.ct2.perla #ct .h-sky{filter:saturate(.7) brightness(1.08) contrast(.92)}
 html.ct2.perla #ct .h-txt > .px, html.ct2.perla #ct .h-txt p, html.ct2.perla #ct .scrolldown{color:#403f3d; text-shadow:0 1px 12px rgba(255,255,255,.9)}
 html.ct2.perla #ct .scrolldown i{background:linear-gradient(180deg,#403f3d,transparent)}
@@ -2547,7 +2493,6 @@ html.ct2.perla #ct .tv{background:linear-gradient(165deg,#ffffff,#edebe9 40%,#df
 html.ct2.perla #ct .tvs{color:#fbf4f2}
 html.ct2.perla #ct .cab b, html.ct2.perla #ct .cabt.chrome-t{color:var(--strong)}
 html.ct2.perla #ct .pill.hot{color:#1a1816; background:var(--iri)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 26px -12px rgba(159,151,141,.7)}
-html.ct2.perla #ct #phases{background:none; box-shadow:none}
 html.ct2.perla #ct .fact .px, html.ct2.perla #ct .fact > .px, html.ct2.perla #ct .tals .px, html.ct2.perla #ct .talc .px{color:#955f56}
 #ct .pop-in:focus, #ct .pop-in:focus-visible{outline:none}
 #ct .book0 .pop-x{color:#2f2c28; background:rgba(47,44,40,.08); box-shadow:none}
@@ -2886,8 +2831,7 @@ html.ct2.tel-mio #ct .sf-b{box-shadow:inset 0 0 0 1.5px var(--gus)}
 #ct #occhi svg{width:18px; height:18px}
 #ct #occhi button{height:32px; padding:0 13px; border:0; border-radius:99px; font:500 12.5px/1 var(--f-b); color:#1a1816; background:rgba(255,255,255,.45); cursor:pointer}
 #ct #occhi .esc{color:#ffffff; background:#1a1816}
-html.ct2.nemesis #ct #nav, html.ct2.nemesis #ct #onair, html.ct2.nemesis #ct .angolo, html.ct2.nemesis #ct .sfera, html.ct2.nemesis #ct .dock, html.ct2.nemesis #ct #phases{display:none!important}
-html.ct2.nemesis #ct #blobs{opacity:.25}
+ html.ct2.nemesis #ct #onair, html.ct2.nemesis #ct .angolo, html.ct2.nemesis #ct .sfera, html.ct2.nemesis #ct .dock{display:none!important}
 #ct .neme{min-height:100vh; display:grid; place-items:center; text-align:center}
 #ct .neme h1{margin:20px 0; font:800 clamp(28px,4vw,48px)/1.15 var(--f-d); color:var(--strong)}
 #ct .neme p{max-width:56ch; margin:0 auto 14px; font:400 16.5px/1.7 var(--f-b); color:var(--soft)}
