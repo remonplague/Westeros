@@ -1,0 +1,25 @@
+/* Cronache dei Sette Regni · avvio. Si carica per primo dal riquadro «in cima»: tema, sipario, cancello.
+   window.CT2 = { LOCK: 1 } → le porte sono sbarrate: entra solo lo staff. LOCK: 0 → i regni sono aperti.
+   Il piede di ForumFree (crediti e «Ti potrebbero interessare») resta sempre visibile, sotto la skin. */
+(function(){
+  var d=document, H=d.documentElement, C=window.CT2||(window.CT2={}), t='', h='';
+  H.classList.add('ct2');
+  try{ t=localStorage.getItem('ct2:theme')||''; h=JSON.parse(localStorage.getItem('ct2:casa')||'""')||'' }catch(e){}
+  if(t==='perla') H.classList.add('perla');
+  if(h) H.setAttribute('data-h',h);
+  var s=d.createElement('style');
+  s.textContent='html.ct2:not(.ct-nude){background:#0b0b0b;scrollbar-gutter:stable}html.ct2.perla:not(.ct-nude){background:#eeece7}html.ct2:not(.ct-nude) body{background:transparent!important}html.ct2:not(.ct-nude):not(.ct-ready) body>*:not(#ct):not(.footer){visibility:hidden!important}html.ct2:not(.ct-nude) body>*:not(#ct):not(.footer):not(.jquery-modal):not(.ff-modal):not(.blocker):not(.cs-toast-container):not(#cs-toast-container):not(#overlay):not(.modal):not(.ui-datepicker):not(#jquery-overlay):not(#jquery-lightbox){display:none!important}#wipe{position:fixed;inset:0;z-index:9980;pointer-events:none;display:grid;place-items:center}#wipe i{width:40px;height:40px;border-radius:50%;background:#8a1f17;transform:scale(0)}#wipe.now i{transform:scale(80)}';
+  (d.head||H).appendChild(s);
+  var c=d.createElement('div'); c.id='ct';
+  var w=false; try{ w=sessionStorage.getItem('ct2-wipe')==='1'; sessionStorage.removeItem('ct2-wipe') }catch(e){}
+  c.innerHTML='<div id="wipe" class="'+(w?'on now':'')+'"><i></i></div>';
+  (d.body||H).insertBefore(c,(d.body||H).firstChild);
+  /* se i file non arrivano, dopo qualche secondo si vede il forum nudo: meglio leggibile che vuoto */
+  setTimeout(function(){ if(!H.classList.contains('ct-ready')) H.classList.add('ct-nude') },9000);
+  var b=' '+((d.body||{}).className||'')+' ', staff=/ (admin|mod|founder) /.test(b);
+  if(!C.LOCK||staff||/[?&]act=(Login|Reg|Lost_?Pass|Activate|Privacy)/i.test(location.search)) return;
+  H.classList.add('ct-locked');
+  var g=d.createElement('div'); g.id='gate'; g.setAttribute('role','dialog'); g.setAttribute('aria-label','Le porte sono sbarrate');
+  g.innerHTML='<style>#gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:auto;padding:24px;color:#e6e2da;background:radial-gradient(60% 60% at 50% 45%,#1a1716,#060606 75%);font:400 17px/1.7 "Source Serif 4",Georgia,serif}#gate .sk{position:absolute;inset:0;background:url("https://karakter.de/wp-content/uploads/2019/11/KAR-GoT4-redkeep-2-768x464.jpg") center/cover;filter:grayscale(1) brightness(.25) blur(2px);opacity:.6;animation:gz 60s ease-in-out infinite alternate}@keyframes gz{to{transform:scale(1.08)}}#gate .em{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 50% 100%,rgba(194,58,43,.22),transparent 70%)}#gate .c{position:relative;width:min(560px,100%);padding:56px 48px 44px;text-align:center;background:linear-gradient(180deg,#efe6d2,#e2d5b8);color:#2a221a;box-shadow:0 40px 90px -30px #000,inset 0 0 60px rgba(120,90,40,.25)}#gate .c::before{content:"";position:absolute;inset:10px;border:1px solid rgba(90,60,30,.35);pointer-events:none}#gate small{display:block;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#7a2a1f}#gate h1{margin:18px 0 6px;font:900 clamp(34px,5vw,52px)/.95 "Playfair Display",Georgia,serif;text-transform:uppercase;color:#1a140e}#gate h1 i{display:block;margin-top:6px;font:italic 700 .5em/1.2 "Playfair Display",Georgia,serif;text-transform:none;color:#7a2a1f}#gate p{margin:18px auto 0;max-width:40ch}#gate .sl{width:86px;height:86px;margin:26px auto 0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c0392b,#7a1a12 70%);box-shadow:0 6px 0 #5a120c,0 12px 24px -6px rgba(0,0,0,.5);color:#f3d9b0;font:900 34px/1 "Playfair Display",serif}#gate a{display:inline-flex;align-items:center;height:44px;margin:26px 0 0;padding:0 22px;border:1px solid #7a2a1f;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important;color:#7a2a1f!important;transition:background .2s,color .2s}#gate a:hover{background:#7a2a1f;color:#efe6d2!important}#gate a:focus-visible{outline:2px solid #7a2a1f;outline-offset:3px}@media(max-width:560px){#gate .c{padding:44px 24px 36px}}@media(prefers-reduced-motion:reduce){#gate .sk{animation:none}}</style><i class="sk"></i><i class="em"></i><div class="c"><small>per ordine del Concilio ristretto</small><h1>Le porte sono sbarrate<i>Cronache dei Sette Regni</i></h1><p>Approdo del Re non riceve visite, per ora. I maestri stanno ancora copiando le mappe, e i corvi non sono partiti. Quando le porte si apriranno, lo saprete dalle campane.</p><div class="sl" aria-hidden="true">✠</div><a href="/?act=Login">Ho un sigillo</a></div>';
+  c.appendChild(g);
+})();
