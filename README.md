@@ -6,6 +6,26 @@ nei Sette Regni, con storia e personaggi originali. Sistema di gioco: un Forged 
 *Blades in the Dark* (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper,
 e usato con la licenza Creative Commons Attribution 3.0 Unported.
 
+## La skin nuova: «La Strada del Re» (cartella `motore/`, in prova)
+
+Dal 24 dicembre 2026 c'e' una skin nuova, nata dal prototipo «La Strada del Re» con il motore
+di Crystal Tokyo rifatto per i Sette Regni. Per ora la vede solo chi la apre apposta: tutti gli
+altri vedono ancora la v17.
+
+| File | Cosa contiene |
+|---|---|
+| `motore/scelta.js` | Il commutatore: di base scrive la v17; con `?cdsrdev` carica la skin nuova solo in quella scheda del browser |
+| `motore/cdsr-boot.js` | Avvio: dati salvati, tema, cancello delle porte sbarrate |
+| `motore/cdsr.css` | Tutta la grafica (motore ritinto + prototipo + ponti) |
+| `motore/cdsr.js` | Tutti gli script: Strada del Re, Cittadella, Corveria, Banditore, uccellini, mercato, Galleria, calendario, padrino, Stare bene, scrittoio dell'araldo, Sala del Concilio, giochi della locanda, titoli di testa |
+| `motore/contenuti/` | I testi delle discussioni di servizio e dei messaggi di prova |
+
+- **Vederla**: aprire `https://cdsrgdr.forumfree.it/?cdsrdev` (vale per quella scheda finche' resta aperta);
+  `?cdsrdev=<commit>` carica i file di un commit preciso; `?cdsrdev=0` torna alla v17.
+- **Passare tutti alla skin nuova**: nel riquadro "in cima" aggiungere `NUOVA: 1` dentro `window.CT2 = {...}`.
+- **Piede**: registro dei regni e alleanze, poi i crediti in grande a tutta larghezza (come su Incantatio);
+  sotto resta sempre «Ti potrebbero interessare» di ForumFree.
+
 ## File
 
 | File | Cosa contiene | Dove viene caricato |
