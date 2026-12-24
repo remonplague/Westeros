@@ -4207,3 +4207,5 @@ html.perla #ct .whopick button{background:#fff}
 #ct .jelly{color:#fff; background:var(--a); box-shadow:none; text-shadow:none}
 #ct .jelly:hover{filter:brightness(1.1)}
 html.ct2.perla #ct .jelly{color:#fff; box-shadow:none}
+#ct .fuoco{display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px}
+#ct .fuoco .ftg{width:auto; min-width:0}
