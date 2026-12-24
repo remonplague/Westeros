@@ -4172,3 +4172,6 @@ html.perla #ct .colpo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4), 0 24px 46
   #ct .sf-p{position:fixed; left:10px; right:10px; bottom:calc(58px + 64px); width:auto}
   #ct .post .ptext{text-align:left; hyphens:manual}
 }
+@media(max-width:600px){#ct .page.gio{width:auto; margin-left:10px; margin-right:10px} #ct .gio .posts{margin-left:0; margin-right:0} #ct .post .ppanel{padding-left:16px; padding-right:16px}}
+/* la nota nel post: ForumFree usa .note per la sua barra fissa in cima; qui resta dentro il post */
+#ct .note{position:relative!important; left:auto; top:auto; z-index:auto; width:auto; margin:18px 0; padding:12px 18px; line-height:1.75; text-align:left; cursor:auto}
