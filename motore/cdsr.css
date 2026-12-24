@@ -4190,3 +4190,13 @@ html.perla #ct .odd .res.ko{background:#6b635b}
 #ct .pop h2 + textarea{margin-top:12px}
 #ct .dcard .in .new, #ct .noti .new{padding:5px 9px; background:none; border:1px solid var(--a); color:var(--a2); font:600 10px/1 var(--fm); letter-spacing:.1em}
 #ct .new2{background:var(--a); color:#fff; animation:none}
+/* i pallini di destra: solo in prima pagina, senza riquadro */
+#ct .dots.off{display:none!important}
+#ct .dots{padding:0; background:none; border:0; box-shadow:none}
+#ct .whopick button{background:var(--panel); box-shadow:none; border:1px solid var(--line3); color:var(--soft)}
+#ct .whopick button:hover{border-color:var(--a)}
+#ct .whopick button.on{background:color-mix(in srgb, var(--a) 22%, var(--panel)); border-color:var(--a); color:var(--strong); box-shadow:inset 3px 0 0 var(--a)}
+html.perla #ct .whopick button{background:#fff}
+/* la scheda senza ritratto: l'iniziale grande al centro, come nel prototipo */
+#ct .frame > span:not([style*="url"]){display:grid; place-items:center; background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--a) 30%, #1a1716), #0e0d0c 72%)}
+#ct .frame > span > b{font:400 clamp(70px,9vw,120px)/1 var(--fx); color:#f2eadb; text-shadow:0 4px 0 rgba(0,0,0,.4)}

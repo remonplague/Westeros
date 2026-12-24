@@ -54,6 +54,8 @@ function pool(list,n,fn){ var out=[],i=0; function next(){ if(i>=list.length) re
 
 /* ---------- date ---------- */
 var YEARS=0, MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'], GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+/* la regione scritta nella scheda: prima il nome intero, poi la chiave (corona, nord…); «Le Terre…» non basta per distinguerle */
+function origOf(s){ var art=/^(il|lo|la|le|l)['’\s]+/, f=fold(s).replace(art,'').trim(); if(!f) return ''; var K=Object.keys(ORIG), k=function(x){return fold(x).replace(art,'').trim()}; return K.filter(function(x){return k(x)===f})[0]||K.filter(function(x){return ORIG[x][2]===f})[0]||K.filter(function(x){return f.indexOf(k(x))>-1})[0]||K.filter(function(x){return k(x).indexOf(f)>-1})[0]||'' }
 function toDate(s){ if(!s) return null; if(s instanceof Date) return s; if(typeof s==='number') return new Date(s<1e12?s*1000:s); s=String(s); var m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/); if(m) return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0)); var x=new Date(s); return isNaN(x)?null:x }
 function tokyo(){ var n=new Date(); return {h:n.getHours(),m:n.getMinutes(),s:n.getSeconds(),d:n.getDate(),mo:n.getMonth()+1,y:gioco()} }
 /* le ore del giorno, come le chiamano a corte */
@@ -96,7 +98,7 @@ var CH=[], CHP=null;
 function parseSheet(t,first,ok){
   var raw=first.text, tx=raw.replace(/\[(\/?)(i|u)\]/gi,''), i=tx.search(/\n\s*\[b\]/i), head=i<0?tx:tx.slice(0,i), f=fields(head), all=fields(tx.replace(/\[\/?code\]/gi,'')), bl=blocks(tx), g=function(k){return f[fold(k)]||all[fold(k)]||''}, num=function(k,mx){ return Math.max(0,Math.min(mx,parseInt(g(k),10)||0)) };
   if(!g('Nome')&&!g('Archetipo')) return null;
-  var reg=g('Regione'), on=Object.keys(ORIG).filter(function(x){return fold(reg).indexOf(fold(x).replace(/^(il |le |la |l')/,'').slice(0,6))>-1})[0]||reg, vo=Object.keys(VOCD).filter(function(x){return fold(g('Archetipo')).indexOf(fold(x).slice(0,5))>-1})[0]||g('Archetipo');
+  var reg=g('Regione'), on=origOf(reg)||reg, vo=Object.keys(VOCD).filter(function(x){return fold(g('Archetipo')).indexOf(fold(x).slice(0,5))>-1})[0]||g('Archetipo');
   var pr=g('Principi').split(/[\/·|,]/).map(function(x){return x.trim()}).filter(Boolean); if(pr.length<2&&VOCD[vo]) pr=VOCD[vo][4].slice();
   var bm=g('Bilancia').match(/(\d)\s*(.*)/), bal=0; if(bm&&+bm[1]){ bal=+bm[1]; if(pr[0]&&fold(bm[2]).indexOf(fold(pr[0]).slice(0,4))>-1) bal=-bal }
   var ci=g('Cicatrici'), dn=g('Doni');
