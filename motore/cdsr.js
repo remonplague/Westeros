@@ -148,7 +148,7 @@ var SEC = {
   registro:{f:65112854,n:'Le casate',k:'Il Registro delle casate: terre, oro e debiti',img:KAR('2019/12/KAR-GoT8-kingslanding12-768x432.jpg'),cat:'archivio'},
   prestavolti:{f:65112855,n:'Prestavolti',k:'Un volto per ogni nome',img:KAR('2019/11/KAR-GoT6-citadel-768x906.jpg'),cat:'archivio'},
   richieste:{f:65112856,n:'Richieste e legami',k:'Rivali, amori, giuramenti',img:KAR('2019/11/KAR-GoT2-harrenhal-1-768x949.jpg'),cat:'archivio'},
-  mercato:{f:0,n:'Il Mercato di Approdo',k:'Il registro degli acquisti, dei premi e degli scambi',img:KAR('2019/11/KAR-GoT5-bravos-768x368.jpg'),cat:'archivio'},
+  mercato:{f:65124385,n:'Il Mercato di Approdo',k:'Il registro degli acquisti, dei premi e degli scambi',img:KAR('2019/11/KAR-GoT5-bravos-768x368.jpg'),cat:'archivio'},
   nord:{f:65112857,n:'Il Nord',jp:'Grande Inverno',k:'Il regno più vasto e più vuoto: foreste di pini, laghi ghiacciati e lord che contano gli inverni.',img:KAR('2019/11/KAR-GoT8-winterfell3-768x395.jpg'),cat:'citta',t:3,ctl:'Casa Stark',m:'Nella cripta di Grande Inverno c’è una statua in più. Nessuno ricorda di averla scolpita.',amb:'vento',c:'#a3b1b8',l:'N',w:'neve',wl:'Neve'},
   isole:{f:65112858,n:'Le Isole di Ferro',jp:'Pyke',k:'Scogli neri nel mare del tramonto. Qui il prezzo del ferro si paga, non si compra.',img:KAR('2019/11/KAR-GoT8-silence-1-768x415.jpg'),cat:'citta',t:4,ctl:'Casa Greyjoy',m:'Le navi che tornano da ovest hanno una ciurma in più. Non parla.',amb:'mare',c:'#5e8c80',l:'I',w:'pioggia',wl:'Pioggia e sale'},
   fiumi:{f:65123229,n:'Le Terre dei Fiumi',jp:'Delta delle Acque',k:'Il cuore fertile e ferito del regno: tre fiumi, cento ponti, e ogni guerra passa di qui.',img:KAR('2019/11/KAR-GoT2-harrenhal2-1-768x429.jpg'),cat:'citta',t:3,ctl:'Casa Tully',m:'A Harrenhal le torri bruciate si scaldano ancora, di notte.',amb:'pioggia',c:'#4a86a8',l:'F',w:'pioggia',wl:'Pioggia'},
@@ -163,12 +163,12 @@ var SEC = {
   corvi:{f:65123238,n:'Corvi',k:'Lettere tra personaggi, sigillate e spedite',img:KAR('2019/11/KAR-GoT7-map-768x920.jpg'),cat:'citta2'},
   eventi:{f:65123239,n:'Eventi di trama',k:'Le trame del Concilio, aperte a tutti',img:KAR('2019/12/KAR-GoT8-kingslanding15-768x432.jpg'),cat:'citta2'},
   sussurri:{f:65123240,n:'Sussurri',k:'Voci di corte e pettegolezzi in gioco',img:KAR('2019/11/KAR-GoT4-redkeep-2-768x464.jpg'),cat:'citta2'},
-  prisma:{f:0,n:'La Galleria',k:'Ritratti e didascalie: chi si mostra a corte',img:KAR('2019/11/KAR-GoT6-citadel-768x906.jpg'),cat:'citta2'},
-  segnalazioni:{f:0,n:'Gli uccellini',k:'Chi vede qualcosa lo racconta: voci dai regni',img:KAR('2019/11/KAR-GoT7-map-768x920.jpg'),cat:'citta2'},
+  prisma:{f:65124386,n:'La Galleria',k:'Ritratti e didascalie: chi si mostra a corte',img:KAR('2019/11/KAR-GoT6-citadel-768x906.jpg'),cat:'citta2'},
+  segnalazioni:{f:65124387,n:'Gli uccellini',k:'Chi vede qualcosa lo racconta: voci dai regni',img:KAR('2019/11/KAR-GoT7-map-768x920.jpg'),cat:'citta2'},
   chiacchiere:{f:65123241,n:'Chiacchiere',k:'Fuori dal gioco, accanto al fuoco',img:KAR('2019/11/KAR-GoT6-oldtown-768x430.jpg'),cat:'fuori'},
   giochi:{f:65123242,n:'Giochi e contest',k:'La locanda: giochi, sfide e premi',img:KAR('2019/11/KAR-GoT5-bravos-768x368.jpg'),cat:'fuori'},
   archivio:{f:65123243,n:'Giocate concluse',k:'Le storie finite, nei registri della Cittadella',img:KAR('2019/11/KAR-GoT6-citadel-768x906.jpg'),cat:'fuori',col:'#d4a72c'},
-  eternity:{f:0,n:'Il Concilio ristretto',k:'La sala del Concilio: solo lo staff',img:KAR('2019/11/KAR-GoT4-redkeep-2-768x464.jpg'),cat:'reggenza'}
+  eternity:{f:65124388,n:'Il Concilio ristretto',k:'La sala del Concilio: solo lo staff',img:KAR('2019/11/KAR-GoT4-redkeep-2-768x464.jpg'),cat:'reggenza'}
 };
 /* gli id delle sezioni nuove possono arrivare dal riquadro in cima: CDSR.F = {mercato:…, prisma:…} */
 (function(){ var F=(W.CT2||{}).F||{}; Object.keys(F).forEach(function(k){ if(SEC[k]) SEC[k].f=+F[k] }) })();

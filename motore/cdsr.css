@@ -4019,3 +4019,8 @@ html.ct2.perla #ct .post .side{background:radial-gradient(130% 55% at 50% 0%,col
 #ct .post .pmeta{margin:26px 0 0; padding:14px 0 0; border-top:1px solid var(--line2); border-bottom:0}
 #ct .post .zitb{position:absolute; right:10px; top:10px; z-index:3}
 @media(max-width:860px){#ct .post{grid-template-columns:1fr} #ct .post .side{box-shadow:inset 0 -1px 0 var(--line2)} #ct .post .ppanel{padding:24px 20px}}
+/* ===== la giocata: chi è in scena, il parlato, «Rispondi» ===== */
+#ct .gio .scene{position:static; top:auto; left:auto; transform:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; width:auto; margin:0 0 20px; padding:10px 16px; border:1px solid var(--line2); background:var(--panel); box-shadow:none}
+#ct .ptext q{quotes:none; font-style:italic; font-weight:400; color:var(--strong); background:none}
+#ct .ptext q::before{content:'«'} #ct .ptext q::after{content:'»'}
+#ct .gio h3{margin:44px 0 16px; font:900 26px/1 var(--fh); text-transform:uppercase; letter-spacing:.01em; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
