@@ -1592,8 +1592,6 @@ html.ct2.perla #ct .wal b{color:#937010}
 #ct .cp1.on .cpf{transform:none}
 #ct .cp1.ok{opacity:.55}
 #ct .sala{max-width:1220px; margin:0 auto}
-#ct .salh{padding:26px 30px; border-radius:0; color:#e5dbc4; background:repeating-linear-gradient(180deg,rgba(229,219,196,.05) 0 1px,transparent 1px 4px),#090707; box-shadow:inset 0 0 0 2px rgba(229,219,196,.35), 0 0 80px -30px #e5dbc4}
-#ct .salh h1{margin:8px 0 0; font-size:clamp(46px,6vw,84px); line-height:1}
 #ct .salb{margin-top:26px}
 #ct .sg2{display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px; align-items:start}
 #ct .salb section.glass{padding:24px 26px; border-radius:0}
@@ -1656,7 +1654,7 @@ html.ct2.perla #ct .h-txt h1 i{background-image:linear-gradient(180deg,#e4bbb5 0
 html.ct2.perla #ct .chrome-t{background:linear-gradient(180deg,#e4bbb5 0%,#ccaba6 34%,#8d645e 50%,#dfc4c0 56%,#d9b5b0 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 2px 0 #ffffff) drop-shadow(0 4px 0 #dedad6) drop-shadow(0 12px 14px rgba(232,225,218,.25))}
 html.ct2.perla #ct .links .lk.on > a{color:#311814}
 html.ct2.perla #ct .totop{background:rgba(255,255,255,.85)}
-html.ct2.perla #ct .t-head .chrome-t, html.ct2.perla #ct #henshin .chrome-t, html.ct2.perla #ct .salh .chrome-t{background:var(--chrome); -webkit-background-clip:text; background-clip:text}
+html.ct2.perla #ct .t-head .chrome-t, html.ct2.perla #ct #henshin .chrome-t{background:var(--chrome); -webkit-background-clip:text; background-clip:text}
 html.ct2.perla #ct .foil, html.ct2.perla #ct .scard .hd{color:#1a1816}
 html.ct2.perla #ct .pens{color:#584a48}
 html.ct2.perla #ct .lcdh span{color:#e5dbc4}
@@ -2959,7 +2957,6 @@ html.ct2.perla #ct .cons{background:rgba(98,82,43,.06); box-shadow:inset 0 0 0 1
 #ct .post.svan{opacity:0;transform:scale(.97);filter:blur(6px);transition:opacity .5s,transform .5s,filter .5s}
 @media (prefers-reduced-motion:reduce){#ct .post.svan{transform:none;filter:none}}
 html.ct2.perla #ct{--pink-t:#a6584c; --hot-t:#9b493c; --mint-t:#62522b; --butter-t:#7c5f0e; --lilac-t:#857a6e}
-html.ct2.perla #ct :is(.counter,.salh,.t-head,#henshin,.henbox,.lcd,.lcdh,.lcd2,.scr,.tvs,.phone,.dcard,.diary,.cabs,.gs,.scre){--pink-t:var(--pink); --hot-t:var(--hot); --mint-t:var(--mint); --butter-t:var(--butter); --lilac-t:var(--lilac)}
 /* ===== il prototipo ===== */
 @property --a{syntax:'<color>';inherits:true;initial-value:#c23a2b}
 html.ct2{
@@ -3897,3 +3894,60 @@ html.ct2:not(.ct-nude) body>.footer .FFA-element a{color:#7a2a1f!important}
 /* l'elmo, quando non c'è un ritratto */
 #ct .rail .who .whoi{display:grid; place-items:center; background:var(--panel2); color:var(--soft)}
 #ct .rail .who .whoi svg{width:20px; height:20px}
+/* ===== testate delle pagine: la descrizione si legge, non è un'etichetta ===== */
+#ct .page .ch-h p{font:italic 400 17px/1.5 var(--fb); text-transform:none; letter-spacing:0; color:var(--soft); max-width:70ch}
+/* ===== lo scrittoio ===== */
+#ct .forge{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0}
+#ct .forge button{height:30px; padding:0 12px; border:1px solid var(--line3); background:transparent; font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--soft)}
+#ct .forge button:hover{border-color:var(--a); color:var(--strong)}
+#ct .forge #fgo{font:italic 400 17px/1 var(--fb); color:var(--strong)}
+#ct .offi fieldset{margin:0 0 24px; padding:24px; border:1px solid var(--line2); background:var(--panel)}
+#ct .offi legend{padding:0 10px; font:900 18px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+#ct .fg2{display:grid; grid-template-columns:1fr 1fr; gap:16px} #ct .fg3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+@media(max-width:700px){#ct .fg2, #ct .fg3{grid-template-columns:1fr}}
+/* ===== i titoli di testa: a fine corsa resta solo il cartello ===== */
+#ct .trl.fin .trt{opacity:0!important}
+#ct .trl .trt{max-width:none}
+/* ===== la mappa dei regni ===== */
+#ct .wmap{display:grid; grid-template-columns:minmax(0,520px) minmax(0,1fr); gap:32px; align-items:start}
+#ct .wmap.big{grid-template-columns:minmax(0,640px) minmax(0,1fr)}
+#ct .wm-in{position:relative; aspect-ratio:768/920; border:1px solid var(--line2); background:var(--panel); overflow:hidden}
+#ct .wm-in .carta{position:absolute; inset:0; background:center/cover no-repeat; filter:grayscale(.55) brightness(.6) contrast(1.1)}
+html.ct2.perla #ct .wm-in .carta{filter:grayscale(.4) brightness(1) contrast(1)}
+#ct .wpin{position:absolute; z-index:2; display:flex; align-items:center; gap:6px; transform:translate(-14px,-50%)}
+#ct .wpin i{flex:none; display:grid; place-items:center; width:28px; height:28px; background:rgba(11,11,11,.85); border:1px solid var(--c); color:var(--c); transition:transform .2s}
+#ct .wpin svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+#ct .wpin b{padding:3px 6px; background:rgba(11,11,11,.8); font:700 9px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong); white-space:nowrap; opacity:.75; transition:opacity .2s}
+#ct .wpin.hi i, #ct .wpin:hover i{transform:scale(1.18); background:var(--c); color:#0b0b0b}
+#ct .wpin.hi b, #ct .wpin:hover b{opacity:1}
+#ct .wwk{display:flex}
+#ct .wwk a{width:20px; height:20px; margin-left:-5px; border:1px solid var(--c); border-radius:50%; background:var(--panel2) center/cover; font:700 9px/18px var(--fm); text-align:center; color:var(--strong)}
+#ct .wmap .rinfo{position:sticky; top:calc(var(--bar) + 20px); padding:0; border:0; background:none}
+#ct .wmap .riph{position:relative; aspect-ratio:16/9; overflow:hidden; border:1px solid var(--line2)}
+#ct .wmap .riph img{width:100%; height:100%; object-fit:cover; filter:var(--photo)}
+#ct .wmap .riph .jp{position:absolute; left:12px; bottom:10px; font:900 13px/1 var(--fh); color:#fff; text-transform:uppercase}
+#ct .wmap .rinfo h3{margin:18px 0 6px; font:900 30px/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+#ct .wmap .rinfo > p{margin:0 0 14px; font:italic 400 16px/1.5 var(--fb); color:var(--soft)}
+#ct .wmap .facts{display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); border-left:1px solid var(--line); margin-bottom:14px}
+#ct .wmap .fact{padding:12px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:none}
+#ct .wmap .fact b{display:block; margin-top:6px; font:700 15px/1.2 var(--fh); color:var(--strong)}
+#ct .wmap .mir{margin:0 0 16px; padding:12px 14px; border-left:2px solid var(--a); background:var(--panel); font:italic 400 15px/1.5 var(--fb); color:var(--soft)}
+#ct .wmap .mir .px{display:block; margin-bottom:4px}
+@media(max-width:900px){#ct .wmap, #ct .wmap.big{grid-template-columns:1fr} #ct .wmap .rinfo{position:static}}
+/* ===== le pagine: avanti e indietro ===== */
+#ct .pnv{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:40px; padding-top:20px; border-top:1px solid var(--line2)}
+/* ===== la Sala del Concilio ===== */
+#ct .sala{padding-top:10px}
+#ct .salh{position:relative; margin:0 0 30px; padding:26px 0 0; border-bottom:1px solid var(--line2); background:none; box-shadow:none}
+#ct .salh h1{margin:10px 0 18px; font:900 clamp(34px,4vw,54px)/.95 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+#ct .salh .tabs{display:flex; flex-wrap:wrap; gap:0; margin-bottom:-1px}
+#ct .salh .tabs a{padding:12px 16px; border:1px solid transparent; border-bottom:0; font:700 10px/1 var(--fm); letter-spacing:.12em; text-transform:uppercase; color:var(--mute)}
+#ct .salh .tabs a:hover{color:var(--strong)}
+#ct .salh .tabs a.on{border-color:var(--line2); background:var(--page); color:var(--strong); box-shadow:inset 0 2px 0 var(--a)}
+#ct .svb{position:sticky; bottom:16px; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:24px; padding:12px 16px; border:1px solid var(--line2); background:var(--panel)}
+#ct .svb.on{border-color:var(--a)}
+/* ===== in basso a destra: «Le fiamme» e il maestro ===== */
+#ct .angolo, #ct .sf-b{height:40px; padding:0 14px; border:1px solid var(--line3); background:rgba(11,11,11,.86); box-shadow:none; font:700 10px/1 var(--fm); letter-spacing:.12em; text-transform:uppercase; color:var(--soft); white-space:nowrap}
+#ct .angolo:hover, #ct .sf-b:hover, #ct .angolo[aria-pressed=true]{border-color:var(--a); box-shadow:none; color:var(--strong)}
+#ct .angolo.spk{right:auto; left:calc(var(--side) + 18px)}
+#ct .sfera{right:18px; bottom:18px} #ct .sfera .sf-b{position:static}
