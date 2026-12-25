@@ -4212,7 +4212,7 @@ html.ct2.perla #ct .jelly{color:#fff; box-shadow:none}
 /* Tutte le pagine del regno */
 #ct .menupop .pop-in{width:min(1080px,calc(100vw - 40px))}
 #ct .menup h2{margin:4px 0 20px; font:900 clamp(26px,3vw,38px)/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
-#ct .mgrid{columns:3 260px; column-gap:28px}
+#ct .mgrid{display:block; columns:3 260px; column-gap:28px}
 #ct .mgrid section{break-inside:avoid; margin:0 0 22px; padding-top:12px; border-top:1px solid var(--line2)}
 #ct .menup h6{margin:0 0 8px; font:900 15px/1.1 var(--fh); text-transform:uppercase; letter-spacing:.02em}
 #ct .menup h6 a{color:var(--a2)}

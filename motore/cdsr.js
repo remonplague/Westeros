@@ -836,7 +836,7 @@ function openMe(){ if(ME.guest){ go('/?act=Login'); return }
 function giura(k){ ls('casa',k||null); if(k&&CORTI[k]){ H.setAttribute('data-h',k); toast('Hai giurato fedeltà a Casa '+CORTI[k].n+': «'+CORTI[k].motto+'»') } else { H.removeAttribute('data-h'); toast('Nessuna casata: sei una spada libera.') } }
 function applyPref(){ var q=ls('pref')||{}; H.classList.toggle('calma',!!q.calma); H.classList.toggle('grande',!!q.grande); H.classList.toggle('leggibile',!!q.leggibile); H.classList.toggle('rientri',!!q.rientri); H.classList.toggle('leggera',!!q.leggera); var k=ls('casa'); if(k&&CORTI[k]) H.setAttribute('data-h',k) }
 function openMenu(){ var G=Object.keys(MENU).map(function(k){return MENU[k]}); if(ME.staff) G.push(MENU_STAFF);
-  var sez=['Le sezioni d’ingresso','/',['codice','bacheca','presentazioni','alleanze'].map(function(k){return [SEC[k].n,'/?f='+SEC[k].f,SEC[k].k]})]; G.splice(1,0,sez);
+  var sez=['Le sezioni d’ingresso','/',['codice','bacheca','presentazioni','alleanze'].map(function(k){return [SEC[k].n,'/?f='+SEC[k].f,'']})]; G.splice(1,0,sez);
   /* tutte le pagine della skin in un posto solo: si apre dall'icona in fondo al menu, dal piede e da /#pagine */
   pop('<div class="menup"><span class="k">dove andiamo?</span><h2>Tutte le pagine del regno</h2><div class="mgrid">'+G.map(function(m){ return '<section><h6><a href="'+m[1]+'">'+m[0]+'</a></h6><div class="mlist">'+m[2].map(function(x){return '<a href="'+x[1]+'"><b>'+x[0]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</a>'}).join('')+'</div></section>' }).join('')+'</div></div>','menupop').addEventListener('click',function(e){ if(e.target.closest('a')) POPS[POPS.length-1]&&POPS[POPS.length-1].close() }) }
 function openRules(){ go('/#regole') }
